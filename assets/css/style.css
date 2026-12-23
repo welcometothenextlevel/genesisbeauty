@@ -86,7 +86,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .on-dark :focus-visible { outline-color: var(--rose-light); }
 [hidden] { display: none !important; }
 
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.005em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.005em; text-wrap: balance; }
 h1 { font-size: clamp(2.5rem, 8.2vw, 4.375rem); }
 h2 { font-size: clamp(2rem, 5.4vw, 3.15rem); }
 h3 { font-size: 1.5rem; line-height: 1.2; }
@@ -245,6 +245,7 @@ h3 { font-size: 1.5rem; line-height: 1.2; }
     min-height: min(calc(100vh - var(--header)), 800px);
   }
   .hero__media { order: 2; aspect-ratio: auto; position: relative; min-height: 580px; }
+  .hero__body h1 { font-size: clamp(2.75rem, 4.6vw, 4.375rem); }
   .hero__media img { position: absolute; inset: 0; }
   .hero__body {
     order: 1; align-self: center;
