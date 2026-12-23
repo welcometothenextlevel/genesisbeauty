@@ -23,7 +23,7 @@ assets/img, assets/fonts
 ```
 
 Every path is relative, so the site works in a subfolder (GitHub Pages) and on a custom domain.
-After changing `style.css` or `main.js`, bump the `?v=2` number on the two tags that load them in each page.
+After changing `style.css` or `main.js`, bump the `?v=3` number on the two tags that load them in each page.
 
 ## DRAFT: the service menu
 

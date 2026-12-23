@@ -22,8 +22,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero-salon-interior-1200.webp" imagesrcset="assets/img/hero-salon-interior-800.webp 800w, assets/img/hero-salon-interior-1200.webp 1200w, assets/img/hero-salon-interior-1800.webp 1800w" imagesizes="(min-width: 900px) 54vw, 100vw">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="preload" as="image" href="assets/img/hero-portrait-1200.webp" imagesrcset="assets/img/hero-portrait-800.webp 800w, assets/img/hero-portrait-1200.webp 1200w, assets/img/hero-portrait-1800.webp 1800w" imagesizes="(min-width: 900px) 54vw, 100vw">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Genesis Beauty Lounge","address":{"@type":"PostalAddress","streetAddress":"292 Smith Street","addressLocality":"Collingwood","addressRegion":"VIC","postalCode":"3066","addressCountry":"AU"}}</script>
 </head>
 <body class="has-bookbar">
@@ -86,12 +86,12 @@
 <main id="main">
   <section class="hero">
     <div class="hero__media">
-      <img src="assets/img/hero-salon-interior-1200.webp" srcset="assets/img/hero-salon-interior-800.webp 800w, assets/img/hero-salon-interior-1200.webp 1200w, assets/img/hero-salon-interior-1800.webp 1800w" sizes="(min-width: 900px) 54vw, 100vw" width="1800" height="1200" alt="A calm salon interior with blush walls, an arched mirror, a stone desk and a cream armchair by the window" fetchpriority="high" decoding="async">
+      <img src="assets/img/hero-portrait-1200.webp" srcset="assets/img/hero-portrait-800.webp 800w, assets/img/hero-portrait-1200.webp 1200w, assets/img/hero-portrait-1800.webp 1800w" sizes="(min-width: 900px) 54vw, 100vw" width="1800" height="1200" alt="A woman with her eyes closed and a soft smile, with natural brows and clear skin, against a blush background" fetchpriority="high" decoding="async">
     </div>
     <div class="hero__body">
       <p class="label">Genesis Beauty Lounge</p>
       <h1>Opening soon on Smith Street, Collingwood</h1>
-      <p class="lede">A new beauty lounge for waxing, brows, lashes, hair and skin, at 292 Smith Street.</p>
+      <p class="lede">Waxing, brows, lashes, hair and skin.</p>
       <div class="actions">
         <a class="btn" href="book/" data-book>Book your first visit</a>
         <a class="link" href="services/">See the services</a>
@@ -102,65 +102,43 @@
   <section class="section" aria-labelledby="services-title">
     <div class="wrap">
       <div class="head reveal">
-        <p class="label">Services</p>
-        <h2 id="services-title">Waxing, brows, lashes and more</h2>
-        <p>Each page lists the services and what they involve.</p>
+        <h2 id="services-title">Our services</h2>
       </div>
-      <div class="cats">
-        <a class="cat cat--lead reveal" href="waxing/">
-          <span class="cat__img"><img src="assets/img/waxing-640.webp" srcset="assets/img/waxing-400.webp 400w, assets/img/waxing-640.webp 640w, assets/img/waxing-1000.webp 1000w" sizes="(min-width: 1024px) 48vw, 100vw" width="1000" height="1250" alt="A pot of warm wax, wooden spatulas and folded cream towels on a stone bench" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Waxing</span>
-            <span class="cat__line">Brazilian, bikini, legs, arms and face.</span>
-          </span>
+      <div class="tiles">
+        <a class="tile reveal" href="waxing/">
+          <img src="assets/img/tile-waxing-480.webp" srcset="assets/img/tile-waxing-480.webp 480w, assets/img/tile-waxing-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="Smooth bare legs resting on cream linen" loading="lazy" decoding="async">
+          <span class="tile__label">Waxing</span>
         </a>
-        <a class="cat reveal" href="brows/">
-          <span class="cat__img"><img src="assets/img/brows-640.webp" srcset="assets/img/brows-400.webp 400w, assets/img/brows-640.webp 640w, assets/img/brows-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="Close view of a woman&#x27;s eye and a full, softly groomed brow" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Brows</span>
-            <span class="cat__line">Shaping, tint, lamination and hybrid brows.</span>
-          </span>
+        <a class="tile reveal" href="mens-waxing/">
+          <img src="assets/img/tile-men-480.webp" srcset="assets/img/tile-men-480.webp 480w, assets/img/tile-men-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="Close view of a man&#x27;s face with neat, natural brows and light stubble" loading="lazy" decoding="async">
+          <span class="tile__label">Men</span>
         </a>
-        <a class="cat reveal" href="lashes/">
-          <span class="cat__img"><img src="assets/img/lashes-640.webp" srcset="assets/img/lashes-400.webp 400w, assets/img/lashes-640.webp 640w, assets/img/lashes-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="A woman with her eyes closed, showing long, dark natural lashes" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Lashes</span>
-            <span class="cat__line">Lash lifts, keratin and tints.</span>
-          </span>
+        <a class="tile reveal" href="brows/">
+          <img src="assets/img/tile-brows-480.webp" srcset="assets/img/tile-brows-480.webp 480w, assets/img/tile-brows-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="Close view of a full, softly shaped brow above a hazel eye" loading="lazy" decoding="async">
+          <span class="tile__label">Brows</span>
         </a>
-        <a class="cat reveal" href="mens-waxing/">
-          <span class="cat__img"><img src="assets/img/mens-waxing-640.webp" srcset="assets/img/mens-waxing-400.webp 400w, assets/img/mens-waxing-640.webp 640w, assets/img/mens-waxing-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="A man seated on a treatment bed, seen from behind, with a towel around his waist" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Men's waxing</span>
-            <span class="cat__line">Brazilian, back, chest, brows, ears and nose.</span>
-          </span>
+        <a class="tile reveal" href="lashes/">
+          <img src="assets/img/tile-lashes-480.webp" srcset="assets/img/tile-lashes-480.webp 480w, assets/img/tile-lashes-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="A closed eye with long, dark natural lashes" loading="lazy" decoding="async">
+          <span class="tile__label">Lashes</span>
         </a>
-        <a class="cat reveal" href="facials/">
-          <span class="cat__img"><img src="assets/img/facials-640.webp" srcset="assets/img/facials-400.webp 400w, assets/img/facials-640.webp 640w, assets/img/facials-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="A woman resting on a treatment bed with her eyes closed, wearing a towelling headband" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Facials</span>
-            <span class="cat__line">Care for the skin of the face.</span>
-          </span>
+        <a class="tile reveal" href="facials/">
+          <img src="assets/img/tile-facials-480.webp" srcset="assets/img/tile-facials-480.webp 480w, assets/img/tile-facials-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="A woman with her eyes closed while two hands smooth cream onto her cheeks" loading="lazy" decoding="async">
+          <span class="tile__label">Facials</span>
         </a>
-        <a class="cat reveal" href="spray-tan/">
-          <span class="cat__img"><img src="assets/img/spray-tan-640.webp" srcset="assets/img/spray-tan-400.webp 400w, assets/img/spray-tan-640.webp 640w, assets/img/spray-tan-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="A woman&#x27;s shoulders and upper back with an even, golden tan, seen from behind" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Spray tan</span>
-            <span class="cat__line">An even, sun free colour.</span>
-          </span>
+        <a class="tile reveal" href="spray-tan/">
+          <img src="assets/img/tile-spray-tan-480.webp" srcset="assets/img/tile-spray-tan-480.webp 480w, assets/img/tile-spray-tan-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="An evenly tanned shoulder and upper back above a cream towel" loading="lazy" decoding="async">
+          <span class="tile__label">Spray tan</span>
         </a>
-        <a class="cat reveal" href="hair/">
-          <span class="cat__img"><img src="assets/img/hair-640.webp" srcset="assets/img/hair-400.webp 400w, assets/img/hair-640.webp 640w, assets/img/hair-1000.webp 1000w" sizes="(min-width: 1024px) 23vw, (min-width: 600px) 31vw, 46vw" width="1000" height="1250" alt="Long, glossy brown hair in loose waves, seen from behind" loading="lazy" decoding="async"></span>
-          <span class="cat__text">
-            <span class="cat__name">Hair</span>
-            <span class="cat__line">The hair menu is coming soon.</span>
-          </span>
+        <a class="tile reveal" href="hair/">
+          <img src="assets/img/tile-hair-480.webp" srcset="assets/img/tile-hair-480.webp 480w, assets/img/tile-hair-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="Long, glossy dark brown hair seen from behind" loading="lazy" decoding="async">
+          <span class="tile__label">Hair<span class="tile__sub">Coming soon</span></span>
         </a>
-        <div class="cats__note reveal">
-          <h3>The full menu</h3>
-          <p>Every service in one place, grouped by category.</p>
-          <a class="link" href="services/">View all services</a>
-        </div>
+        <a class="tile tile--solid tile--blush reveal" href="services/">
+          <span class="tile__label">All services</span>
+        </a>
+        <a class="tile tile--solid tile--rose tile--last reveal" href="book/" data-book>
+          <span class="tile__label">Book your first visit</span>
+        </a>
       </div>
     </div>
   </section>
@@ -344,6 +322,6 @@
   <a class="btn" href="book/" data-book>Book now</a>
 </div>
 
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
