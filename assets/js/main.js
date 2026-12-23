@@ -1,0 +1,140 @@
+/* Genesis Beauty Lounge. One small script for every page. */
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     BOOKING LINK. Change it here, in this one place.
+     Leave it empty and every "Book" button opens the Book page.
+     Paste the address of an online booking system between the quotes
+     (for example 'https://example.com/your-salon') and every "Book"
+     button on the site will open that instead.
+     ------------------------------------------------------------------ */
+  var BOOKING_URL = '';
+
+  var doc = document;
+  var root = doc.documentElement;
+
+  /* Booking buttons */
+  if (BOOKING_URL) {
+    var bookLinks = doc.querySelectorAll('a[data-book]');
+    for (var i = 0; i < bookLinks.length; i++) {
+      bookLinks[i].setAttribute('href', BOOKING_URL);
+      bookLinks[i].setAttribute('target', '_blank');
+      bookLinks[i].setAttribute('rel', 'noopener');
+    }
+  }
+
+  /* Phone and tablet menu */
+  var menuBtn = doc.querySelector('.menu-btn');
+  var panel = doc.getElementById('menu');
+  function setMenu(open) {
+    root.classList.toggle('nav-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if (menuBtn && panel) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(!root.classList.contains('nav-open'));
+    });
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1024 && root.classList.contains('nav-open')) setMenu(false);
+    });
+  }
+
+  /* Desktop services list */
+  var item = doc.querySelector('.nav__item');
+  var toggle = item && item.querySelector('.nav__toggle');
+  function setSub(open) {
+    item.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setSub(!item.classList.contains('is-open'));
+    });
+    doc.addEventListener('click', function (e) {
+      if (!item.contains(e.target)) setSub(false);
+    });
+  }
+
+  doc.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (root.classList.contains('nav-open')) { setMenu(false); menuBtn.focus(); }
+    if (item && item.classList.contains('is-open')) { setSub(false); toggle.focus(); }
+  });
+
+  /* Gentle rise for sections below the first screen.
+     Only what starts below the fold is hidden, and it is shown as soon as
+     the page has scrolled far enough, even on a very fast scroll. */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var waiting = [];
+  function viewH() { return window.innerHeight || root.clientHeight; }
+  function showReady() {
+    var vh = viewH();
+    waiting = waiting.filter(function (el) {
+      if (el.getBoundingClientRect().top < vh * 0.9) { el.classList.remove('wait'); return false; }
+      return true;
+    });
+    if (!waiting.length) {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    }
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { ticking = false; showReady(); });
+  }
+  if (!reduce) {
+    var reveals = doc.querySelectorAll('.reveal');
+    for (var r = 0; r < reveals.length; r++) {
+      if (reveals[r].getBoundingClientRect().top > viewH() * 0.9) {
+        reveals[r].classList.add('wait');
+        waiting.push(reveals[r]);
+      }
+    }
+    if (waiting.length) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      window.addEventListener('beforeprint', function () {
+        waiting.forEach(function (el) { el.classList.remove('wait'); });
+        waiting = [];
+      });
+    }
+  }
+
+  /* Booking request form (Formspree) */
+  var forms = doc.querySelectorAll('form[data-request]');
+  Array.prototype.forEach.call(forms, function (form) {
+    var status = form.querySelector('.form__status');
+    var button = form.querySelector('button[type="submit"]');
+    function say(text, isError) {
+      status.textContent = text;
+      status.classList.toggle('is-error', !!isError);
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var action = form.getAttribute('action') || '';
+      if (action.indexOf('FORMSPREE_ID') !== -1) {
+        say('This is a preview. The form is not connected yet, so your request was not sent.', true);
+        return;
+      }
+      button.disabled = true;
+      say('Sending your request.');
+      fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          form.reset();
+          say('Thank you. Your request has been sent. We will be in touch to confirm a time.');
+        })
+        .catch(function () {
+          say('Sorry, your request could not be sent. Please try again in a moment.', true);
+        })
+        .then(function () { button.disabled = false; });
+    });
+  });
+})();
