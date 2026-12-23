@@ -173,17 +173,20 @@ h3 { font-size: 1.5rem; line-height: 1.2; }
 .nav-open .menu-btn span::before { transform: translateY(7px) rotate(45deg); }
 .nav-open .menu-btn span::after { transform: translateY(-7px) rotate(-45deg); }
 
-/* Phone and tablet menu. Faded in, never slid off the side of the page. */
+/* Phone and tablet menu. It fills the whole screen and sits just under the header,
+   so the page behind can never show through. Faded in, never slid off the side. */
 .panel {
-  position: fixed; left: 0; right: 0; top: var(--header); bottom: 0; z-index: 45;
+  position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 45;
   background: var(--white);
-  overflow-y: auto; -webkit-overflow-scrolling: touch;
-  padding: 16px var(--gutter) 120px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: calc(var(--header) + 17px) var(--gutter) 120px;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 .nav-open .panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.nav-open body { overflow: hidden; }
+/* Hold the page still while the menu is open. The lock goes on the root element and
+   never on body: a scrolling body unsticks the header and lets it slide off screen. */
+html.nav-open { overflow: hidden; }
 .panel a { display: flex; align-items: center; min-height: 48px; min-width: 44px; text-decoration: none; }
 .panel__main > li { border-bottom: 1px solid var(--oat); }
 .panel__main > li > a { font-family: var(--serif); font-size: 1.75rem; font-weight: 500; min-height: 60px; }

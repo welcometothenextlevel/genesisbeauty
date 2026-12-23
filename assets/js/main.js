@@ -62,8 +62,9 @@
 
   doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (root.classList.contains('nav-open')) { setMenu(false); menuBtn.focus(); }
-    if (item && item.classList.contains('is-open')) { setSub(false); toggle.focus(); }
+    /* preventScroll: returning focus must not nudge the page under the sticky header */
+    if (root.classList.contains('nav-open')) { setMenu(false); menuBtn.focus({ preventScroll: true }); }
+    if (item && item.classList.contains('is-open')) { setSub(false); toggle.focus({ preventScroll: true }); }
   });
 
   /* Gentle rise for sections below the first screen.
