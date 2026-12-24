@@ -1,0 +1,518 @@
+{
+  "settings": {
+    "showNailPrices": false
+  },
+  "categories": [
+    {
+      "slug": "hair",
+      "name": "Hair Salon",
+      "shortName": "Hair",
+      "h1": "Hair Salon in Collingwood",
+      "title": "Hair Salon Collingwood | Genesis Beauty Lounge",
+      "description": "Hair salon menu and opening prices in Collingwood: cuts, colour, foils, balayage and treatments at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Cuts, colour, foils and treatments in one place. See every opening price before you book at 292 Smith Street.",
+      "photo": "hair",
+      "photoAlt": "Long, glossy brown hair in loose waves, seen from behind",
+      "tile": "tile-hair",
+      "tileAlt": "Long, glossy dark brown hair seen from behind",
+      "priceLabel": "Opening prices",
+      "groups": [
+        {
+          "title": "Cuts & Styling",
+          "items": [
+            { "name": "Style Cut / Restyle", "price": 49 },
+            { "name": "Men's Style Cut", "price": 49 },
+            { "name": "Children's Haircut", "price": 49 },
+            { "name": "Blow Dry / Styling", "price": 49 },
+            { "name": "Fringe Trim / Minor Add-On", "price": 15 }
+          ]
+        },
+        {
+          "title": "Colour & Gloss",
+          "items": [
+            { "name": "Regrowth / All-Over Colour", "price": 49 },
+            { "name": "Toner / Gloss", "price": 49 }
+          ]
+        },
+        {
+          "title": "Foils & Lightening",
+          "items": [
+            { "name": "Partial / Face-Framing Foils", "price": 49 },
+            { "name": "Half Head Foils", "price": 129 },
+            { "name": "Full Head Foils", "price": 179 },
+            { "name": "Balayage", "price": 149 }
+          ]
+        },
+        {
+          "title": "Treatments",
+          "items": [
+            { "name": "Express Conditioning / Scalp Treatment", "price": 19 },
+            { "name": "Intensive Repair / Keratin / Smoothing Treatment", "price": 49 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nails",
+      "name": "Nail Bar",
+      "shortName": "Nails",
+      "h1": "Nail Bar in Collingwood",
+      "title": "Nail Bar Collingwood | Genesis Beauty Lounge",
+      "description": "Nail Bar prices in Collingwood: manicures, pedicures, SNS, builder gel, Gel-X and acrylics at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Manicures, pedicures, dipping powder, builder gel and acrylics, each listed with its price.",
+      "photo": "nails",
+      "photoAlt": "Two relaxed hands with short, neat nails in a soft blush polish",
+      "tile": "tile-nails",
+      "tileAlt": "Two relaxed hands with short, neat nails in a soft blush polish",
+      "comingSoon": {
+        "description": "The Nail Bar at Genesis Beauty Lounge, 292 Smith Street, Collingwood, is coming soon. The nail menu will be published here.",
+        "intro": "Manicures, pedicures and nail extensions will be part of the lounge at 292 Smith Street.",
+        "heading": "Coming soon",
+        "text": "The nail menu is on its way. Every service and price will be listed here when the Nail Bar is ready."
+      },
+      "groups": [
+        {
+          "title": "Manicure & Pedicure",
+          "items": [
+            { "name": "Shape, Buff & Polish (Hands or Toes)", "price": 22 },
+            { "name": "Classic Manicure (Nail Polish)", "price": 30 },
+            { "name": "Shellac / Gel Manicure", "price": 45 },
+            { "name": "Spa Pedicure (Nail Polish)", "price": 40 },
+            { "name": "Shellac / Gel Spa Pedicure", "price": 52 },
+            { "name": "Classic Manicure & Spa Pedicure Combo", "price": 74 },
+            { "name": "Shellac Manicure & Spa Pedicure Combo", "price": 90 }
+          ]
+        },
+        {
+          "title": "SNS / Dipping Powder",
+          "items": [
+            { "name": "SNS on Natural Nails", "price": 50 },
+            { "name": "SNS Full Set with Tips / Manicure", "price": 60 },
+            { "name": "SNS Ombré / Chrome / French Tips", "price": 85 }
+          ]
+        },
+        {
+          "title": "Builder Gel (BIAB) & Gel-X",
+          "items": [
+            { "name": "Builder Gel Overlay / Refill", "price": 58 },
+            { "name": "Builder Gel Full Set / Tips", "price": 75 },
+            { "name": "Gel-X Extensions Full Set", "price": 85 }
+          ]
+        },
+        {
+          "title": "Acrylic Extensions",
+          "items": [
+            { "name": "Acrylic Full Set (Normal Polish)", "price": 65 },
+            { "name": "Acrylic Full Set (Shellac)", "price": 72 },
+            { "name": "Acrylic Refill (Shellac)", "price": 58 }
+          ]
+        },
+        {
+          "title": "Add-Ons, Repairs & Removal",
+          "items": [
+            { "name": "French Tip Add-On", "price": 10 },
+            { "name": "Nail Art / Chrome Design", "price": 15 },
+            { "name": "Single Nail Repair", "price": 9 },
+            { "name": "Shellac / SNS Removal", "price": 18 },
+            { "name": "Acrylic / Builder Gel Removal", "price": 25 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "brows",
+      "name": "Brow Bar",
+      "shortName": "Brows",
+      "h1": "Brow Bar in Collingwood",
+      "title": "Brow Bar Collingwood | Genesis Beauty Lounge",
+      "description": "Brow Bar prices in Collingwood: brow shaping, threading, waxing, tints and keratin lamination at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Shaping, tinting and lamination for brows, with threading and waxing for the small areas around them.",
+      "photo": "brows",
+      "photoAlt": "Close view of a woman's eye and a full, softly groomed brow",
+      "tile": "tile-brows",
+      "tileAlt": "Close view of a full, softly shaped brow above a hazel eye",
+      "groups": [
+        {
+          "title": "Threading & Waxing",
+          "items": [
+            { "name": "Brow Shape", "price": 32 },
+            { "name": "Professional Brow Mapping & Shape", "price": 65 },
+            { "name": "Brow Trim", "price": 12 },
+            { "name": "Lip or Chin", "price": 15 },
+            { "name": "Sides", "price": 18 },
+            { "name": "Forehead, Neck or Nostrils", "price": 20 }
+          ]
+        },
+        {
+          "title": "Tinting & Lamination",
+          "items": [
+            { "name": "Brow Tint", "price": 22 },
+            { "name": "Hybrid Tint", "price": 39 },
+            { "name": "Henna Tint", "price": 56 },
+            { "name": "Stain Tint", "price": 39 },
+            { "name": "Natural Brow Lighting", "price": 26 },
+            { "name": "Ultra Brow Lighting", "price": 49 },
+            { "name": "Keratin Brow Lamination", "price": 85 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lashes",
+      "name": "Lash Bar",
+      "shortName": "Lashes",
+      "h1": "Lash Bar in Collingwood",
+      "title": "Lash Bar Collingwood | Genesis Beauty Lounge",
+      "description": "Lash Bar prices in Collingwood: lash lift, tints, classic, hybrid and volume extensions, and refills at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Lift and tint your own lashes, or choose a set of extensions. Refills and removal are listed too.",
+      "photo": "lashes",
+      "photoAlt": "A woman with her eyes closed, showing long, dark natural lashes",
+      "tile": "tile-lashes",
+      "tileAlt": "A closed eye with long, dark natural lashes",
+      "groups": [
+        {
+          "title": "Lash Lift & Tint",
+          "items": [
+            { "name": "Lash Lift + Keratin Treatment", "price": 95 },
+            { "name": "Lash Tint", "price": 32 },
+            { "name": "Hybrid Lash Tint", "price": 39 }
+          ]
+        },
+        {
+          "title": "Lash Extension Sets",
+          "items": [
+            { "name": "Light Classic", "price": 115 },
+            { "name": "Medium Classic", "price": 135 },
+            { "name": "Full Classic", "price": 165 },
+            { "name": "Light Hybrid", "price": 145 },
+            { "name": "Medium Hybrid", "price": 165 },
+            { "name": "Full Hybrid", "price": 190 },
+            { "name": "Light Volume", "price": 155 },
+            { "name": "Medium Volume", "price": 175 },
+            { "name": "Full Volume", "price": 200 }
+          ]
+        },
+        {
+          "title": "Refills",
+          "items": [
+            { "name": "30 Minutes", "price": 60 },
+            { "name": "40 Minutes", "price": 80 },
+            { "name": "50 Minutes", "price": 100 },
+            { "name": "60 Minutes", "price": 120 }
+          ]
+        },
+        {
+          "title": "Removal",
+          "items": [
+            { "name": "Our Salon's Lash Work", "price": 35 },
+            { "name": "Other Salon's Lash Work", "price": 55 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "facials",
+      "name": "Facial & Skin Bar",
+      "shortName": "Facials & Skin",
+      "h1": "Facial & Skin Bar in Collingwood",
+      "title": "Facial & Skin Bar Collingwood | Genesis Beauty Lounge",
+      "description": "Facial and skin prices in Collingwood: facials, LED, HydraFacial and skin needling at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "From a deep cleansing facial to skin needling, every treatment is here with its price. Not sure which to choose? Ask when you book.",
+      "photo": "facials",
+      "photoAlt": "A woman resting on a treatment bed with her eyes closed, wearing a towelling headband",
+      "tile": "tile-facials",
+      "tileAlt": "A woman with her eyes closed while two hands smooth cream onto her cheeks",
+      "groups": [
+        {
+          "title": "Signature & Botanical Facials",
+          "items": [
+            { "name": "Face Bleach", "price": 25 },
+            { "name": "Deluxe Facial", "price": 65 },
+            { "name": "Deep Cleansing Facial", "price": 75 },
+            { "name": "Rejuvenating Facial", "price": 90 },
+            { "name": "O3+ Facial", "price": 100 },
+            { "name": "Fresh Fruit Facial", "price": 110 },
+            { "name": "Herbal Facial", "price": 120 }
+          ]
+        },
+        {
+          "title": "Clinical & Advanced Skin Facials",
+          "items": [
+            { "name": "Express Clinical Glow Facial", "duration": "30 mins", "price": 95 },
+            { "name": "Customised Clinical Skin Management Facial", "duration": "60 mins", "price": 165 },
+            { "name": "Dermaplaning / Microdermabrasion Facial", "price": 125 },
+            { "name": "LED Light Therapy Facial", "price": 130 },
+            { "name": "Advanced Corrective / Peel & Infusion Facial", "price": 220 },
+            { "name": "Bespoke Luxury Holistic Skin Ritual", "duration": "90 mins", "price": 275 }
+          ]
+        },
+        {
+          "title": "HydraFacial",
+          "items": [
+            { "name": "Hydra Plus Facial", "duration": "1 hour", "price": 130 },
+            { "name": "Signature HydraFacial", "price": 225 },
+            { "name": "Deluxe HydraFacial (with Booster & LED)", "price": 295 },
+            { "name": "Platinum HydraFacial (Lymphatic Drainage, Booster & LED)", "price": 345 }
+          ]
+        },
+        {
+          "title": "Skin Needling (Microneedling)",
+          "items": [
+            { "name": "Full Face", "price": 199 },
+            { "name": "Full Face & Neck", "price": 249 },
+            { "name": "Full Face, Neck & Décolletage", "price": 299 },
+            { "name": "Targeted Area (Scars / Spot Treatment)", "price": 165 },
+            { "name": "Skin Needling + LED Light Therapy Add-On", "price": 239 },
+            { "name": "Skin Needling + Hyaluronic / Exosome Booster Infusion", "price": 349 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "waxing",
+      "name": "Waxing & Intimate Care",
+      "shortName": "Waxing",
+      "h1": "Waxing & Intimate Care in Collingwood",
+      "title": "Waxing & Intimate Care Collingwood | Genesis Beauty Lounge",
+      "description": "Waxing prices for women and men in Collingwood: Brazilian, bikini, legs, arms and full body at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Waxing for women and men, from underarms to a full body appointment, with aftercare treatments you can add on.",
+      "photo": "waxing",
+      "photoAlt": "A pot of warm wax, wooden spatulas and folded cream towels on a stone bench",
+      "tile": "tile-waxing",
+      "tileAlt": "Smooth bare legs resting on cream linen",
+      "groups": [
+        {
+          "title": "Women's Body & Intimate Waxing",
+          "items": [
+            { "name": "Neck Wax", "price": 22 },
+            { "name": "Underarms", "price": 20 },
+            { "name": "Half Arms", "price": 35 },
+            { "name": "Full Arms", "price": 45 },
+            { "name": "Chest or Stomach", "price": 35 },
+            { "name": "Chest & Stomach", "price": 50 },
+            { "name": "Back or Shoulders", "price": 35 },
+            { "name": "Back & Shoulders", "price": 50 },
+            { "name": "Back, Shoulders, Neck & 1/4 Arms", "price": 60 },
+            { "name": "Half Legs", "price": 38 },
+            { "name": "Full Legs", "price": 60 },
+            { "name": "Buttocks", "price": 32 },
+            { "name": "Standard Bikini Line", "price": 30 },
+            { "name": "X (High Bikini / Clip)", "price": 42 },
+            { "name": "XX (Extended Bikini / G-String)", "price": 52 },
+            { "name": "XXX (Brazilian, Inner & Bottom Included)", "price": 60 },
+            { "name": "XXXX (Completely Bare, Inner & Bottom Included)", "price": 65 },
+            { "name": "Full Body (Excluding Intimate)", "price": 235 },
+            { "name": "Full Body (Including XXX / Brazilian, Inner & Bottom Included)", "price": 290 }
+          ]
+        },
+        {
+          "title": "Intimate Aftercare & Treatments",
+          "items": [
+            { "name": "Post-Wax High Frequency Add-On", "price": 20 },
+            { "name": "Ingrown High Frequency Treatment", "duration": "20 mins", "price": 39 },
+            { "name": "V-Facial / Vajacial", "price": 75 },
+            { "name": "Brazilian Wax + V-Facial Combo", "price": 120 }
+          ]
+        },
+        {
+          "title": "Men's Body & Intimate Waxing",
+          "items": [
+            { "name": "Neck Wax", "price": 30 },
+            { "name": "Underarms", "price": 25 },
+            { "name": "Half Arms", "price": 40 },
+            { "name": "Full Arms", "price": 50 },
+            { "name": "Chest or Stomach", "price": 45 },
+            { "name": "Chest & Stomach", "price": 60 },
+            { "name": "Back or Shoulders", "price": 45 },
+            { "name": "Back & Shoulders", "price": 60 },
+            { "name": "Back, Shoulders, Neck & 1/4 Arms", "price": 70 },
+            { "name": "Half Legs", "price": 44 },
+            { "name": "Full Legs", "price": 65 },
+            { "name": "Buttocks", "price": 40 },
+            { "name": "Speedo Line", "price": 35 },
+            { "name": "Manzilian / XXX (All Off)", "price": 80 },
+            { "name": "Full Body (Excluding Intimate)", "price": 275 },
+            { "name": "Full Body (Including XXX / Brazilian)", "price": 350 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mens-edit",
+      "name": "Men's Edit",
+      "shortName": "Men's Edit",
+      "h1": "Men's Edit",
+      "title": "Men's Edit Collingwood | Genesis Beauty Lounge",
+      "description": "Men's grooming prices in Collingwood: brows, beard definition, facials, lashes and body waxing at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Brows, beard lines, facials, lashes and body waxing for men at 292 Smith Street, Collingwood.",
+      "photo": "mens-edit",
+      "photoAlt": "A man seated on a treatment bed, seen from behind, with a towel around his waist",
+      "tile": "tile-men",
+      "tileAlt": "Close view of a man's face with neat, natural brows and light stubble",
+      "alsoShow": {
+        "category": "waxing",
+        "group": "Men's Body & Intimate Waxing",
+        "servicesNote": "Men's body waxing prices are listed under"
+      },
+      "groups": [
+        {
+          "title": "Brows & Facial Grooming",
+          "items": [
+            { "name": "Brow Groom", "price": 32 },
+            { "name": "Brow Trim", "price": 12 },
+            { "name": "Brow Tint", "price": 22 },
+            { "name": "Brow Grey Coverage", "price": 22 },
+            { "name": "Beard / Stubble Definition", "price": 20 },
+            { "name": "In Ear Wax", "price": 15 },
+            { "name": "Whole Ear Wax", "price": 30 },
+            { "name": "Nostrils Wax", "price": 20 }
+          ]
+        },
+        {
+          "title": "Men's Facials",
+          "items": [
+            { "name": "Men's Express Facial", "duration": "30 mins", "price": 85 },
+            { "name": "Men's Deep Cleansing Facial", "duration": "60 mins", "price": 140 }
+          ]
+        },
+        {
+          "title": "Lashes",
+          "items": [
+            { "name": "Natural Lash Tint", "price": 32 },
+            { "name": "Natural Lash Lift", "price": 95 },
+            { "name": "Natural Lash Extensions", "price": 65 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "packages",
+      "name": "Genesis Packages",
+      "shortName": "Packages",
+      "h1": "Genesis Packages",
+      "title": "Genesis Packages Collingwood | Genesis Beauty Lounge",
+      "description": "Genesis Packages in Collingwood: set prices for face, brows, lashes and The Works at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Set packages for the face, brows and lashes, each at one price. Ask us what is included when you book.",
+      "photo": "packages",
+      "photoAlt": "Close view of a woman with natural brows and lashes, looking softly to one side",
+      "tile": "tile-packages",
+      "tileAlt": "Close view of a woman with natural brows and lashes, looking softly to one side",
+      "groups": [
+        {
+          "title": "Face",
+          "items": [
+            { "name": "Genesis Full Face", "price": 69 },
+            { "name": "Genesis Half Face", "price": 59 }
+          ]
+        },
+        {
+          "title": "Brows or Lashes",
+          "items": [
+            { "name": "Genesis Natural Lashes", "price": 105 },
+            { "name": "Genesis Long Lasting Natural Lashes", "price": 112 },
+            { "name": "Genesis Brow Sculpt", "price": 115 },
+            { "name": "Genesis Hybrid Brow Sculpt", "price": 132 },
+            { "name": "Genesis Henna Brow Sculpt", "price": 148 }
+          ]
+        },
+        {
+          "title": "The Works",
+          "items": [
+            { "name": "The Works Essentials", "price": 75 },
+            { "name": "The Works Natural", "price": 165 },
+            { "name": "The Works Signature", "price": 185 },
+            { "name": "The Works Signature: Lash Extensions", "price": 265 },
+            { "name": "The Works Signature: Refill", "price": 200 }
+          ]
+        },
+        {
+          "title": "Add-Ons",
+          "items": [
+            { "name": "Upgrade to Hybrid Lash Tint", "price": 15 },
+            { "name": "Add on Lip or Chin", "price": 10 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cosmetic-tattoo",
+      "name": "Cosmetic Tattoo Bar",
+      "shortName": "Cosmetic Tattoo",
+      "h1": "Cosmetic Tattoo Bar in Collingwood",
+      "title": "Cosmetic Tattoo Bar Collingwood | Genesis Beauty Lounge",
+      "description": "Cosmetic tattoo prices in Collingwood: brows, eye liner, lips and touch ups at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Cosmetic tattoo for brows, eye liner and lips, with touch ups and colour correction. The consultation fee is redeemable on booking.",
+      "photo": "cosmetic-tattoo",
+      "photoAlt": "Close view of natural, softly rose coloured lips",
+      "tile": "tile-cosmetic-tattoo",
+      "tileAlt": "Close view of natural, softly rose coloured lips",
+      "groups": [
+        {
+          "title": "Consultation",
+          "items": [
+            { "name": "Consultation", "note": "redeemable on booking", "price": 50 }
+          ]
+        },
+        {
+          "title": "Brows",
+          "items": [
+            { "name": "Microblading", "price": 650 },
+            { "name": "Ombre Powder Brows", "price": 650 },
+            { "name": "3D Hybrid Brows: Microblading", "price": 690 },
+            { "name": "Nano Brows Hair Stroke", "price": 800 },
+            { "name": "3D Hybrid Brows: Nano Hair Stroke", "price": 890 }
+          ]
+        },
+        {
+          "title": "Eye Liner",
+          "items": [
+            {
+              "name": "Lash Line Enhancement",
+              "prices": [
+                { "label": "Top", "price": 490 },
+                { "label": "Top & Bottom", "price": 600 }
+              ]
+            },
+            {
+              "name": "Wing / Classic Eye Liner",
+              "prices": [
+                { "label": "Top", "price": 590 },
+                { "label": "Top & Bottom", "price": 700 }
+              ]
+            },
+            {
+              "name": "Smokey / Shadow Eye Liner",
+              "prices": [
+                { "label": "Top", "price": 590 },
+                { "label": "Top & Bottom", "price": 600 }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lips",
+          "items": [
+            { "name": "Lip Blushing", "price": 560 },
+            { "name": "Full Colour Lip Tattoo", "price": 590 },
+            { "name": "Dark Lip Neutralisation", "price": 450 }
+          ]
+        },
+        {
+          "title": "Touch Ups (Existing)",
+          "items": [
+            { "name": "4 to 8 weeks", "price": 280 },
+            { "name": "4 to 12 months", "price": 380 },
+            { "name": "12 to 24 months", "price": 550 }
+          ]
+        },
+        {
+          "title": "Touch Ups (New)",
+          "items": [
+            { "name": "4 to 12 months", "price": 550 },
+            { "name": "Brow Colour Correction", "price": 950 }
+          ]
+        }
+      ]
+    }
+  ]
+}

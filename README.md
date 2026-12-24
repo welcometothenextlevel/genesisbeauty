@@ -1,50 +1,64 @@
 # Genesis Beauty Lounge
 
 Preview website for Genesis Beauty Lounge, 292 Smith Street, Collingwood VIC 3066.
-Plain HTML, CSS and vanilla JavaScript. No framework and no build step: edit the files directly.
+Plain HTML, CSS and vanilla JavaScript. No framework and nothing to install.
+
+## Changing a price
+
+1. Edit the price in `data/menu.json`. It is the only place a price is written.
+2. Run this command (it needs Node.js and nothing else):
+
+   ```
+   node scripts/build.mjs
+   ```
+
+3. Commit and push. The script writes the prices into the pages as normal text and prints the count per category.
+
+## Turning the nail prices on
+
+In `data/menu.json`, change `"showNailPrices": false` to `true` and run the command above.
+The Nail Bar page and the Services page then show the price list, and every "Coming soon" line
+(home tile, menus, footer, booking form) goes away. No layout change is needed.
+
+## Swapping the logo
+
+Replace the files in `assets/brand/`, keeping the same names. Then run `node scripts/build.mjs`, which
+reads the new logo's proportions so it is never stretched. The paths are listed once, in `data/site.json`.
+
+| File | Size | Used for |
+| --- | --- | --- |
+| `logo.webp` | 320 x 138 | Header and footer, 1x (transparent) |
+| `logo-2x.webp` | 640 x 276 | Header and footer, 2x (transparent) |
+| `logo.png` | 640 x 276 | Fallback for old browsers (transparent) |
+| `share.jpg` | 1200 x 630 | Social share image |
+| `favicon.ico` | 16, 32 and 48 | Browser tab |
+| `favicon-32.png` | 32 x 32 | Browser tab |
+| `favicon-192.png` | 192 x 192 | Android |
+| `apple-touch-icon.png` | 180 x 180 | iPhone home screen |
+
+The logo sits on black (`#0B0B0B`), so a new one must be light.
 
 ## Structure
 
 ```
+data/menu.json          Categories, services, prices, page titles and intros
+data/site.json          Site address, logo files, titles of the other pages
+scripts/build.mjs       Writes the pages from the two files above
 index.html              Home
-services/index.html     Full menu
-waxing/index.html       Waxing
-mens-waxing/index.html  Men
-brows/index.html        Brows
-lashes/index.html       Lashes
-facials/index.html      Facials
-spray-tan/index.html    Spray tan
-hair/index.html         Hair (menu coming soon)
+services/index.html     Full price list
 about/index.html        About
 book/index.html         Booking request
+hair, nails, brows, lashes, facials, waxing, mens-edit, packages, cosmetic-tattoo
+                        One page per category
 assets/css/style.css    The one shared stylesheet
 assets/js/main.js       The one small script
-assets/img, assets/fonts
 ```
 
-Every path is relative, so the site works in a subfolder (GitHub Pages) and on a custom domain.
-After changing `style.css` or `main.js`, bump the `?v=4` number on the two tags that load them in each page.
-
-## DRAFT: the service menu
-
-The whole menu (service names, the one line descriptions, the "Good to know" tips, and the
-Facials, Spray tan and Hair text) is a **draft to be confirmed with the client**.
-Draft blocks are marked in the HTML with `<!-- DRAFT ... -->` comments and `data-draft="true"`.
-Each service appears twice: on its category page and on `services/index.html`.
-
-## Adding prices
-
-Every service row ends with an empty price slot:
-
-```html
-<p class="service__price"></p>
-```
-
-It is hidden while empty. Type a price between the tags and it shows on the right of the row:
-
-```html
-<p class="service__price">$00</p>
-```
+- The nine category pages and `sitemap.xml` are written in full by the script. Do not edit them by hand.
+- In Home, Services, About and Book, only the parts between `<!-- build:... -->` and `<!-- /build:... -->`
+  are written by the script. Edit the rest by hand.
+- Run the script after changing `style.css` or `main.js` too: it updates the version number on their links.
+- Every path is relative, so the site works in a subfolder (GitHub Pages) and on a custom domain.
 
 ## Booking
 
@@ -53,23 +67,16 @@ It is hidden while empty. Type a price between the tags and it shows on the righ
   "preview, not connected" message and sends nothing.
 - **Online booking system.** Open `assets/js/main.js` and paste the booking address into
   `BOOKING_URL` at the top. Every "Book" button on the site then opens that address.
-  Left empty, the buttons open the Book page.
 
 ## Images
 
 All photographs were generated with SpyBox (Nano Banana 3) as atmosphere only.
-They do not show the salon, its work or its clients. Replace them with real photos when available
-(keep the file names and sizes, or update `width`, `height` and `srcset`).
+They do not show the salon, its work or its clients.
 
 ## Go live list
 
-Waiting on the client or on launch:
-
-- Phone number, email address, opening hours, opening date
-- Prices
-- Confirmed service menu, hair menu, facial menu, spray tan details
+- Final logo, phone number, email address, opening hours, opening date
+- Nail Bar opening
 - Booking system link (`BOOKING_URL`) and Formspree form ID
 - Social media links
-- Domain name, then: canonical tags, `sitemap.xml`, `robots.txt`, `og:url`, and change the
-  `og:image` address (currently the GitHub Pages address) to the domain
-- Add phone, opening hours, url and image to the BeautySalon structured data once confirmed
+- Domain name: change `baseUrl` in `data/site.json`, run the script, and add a `robots.txt` that points to `sitemap.xml`

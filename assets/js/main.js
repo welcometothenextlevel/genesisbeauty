@@ -44,7 +44,7 @@
     });
   }
 
-  /* Desktop services list */
+  /* Desktop services list: opens on hover, click, tap, Enter or Space */
   var item = doc.querySelector('.nav__item');
   var toggle = item && item.querySelector('.nav__toggle');
   function setSub(open) {
@@ -57,6 +57,9 @@
     });
     doc.addEventListener('click', function (e) {
       if (!item.contains(e.target)) setSub(false);
+    });
+    item.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) setSub(false);
     });
   }
 

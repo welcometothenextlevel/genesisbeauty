@@ -1,0 +1,354 @@
+#!/usr/bin/env node
+/* Genesis Beauty Lounge: page generator. No packages to install.
+   Run it from anywhere after changing data/menu.json or data/site.json:
+
+     node scripts/build.mjs
+
+   It writes every price into the pages as plain HTML. Nothing is loaded in the browser.
+   - Home, Services, About and Book: only the parts between <!-- build:... --> and
+     <!-- /build:... --> are replaced. Everything else in those files is edited by hand.
+   - The nine category pages and sitemap.xml are written in full. Do not edit them by hand. */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const { settings, categories } = JSON.parse(read('data/menu.json'));
+const site = JSON.parse(read('data/site.json'));
+const brand = site.brand;
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const hash = (p) => createHash('md5').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
+const money = (n) => '$' + n;
+
+/* The one switch: "showNailPrices" in data/menu.json */
+const isSoon = (c) => c.slug === 'nails' && !settings.showNailPrices;
+const info = (c) => (isSoon(c) ? { ...c, ...c.comingSoon } : c);
+const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
+
+/* Width and height of the logo, read from the file so a new logo is never stretched */
+const png = readFileSync(join(ROOT, brand.logoPng));
+const logoW = png.readUInt32BE(16);
+const logoH = png.readUInt32BE(20);
+
+/* ---------- Shared parts ---------- */
+const logo = (up, attrs = '') =>
+  `<picture><source type="image/webp" srcset="${up}${brand.logoWebp1x} 1x, ${up}${brand.logoWebp2x} 2x"><img src="${up}${brand.logoPng}" width="${logoW}" height="${logoH}" alt="Genesis Beauty Lounge"${attrs}></picture>`;
+
+const schema = () => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: 'Genesis Beauty Lounge',
+  url: site.baseUrl,
+  image: site.baseUrl + brand.shareImage,
+  address: { '@type': 'PostalAddress', streetAddress: '292 Smith Street', addressLocality: 'Collingwood', addressRegion: 'VIC', postalCode: '3066', addressCountry: 'AU' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services',
+    itemListElement: categories.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${site.baseUrl}${c.slug}/` } })),
+  },
+}).replace(/</g, '\\u003c');
+
+const head = (page, up) => {
+  const url = site.baseUrl + page.path;
+  return `<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genesis Beauty Lounge">
+<meta property="og:locale" content="en_AU">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:image" content="${site.baseUrl}${brand.shareImage}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(brand.shareImageAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${up}${brand.faviconIco}" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="${up}${brand.favicon32}">
+<link rel="icon" type="image/png" sizes="192x192" href="${up}${brand.favicon192}">
+<link rel="apple-touch-icon" href="${up}${brand.appleTouchIcon}">
+<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}assets/css/style.css?v=${hash('assets/css/style.css')}">
+<script type="application/ld+json">${schema()}</script>`;
+};
+
+const cur = (on) => (on ? ' aria-current="page"' : '');
+const chevron = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+
+const header = (path, up) => {
+  const inServices = path === 'services/' || categories.some((c) => path === c.slug + '/');
+  const links = (pad) => [
+    ...categories.map((c) => `${pad}<li><a href="${up}${c.slug}/"${cur(path === c.slug + '/')}><span>${esc(c.name)}</span>${soonTag(c)}</a></li>`),
+    `${pad}<li><a href="${up}services/"${cur(path === 'services/')}><span>All services and prices</span></a></li>`,
+  ].join('\n');
+  return `<header class="header">
+  <div class="wrap header__in">
+    <a class="brand" href="${up || './'}">${logo(up)}</a>
+    <div class="header__right">
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li class="nav__item">
+            <button class="nav__toggle${inServices ? ' is-current' : ''}" type="button" aria-expanded="false" aria-controls="nav-services">Services${chevron}</button>
+            <ul class="nav__sub" id="nav-services">
+${links('              ')}
+            </ul>
+          </li>
+          <li><a href="${up}about/"${cur(path === 'about/')}>About</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--small" href="${up}book/" data-book${cur(path === 'book/')}>Book</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="panel" id="menu" aria-label="Menu">
+  <ul class="panel__main">
+    <li>
+      <details${inServices ? ' open' : ''}>
+        <summary${inServices ? ' class="is-current"' : ''}>Services${chevron}</summary>
+        <ul class="panel__sub">
+${links('          ')}
+        </ul>
+      </details>
+    </li>
+    <li><a href="${up}about/"${cur(path === 'about/')}>About</a></li>
+    <li><a href="${up}book/" data-book${cur(path === 'book/')}>Book</a></li>
+  </ul>
+  <div class="panel__foot">
+    <span class="label">Opening soon</span>
+    <address>292 Smith Street<br>Collingwood VIC 3066</address>
+  </div>
+</nav>`;
+};
+
+const footer = (path, up) => {
+  const home = up || './';
+  return `<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="${home}">${logo(up, ' loading="lazy" decoding="async"')}</a>
+        <span class="label">Opening soon</span>
+        <address>292 Smith Street<br>Collingwood VIC 3066</address>
+      </div>
+      <div class="footer__cols">
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+${categories.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a></li>`).join('\n')}
+          </ul>
+        </nav>
+        <nav aria-label="Pages">
+          <h2>Lounge</h2>
+          <ul>
+            <li><a href="${home}">Home</a></li>
+            <li><a href="${up}services/">All services</a></li>
+            <li><a href="${up}about/">About</a></li>
+            <li><a href="${home}#find-us">Find us</a></li>
+            <li><a href="${up}book/" data-book>Book</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>&copy; Genesis Beauty Lounge. Images are for atmosphere only.</p>
+      <p>Website by <a href="https://nextdigitalevel.com">Next Digital Level</a></p>
+    </div>
+  </div>
+</footer>
+${path === 'book/' ? '' : `
+<div class="bookbar">
+  <p>Opening soon on Smith Street</p>
+  <a class="btn" href="${up}book/" data-book>Book now</a>
+</div>
+`}
+<script src="${up}assets/js/main.js?v=${hash('assets/js/main.js')}" defer></script>`;
+};
+
+/* ---------- Price lists ---------- */
+const row = (i) => {
+  const small = i.duration || i.note;
+  const amount = i.prices
+    ? `<span class="price__amount price__amount--two">${i.prices.map((p) => `<span class="price__opt"><span class="price__label">${esc(p.label)}</span> <span>${money(p.price)}</span></span>`).join(' ')}</span>`
+    : `<span class="price__amount">${money(i.price)}</span>`;
+  return `<li class="price"><span class="price__name">${esc(i.name)}${small ? ` <small>${esc(small)}</small>` : ''}</span> ${amount}</li>`;
+};
+const list = (g) => `<ul class="prices">\n${g.items.map((i) => '  ' + row(i)).join('\n')}\n</ul>`;
+
+const soonCard = (c, tag) => `<div class="note-card">
+  <p class="label">${esc(c.name)}</p>
+  <${tag}>${esc(c.comingSoon.heading)}</${tag}>
+  <p>${esc(c.comingSoon.text)}</p>
+</div>`;
+
+const extraGroups = (c) => {
+  if (!c.alsoShow) return [];
+  const g = categories.find((x) => x.slug === c.alsoShow.category)?.groups.find((x) => x.title === c.alsoShow.group);
+  if (!g) throw new Error(`${c.slug}: alsoShow does not match a group`);
+  return [g];
+};
+
+/* Services page: every category once, with its groups */
+const servicesIndex = () => `<nav class="index" aria-label="Service categories">
+  <ul>
+${categories.map((c) => `    <li><a href="#${c.slug}">${esc(c.shortName)}</a></li>`).join('\n')}
+  </ul>
+</nav>`;
+
+const servicesMenu = () => categories.map((c) => {
+  const other = c.alsoShow && categories.find((x) => x.slug === c.alsoShow.category);
+  const body = isSoon(c)
+    ? soonCard(c, 'h3')
+    : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
+      c.groups.map((g) => `<section class="sub">\n<h3>${esc(g.title)}</h3>\n${list(g)}\n</section>`).join('\n') +
+      (other ? `\n<p class="group__note">${esc(c.alsoShow.servicesNote)} <a href="#${other.slug}">${esc(other.name)}</a>.</p>` : '');
+  return `<section class="group" id="${c.slug}" aria-labelledby="g-${c.slug}">
+<div class="group__head">
+<h2 id="g-${c.slug}">${esc(c.name)}</h2>
+<a class="link" href="../${c.slug}/">Open the ${esc(c.name)} page</a>
+</div>
+<div class="group__body">
+${body}
+</div>
+</section>`;
+}).join('\n');
+
+/* Home page tiles */
+const tiles = () => `<div class="tiles">
+${categories.map((c, n) => {
+  const last = n === categories.length - 1 && categories.length % 2 === 1;
+  return `  <a class="tile${last ? ' tile--last' : ''} reveal" href="${c.slug}/">
+    <img src="assets/img/${c.tile}-480.webp" srcset="assets/img/${c.tile}-480.webp 480w, assets/img/${c.tile}-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, ${last ? '92vw' : '46vw'}" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
+    <span class="tile__label">${esc(c.shortName)}${soonTag(c, 'tile__sub')}</span>
+  </a>`;
+}).join('\n')}
+</div>`;
+
+const options = () => `<option value="" selected disabled>Choose a service</option>
+${categories.map((c) => `<option value="${esc(c.name)}"${isSoon(c) ? ' disabled' : ''}>${esc(c.name)}${isSoon(c) ? ' (coming soon)' : ''}</option>`).join('\n')}`;
+
+const names = () => {
+  const n = categories.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
+  return `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
+};
+
+/* ---------- Category pages ---------- */
+const categoryPage = (raw) => {
+  const c = info(raw);
+  const path = c.slug + '/';
+  const up = '../';
+  const img = `${up}assets/img/${c.photo}`;
+  const groups = [...c.groups, ...extraGroups(c)];
+  const menu = isSoon(raw)
+    ? soonCard(raw, 'h2')
+    : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
+      groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}">\n<h2 id="m-${n + 1}">${esc(g.title)}</h2>\n${list(g)}\n</section>`).join('\n');
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<!-- Written by scripts/build.mjs from data/menu.json. Do not edit this file by hand. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${head({ path, title: c.title, description: c.description }, up)}
+</head>
+<body class="has-bookbar">
+<a class="skip" href="#main">Skip to content</a>
+
+${header(path, up)}
+
+<main id="main">
+  <section class="phero">
+    <div class="wrap phero__in">
+      <div class="phero__text">
+        <p class="label crumb"><a href="${up}services/">Services</a><span aria-hidden="true">/</span><span>${esc(c.name)}</span></p>
+        <h1>${esc(c.h1)}</h1>
+        <p class="lede">${esc(c.intro)}</p>
+      </div>
+      <div class="phero__media">
+        <img src="${img}-640.webp" srcset="${img}-400.webp 400w, ${img}-640.webp 640w, ${img}-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap pricelist">
+${menu}
+  </div>
+
+  <section class="band section--tight">
+    <div class="wrap cta reveal">
+      <div>
+        <p class="label">Opening soon</p>
+        <h2>292 Smith Street, Collingwood</h2>
+      </div>
+      <a class="btn" href="${up}book/" data-book>Book your first visit</a>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap more reveal">
+      <p class="label">More services</p>
+      <ul>
+${categories.filter((x) => x.slug !== c.slug).map((x) => `        <li><a href="${up}${x.slug}/">${esc(x.shortName)}${soonTag(x)}</a></li>`).join('\n')}
+      </ul>
+    </div>
+  </section>
+</main>
+
+${footer(path, up)}
+</body>
+</html>
+`;
+};
+
+/* ---------- Write ---------- */
+const written = [];
+const write = (p, text) => {
+  mkdirSync(join(ROOT, dirname(p)), { recursive: true });
+  if (existsSync(join(ROOT, p)) && read(p) === text) return;
+  writeFileSync(join(ROOT, p), text);
+  written.push(p);
+};
+
+for (const page of Object.values(site.pages)) {
+  const file = page.path + 'index.html';
+  const up = page.path ? '../' : '';
+  const parts = {
+    head: () => head(page, up),
+    header: () => header(page.path, up),
+    footer: () => footer(page.path, up),
+    tiles, options, names,
+    'services-index': servicesIndex,
+    'services-menu': servicesMenu,
+  };
+  const html = read(file).replace(/<!-- build:([\w-]+) -->[\s\S]*?<!-- \/build:\1 -->/g, (m, name) => {
+    if (!parts[name]) throw new Error(`${file}: unknown part "${name}"`);
+    return `<!-- build:${name} -->\n${parts[name]()}\n<!-- /build:${name} -->`;
+  });
+  write(file, html);
+}
+for (const c of categories) write(`${c.slug}/index.html`, categoryPage(c));
+
+const paths = [...Object.values(site.pages).map((p) => p.path), ...categories.map((c) => c.slug + '/')];
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}
+</urlset>
+`);
+
+/* ---------- Count ---------- */
+const count = (c) => c.groups.reduce((t, g) => t + g.items.reduce((s, i) => s + (i.prices ? i.prices.length : 1), 0), 0);
+let all = 0, shown = 0;
+for (const c of categories) {
+  all += count(c);
+  if (!isSoon(c)) shown += count(c);
+  console.log(`${String(count(c)).padStart(4)}  ${c.name}${isSoon(c) ? ' (hidden, coming soon)' : ''}`);
+}
+console.log(`${String(all).padStart(4)}  prices in data/menu.json, ${shown} shown on the site`);
+console.log(written.length ? `Updated: ${written.join(', ')}` : 'Pages already up to date.');

@@ -1,0 +1,36 @@
+{
+  "baseUrl": "https://welcometothenextlevel.github.io/genesisbeauty/",
+  "brand": {
+    "logoWebp1x": "assets/brand/logo.webp",
+    "logoWebp2x": "assets/brand/logo-2x.webp",
+    "logoPng": "assets/brand/logo.png",
+    "shareImage": "assets/brand/share.jpg",
+    "shareImageAlt": "The Genesis Beauty Lounge logo on black",
+    "faviconIco": "assets/brand/favicon.ico",
+    "favicon32": "assets/brand/favicon-32.png",
+    "favicon192": "assets/brand/favicon-192.png",
+    "appleTouchIcon": "assets/brand/apple-touch-icon.png"
+  },
+  "pages": {
+    "home": {
+      "path": "",
+      "title": "Genesis Beauty Lounge Collingwood | Waxing, Hair and Beauty",
+      "description": "Genesis Beauty Lounge is opening soon at 292 Smith Street, Collingwood. Waxing, brows, lashes, hair and beauty. Send a request for your first visit."
+    },
+    "services": {
+      "path": "services/",
+      "title": "Services and Prices Collingwood | Genesis Beauty Lounge",
+      "description": "The full price list at Genesis Beauty Lounge, Collingwood: hair, brows, lashes, facials, waxing, men's grooming, packages and cosmetic tattoo."
+    },
+    "about": {
+      "path": "about/",
+      "title": "About Our New Salon | Genesis Beauty Lounge Collingwood",
+      "description": "Genesis Beauty Lounge is a new salon opening soon at 292 Smith Street, Collingwood, for waxing, hair and beauty. Read about the lounge."
+    },
+    "book": {
+      "path": "book/",
+      "title": "Book Your First Visit | Genesis Beauty Lounge Collingwood",
+      "description": "Send a booking request to Genesis Beauty Lounge, opening soon at 292 Smith Street, Collingwood. Choose a service and a day that suits you."
+    }
+  }
+}
