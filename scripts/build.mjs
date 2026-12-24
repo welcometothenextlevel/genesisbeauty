@@ -301,9 +301,9 @@ ${categories.map((c) => {
 }).join('\n')}
 </div>`;
 
-/* Booking form: only the categories that can be booked */
+/* Booking form: only the categories that can be booked. "bookingName" replaces the name in the list. */
 const options = () => `<option value="" selected disabled>Choose a service</option>
-${available.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('\n')}`;
+${available.map((c) => `<option value="${esc(c.bookingName || c.name)}">${esc(c.bookingName || c.name)}</option>`).join('\n')}`;
 
 const names = () => {
   const n = categories.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
