@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=255e6fad">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Genesis Beauty Lounge","url":"https://welcometothenextlevel.github.io/genesisbeauty/","image":"https://welcometothenextlevel.github.io/genesisbeauty/assets/brand/share.jpg","address":{"@type":"PostalAddress","streetAddress":"292 Smith Street","addressLocality":"Collingwood","addressRegion":"VIC","postalCode":"3066","addressCountry":"AU"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Salon","url":"https://welcometothenextlevel.github.io/genesisbeauty/hair/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nail Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/nails/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brow Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/brows/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/lashes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Facial & Skin Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/facials/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Waxing & Intimate Care","url":"https://welcometothenextlevel.github.io/genesisbeauty/waxing/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Men's Edit","url":"https://welcometothenextlevel.github.io/genesisbeauty/mens-edit/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Genesis Packages","url":"https://welcometothenextlevel.github.io/genesisbeauty/packages/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cosmetic Tattoo Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/cosmetic-tattoo/"}}]}}</script>
+<link rel="stylesheet" href="../assets/css/style.css?v=24c62c53">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Genesis Beauty Lounge","url":"https://welcometothenextlevel.github.io/genesisbeauty/","image":"https://welcometothenextlevel.github.io/genesisbeauty/assets/brand/share.jpg","address":{"@type":"PostalAddress","streetAddress":"292 Smith Street","addressLocality":"Collingwood","addressRegion":"VIC","postalCode":"3066","addressCountry":"AU"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hair Salon","url":"https://welcometothenextlevel.github.io/genesisbeauty/hair/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Brow Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/brows/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Lash Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/lashes/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Facial & Skin Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/facials/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Waxing & Intimate Care","url":"https://welcometothenextlevel.github.io/genesisbeauty/waxing/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Men's Edit","url":"https://welcometothenextlevel.github.io/genesisbeauty/mens-edit/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Genesis Packages","url":"https://welcometothenextlevel.github.io/genesisbeauty/packages/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Cosmetic Tattoo Bar","url":"https://welcometothenextlevel.github.io/genesisbeauty/cosmetic-tattoo/"}}]}}</script>
 </head>
 <body class="has-bookbar">
 <a class="skip" href="#main">Skip to content</a>
@@ -198,11 +198,43 @@
   </div>
 </footer>
 
+<dialog class="popup" id="popup" aria-labelledby="popup-title" data-delay="4" data-days="7">
+  <div class="popup__in" tabindex="-1">
+    <div class="popup__media">
+      <img src="../assets/img/popup-portrait-480.webp" srcset="../assets/img/popup-portrait-480.webp 480w, ../assets/img/popup-portrait-800.webp 800w" sizes="(min-width: 700px) 360px, 100vw" width="800" height="1000" alt="Close portrait of a woman with defined dark brows and a relaxed smile" loading="lazy" decoding="async">
+    </div>
+    <div class="popup__body">
+      <button class="popup__close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <h2 id="popup-title">Opening soon on Smith Street</h2>
+      <p class="popup__text">Leave your details and be the first to know when Genesis Beauty Lounge opens.</p>
+      <form class="form popup__form" action="https://formspree.io/f/FORMSPREE_ID" method="POST" data-request data-thanks="Thank you. We will let you know as soon as we open.">
+        <input type="hidden" name="_subject" value="Opening news request, Genesis Beauty Lounge">
+        <input type="hidden" name="source" value="Pop up">
+        <div class="form__trap" aria-hidden="true">
+          <label for="popup-gotcha">Leave this field empty</label>
+          <input type="text" id="popup-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="popup-name">Name</label>
+          <input type="text" id="popup-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="popup-contact">Email or mobile</label>
+          <input type="text" id="popup-contact" name="contact" required>
+        </div>
+        <button class="btn" type="submit">Keep me posted</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="popup__small">We will only use your details to tell you about the opening.</p>
+    </div>
+  </div>
+</dialog>
+
 <div class="bookbar">
   <p>Opening soon on Smith Street</p>
   <a class="btn" href="../book/" data-book>Book now</a>
 </div>
 
-<script src="../assets/js/main.js?v=283ce901" defer></script>
+<script src="../assets/js/main.js?v=d50c3053" defer></script>
 </body>
 </html>

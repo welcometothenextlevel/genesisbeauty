@@ -347,7 +347,7 @@
       "intro": "Brows, beard lines, facials, lashes and body waxing for men at 292 Smith Street, Collingwood.",
       "photo": "mens-edit",
       "photoAlt": "A man seated on a treatment bed, seen from behind, with a towel around his waist",
-      "tile": "tile-men",
+      "tile": "tile-mens-edit",
       "tileAlt": "Close view of a man's face with neat, natural brows and light stubble",
       "alsoShow": {
         "category": "waxing",
@@ -394,9 +394,9 @@
       "description": "Genesis Packages in Collingwood: set prices for face, brows, lashes and The Works at Genesis Beauty Lounge, 292 Smith Street.",
       "intro": "Set packages for the face, brows and lashes, each at one price. Ask us what is included when you book.",
       "photo": "packages",
-      "photoAlt": "Close view of a woman with natural brows and lashes, looking softly to one side",
+      "photoAlt": "A woman with a soft smile resting her hand on her cheek",
       "tile": "tile-packages",
-      "tileAlt": "Close view of a woman with natural brows and lashes, looking softly to one side",
+      "tileAlt": "A woman with a soft smile resting her hand on her cheek",
       "groups": [
         {
           "title": "Face",
@@ -443,9 +443,10 @@
       "description": "Cosmetic tattoo prices in Collingwood: brows, eye liner, lips and touch ups at Genesis Beauty Lounge, 292 Smith Street.",
       "intro": "Cosmetic tattoo for brows, eye liner and lips, with touch ups and colour correction. The consultation fee is redeemable on booking.",
       "photo": "cosmetic-tattoo",
-      "photoAlt": "Close view of natural, softly rose coloured lips",
+      "photoAlt": "Close view of a woman's face with natural brows and softly defined lips",
       "tile": "tile-cosmetic-tattoo",
-      "tileAlt": "Close view of natural, softly rose coloured lips",
+      "tileWide": "tile-cosmetic-tattoo-wide",
+      "tileAlt": "Close view of a woman's face with natural brows and softly defined lips",
       "groups": [
         {
           "title": "Consultation",

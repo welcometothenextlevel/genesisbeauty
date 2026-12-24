@@ -26,6 +26,7 @@ const money = (n) => '$' + n;
 /* The one switch: "showNailPrices" in data/menu.json */
 const isSoon = (c) => c.slug === 'nails' && !settings.showNailPrices;
 const info = (c) => (isSoon(c) ? { ...c, ...c.comingSoon } : c);
+const available = categories.filter((c) => !isSoon(c));
 const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
 
 /* Width and height of the logo, read from the file so a new logo is never stretched */
@@ -47,7 +48,7 @@ const schema = () => JSON.stringify({
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',
-    itemListElement: categories.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${site.baseUrl}${c.slug}/` } })),
+    itemListElement: available.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${site.baseUrl}${c.slug}/` } })),
   },
 }).replace(/</g, '\\u003c');
 
@@ -72,10 +73,60 @@ const head = (page, up) => {
 <link rel="icon" type="image/png" sizes="32x32" href="${up}${brand.favicon32}">
 <link rel="icon" type="image/png" sizes="192x192" href="${up}${brand.favicon192}">
 <link rel="apple-touch-icon" href="${up}${brand.appleTouchIcon}">
-<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+${page.path === '' ? heroPreload() + '\n' : ''}<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/css/style.css?v=${hash('assets/css/style.css')}">
 <script type="application/ld+json">${schema()}</script>`;
+};
+
+/* ---------- Home hero: three portraits, the first one in the HTML, the others added by the script ---------- */
+const heroSizes = '(min-width: 900px) 54vw, 100vw';
+const heroSet = (h) => [800, 1200, 1800].map((w) => `${h.image}-${w}.webp ${w}w`).join(', ');
+const heroPreload = () => `<link rel="preload" as="image" href="${site.hero[0].image}-1200.webp" imagesrcset="${heroSet(site.hero[0])}" imagesizes="${heroSizes}">`;
+const heroMedia = () => {
+  const [first, ...rest] = site.hero;
+  const slides = rest.map((h) => ({ src: `${h.image}-1200.webp`, srcset: heroSet(h), sizes: heroSizes, alt: h.alt }));
+  return `<div class="hero__media" data-slides="${esc(JSON.stringify(slides))}">
+  <img src="${first.image}-1200.webp" srcset="${heroSet(first)}" sizes="${heroSizes}" width="1800" height="1200" alt="${esc(first.alt)}" fetchpriority="high" decoding="async">
+</div>`;
+};
+
+/* ---------- Pop up (every page except Book). Its words and timing are in data/site.json ---------- */
+const popup = (up) => {
+  const p = site.popup;
+  if (!p || !p.enabled) return '';
+  return `
+<dialog class="popup" id="popup" aria-labelledby="popup-title" data-delay="${p.delaySeconds}" data-days="${p.rememberDays}">
+  <div class="popup__in" tabindex="-1">
+    <div class="popup__media">
+      <img src="${up}${p.image}-480.webp" srcset="${up}${p.image}-480.webp 480w, ${up}${p.image}-800.webp 800w" sizes="(min-width: 700px) 360px, 100vw" width="800" height="1000" alt="${esc(p.imageAlt)}" loading="lazy" decoding="async">
+    </div>
+    <div class="popup__body">
+      <button class="popup__close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <h2 id="popup-title">${esc(p.headline)}</h2>${p.offer ? `\n      <p class="popup__offer">${esc(p.offer)}</p>` : ''}
+      <p class="popup__text">${esc(p.text)}</p>
+      <form class="form popup__form" action="${esc(site.formEndpoint)}" method="POST" data-request data-thanks="${esc(p.thanks)}">
+        <input type="hidden" name="_subject" value="Opening news request, Genesis Beauty Lounge">
+        <input type="hidden" name="source" value="Pop up">
+        <div class="form__trap" aria-hidden="true">
+          <label for="popup-gotcha">Leave this field empty</label>
+          <input type="text" id="popup-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="popup-name">Name</label>
+          <input type="text" id="popup-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="popup-contact">Email or mobile</label>
+          <input type="text" id="popup-contact" name="contact" required>
+        </div>
+        <button class="btn" type="submit">${esc(p.button)}</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </form>${p.smallPrint ? `\n      <p class="popup__small">${esc(p.smallPrint)}</p>` : ''}
+    </div>
+  </div>
+</dialog>
+`;
 };
 
 const cur = (on) => (on ? ' aria-current="page"' : '');
@@ -163,7 +214,7 @@ ${categories.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c
     </div>
   </div>
 </footer>
-${path === 'book/' ? '' : `
+${path === 'book/' ? '' : popup(up)}${path === 'book/' ? '' : `
 <div class="bookbar">
   <p>Opening soon on Smith Street</p>
   <a class="btn" href="${up}book/" data-book>Book now</a>
@@ -224,15 +275,21 @@ ${body}
 const tiles = () => `<div class="tiles">
 ${categories.map((c, n) => {
   const last = n === categories.length - 1 && categories.length % 2 === 1;
+  const t = `assets/img/${c.tile}`;
+  const img = `<img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">`;
+  const wide = last && c.tileWide
+    ? `<picture><source media="(max-width: 1023px)" srcset="assets/img/${c.tileWide}-640.webp 640w, assets/img/${c.tileWide}-1200.webp 1200w" sizes="92vw" width="1200" height="750">${img}</picture>`
+    : img;
   return `  <a class="tile${last ? ' tile--last' : ''} reveal" href="${c.slug}/">
-    <img src="assets/img/${c.tile}-480.webp" srcset="assets/img/${c.tile}-480.webp 480w, assets/img/${c.tile}-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, ${last ? '92vw' : '46vw'}" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
+    ${wide}
     <span class="tile__label">${esc(c.shortName)}${soonTag(c, 'tile__sub')}</span>
   </a>`;
 }).join('\n')}
 </div>`;
 
+/* Booking form: only the categories that can be booked */
 const options = () => `<option value="" selected disabled>Choose a service</option>
-${categories.map((c) => `<option value="${esc(c.name)}"${isSoon(c) ? ' disabled' : ''}>${esc(c.name)}${isSoon(c) ? ' (coming soon)' : ''}</option>`).join('\n')}`;
+${available.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('\n')}`;
 
 const names = () => {
   const n = categories.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
@@ -324,6 +381,7 @@ for (const page of Object.values(site.pages)) {
     header: () => header(page.path, up),
     footer: () => footer(page.path, up),
     tiles, options, names,
+    'hero-media': heroMedia,
     'services-index': servicesIndex,
     'services-menu': servicesMenu,
   };
@@ -331,7 +389,8 @@ for (const page of Object.values(site.pages)) {
     if (!parts[name]) throw new Error(`${file}: unknown part "${name}"`);
     return `<!-- build:${name} -->\n${parts[name]()}\n<!-- /build:${name} -->`;
   });
-  write(file, html);
+  /* The form address is kept in one place: "formEndpoint" in data/site.json */
+  write(file, html.replace(/(<form\b[^>]*\baction=")[^"]*(")/g, (m, a, b) => a + esc(site.formEndpoint) + b));
 }
 for (const c of categories) write(`${c.slug}/index.html`, categoryPage(c));
 

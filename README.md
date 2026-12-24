@@ -17,8 +17,9 @@ Plain HTML, CSS and vanilla JavaScript. No framework and nothing to install.
 ## Turning the nail prices on
 
 In `data/menu.json`, change `"showNailPrices": false` to `true` and run the command above.
-The Nail Bar page and the Services page then show the price list, and every "Coming soon" line
-(home tile, menus, footer, booking form) goes away. No layout change is needed.
+The Nail Bar page and the Services page then show the price list, every "Coming soon" line
+(home tile, menus, footer) goes away, and Nail Bar joins the booking form and the structured data.
+No layout change is needed.
 
 ## Swapping the logo
 
@@ -37,6 +38,20 @@ reads the new logo's proportions so it is never stretched. The paths are listed 
 | `apple-touch-icon.png` | 180 x 180 | iPhone home screen |
 
 The logo sits on black (`#0B0B0B`), so a new one must be light.
+Every brand colour is a variable at the top of `assets/css/style.css`.
+
+The folder `logo-options/` holds logo versions for the client to compare. It is not linked from any page.
+
+## Pop up
+
+The pop up shows once per visitor, on every page except Book. Its words, timing and photo are under
+`"popup"` in `data/site.json`:
+
+- `offer` is empty. Type a line there and it shows under the headline.
+- `delaySeconds` and `rememberDays` set when it opens and how long it stays away.
+- `"enabled": false` removes it from the site.
+
+Run `node scripts/build.mjs` after any change.
 
 ## Structure
 
@@ -62,9 +77,10 @@ assets/js/main.js       The one small script
 
 ## Booking
 
-- **Formspree.** Both forms (Home and Book) post to `https://formspree.io/f/FORMSPREE_ID`.
-  Replace `FORMSPREE_ID` in `index.html` and `book/index.html`. Until then the form shows a
-  "preview, not connected" message and sends nothing.
+- **Formspree.** The two booking forms and the pop up post to one address: `formEndpoint` in
+  `data/site.json`, currently the placeholder `https://formspree.io/f/FORMSPREE_ID`. Replace
+  `FORMSPREE_ID` there and run `node scripts/build.mjs`. Until then the forms show a
+  "preview, not connected" message and send nothing. Pop up messages carry the field `source: Pop up`.
 - **Online booking system.** Open `assets/js/main.js` and paste the booking address into
   `BOOKING_URL` at the top. Every "Book" button on the site then opens that address.
 
@@ -72,6 +88,7 @@ assets/js/main.js       The one small script
 
 All photographs were generated with SpyBox (Nano Banana 3) as atmosphere only.
 They do not show the salon, its work or its clients.
+The three home page portraits are listed under `"hero"` in `data/site.json`.
 
 ## Go live list
 

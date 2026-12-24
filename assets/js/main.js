@@ -70,10 +70,72 @@
     if (item && item.classList.contains('is-open')) { setSub(false); toggle.focus({ preventScroll: true }); }
   });
 
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Home hero: the first portrait is in the page. Once everything has loaded, the other
+     portraits are added and fade slowly from one to the next. Not for reduced motion. */
+  var hero = doc.querySelector('.hero__media[data-slides]');
+  if (hero && !reduce) {
+    window.addEventListener('load', function () {
+      try {
+        var slides = JSON.parse(hero.getAttribute('data-slides'));
+        var left = slides.length;
+        slides.forEach(function (sl) {
+          var img = new Image();
+          img.alt = sl.alt;
+          img.decoding = 'async';
+          img.onload = function () { if (--left === 0) hero.classList.add('is-fading'); };
+          img.sizes = sl.sizes;
+          img.srcset = sl.srcset;
+          img.src = sl.src;
+          hero.appendChild(img);
+        });
+      } catch (e) { /* the first portrait stays on its own */ }
+    });
+  }
+
+  /* Pop up. Shown once, a few seconds after the first page a visitor opens, then not again
+     for the number of days set in data/site.json. If the browser will not let us remember,
+     it is not shown at all, so it can never come back on every page. */
+  var pop = doc.getElementById('popup');
+  if (pop && typeof pop.showModal === 'function') {
+    var POP_KEY = 'gbl-opening-popup';
+    var popDays = parseFloat(pop.getAttribute('data-days')) || 7;
+    var popDelay = (parseFloat(pop.getAttribute('data-delay')) || 4) * 1000;
+    var popBack = null;
+    var popSeen = function () {
+      try {
+        var t = parseInt(window.localStorage.getItem(POP_KEY), 10);
+        return !!t && Date.now() - t < popDays * 864e5;
+      } catch (e) { return true; }
+    };
+    var popRemember = function () {
+      try { window.localStorage.setItem(POP_KEY, String(Date.now())); return true; } catch (e) { return false; }
+    };
+    var popOpen = function () {
+      if (pop.open) return;
+      if (root.classList.contains('nav-open')) { window.setTimeout(popOpen, 1500); return; }
+      if (!popRemember()) return;
+      popBack = doc.activeElement;
+      try { pop.showModal(); } catch (e) { return; }
+      root.classList.add('popup-open');
+      /* Start on the panel itself, so no button is ringed before the visitor uses the keyboard */
+      var panel = pop.querySelector('.popup__in');
+      if (panel) panel.focus({ preventScroll: true });
+    };
+    pop.addEventListener('click', function (e) {
+      if (e.target === pop || e.target.closest('.popup__close')) pop.close();
+    });
+    pop.addEventListener('close', function () {
+      root.classList.remove('popup-open');
+      if (popBack && popBack.focus && popBack !== doc.body) popBack.focus({ preventScroll: true });
+    });
+    if (!popSeen()) window.setTimeout(popOpen, popDelay);
+  }
+
   /* Gentle rise for sections below the first screen.
      Only what starts below the fold is hidden, and it is shown as soon as
      the page has scrolled far enough, even on a very fast scroll. */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var waiting = [];
   function viewH() { return window.innerHeight || root.clientHeight; }
   function showReady() {
@@ -124,7 +186,7 @@
       e.preventDefault();
       var action = form.getAttribute('action') || '';
       if (action.indexOf('FORMSPREE_ID') !== -1) {
-        say('This is a preview. The form is not connected yet, so your request was not sent.', true);
+        say('This is a preview. The form is not connected yet, so nothing was sent.', true);
         return;
       }
       button.disabled = true;
@@ -133,7 +195,8 @@
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed');
           form.reset();
-          say('Thank you. Your request has been sent. We will be in touch to confirm a time.');
+          if (form.hasAttribute('data-thanks')) form.classList.add('is-sent');
+          say(form.getAttribute('data-thanks') || 'Thank you. Your request has been sent. We will be in touch to confirm a time.');
         })
         .catch(function () {
           say('Sorry, your request could not be sent. Please try again in a moment.', true);

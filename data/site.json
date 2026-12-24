@@ -1,5 +1,6 @@
 {
   "baseUrl": "https://welcometothenextlevel.github.io/genesisbeauty/",
+  "formEndpoint": "https://formspree.io/f/FORMSPREE_ID",
   "brand": {
     "logoWebp1x": "assets/brand/logo.webp",
     "logoWebp2x": "assets/brand/logo-2x.webp",
@@ -10,6 +11,33 @@
     "favicon32": "assets/brand/favicon-32.png",
     "favicon192": "assets/brand/favicon-192.png",
     "appleTouchIcon": "assets/brand/apple-touch-icon.png"
+  },
+  "hero": [
+    {
+      "image": "assets/img/hero-portrait-1",
+      "alt": "Close portrait of a smiling woman with freckles, defined brows and copper hair"
+    },
+    {
+      "image": "assets/img/hero-portrait-2",
+      "alt": "Close portrait of a smiling woman with defined brows and short natural curls"
+    },
+    {
+      "image": "assets/img/hero-portrait-3",
+      "alt": "Close portrait of a woman with defined dark brows and a relaxed smile"
+    }
+  ],
+  "popup": {
+    "enabled": true,
+    "delaySeconds": 4,
+    "rememberDays": 7,
+    "headline": "Opening soon on Smith Street",
+    "text": "Leave your details and be the first to know when Genesis Beauty Lounge opens.",
+    "offer": "",
+    "smallPrint": "We will only use your details to tell you about the opening.",
+    "button": "Keep me posted",
+    "thanks": "Thank you. We will let you know as soon as we open.",
+    "image": "assets/img/popup-portrait",
+    "imageAlt": "Close portrait of a woman with defined dark brows and a relaxed smile"
   },
   "pages": {
     "home": {
