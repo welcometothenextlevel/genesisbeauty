@@ -24,11 +24,19 @@ No layout change is needed.
 ## Turning the Japanese Head Spa prices on
 
 In `data/menu.json`, change `"showHeadSpaPrices": false` to `true` and run the command above.
-The Massage page and the Services page then show the five head spa prices in place of the
-"Coming soon" card.
+The Massage page and the Services page then show the five head spa prices under their own heading.
+Until then that group is simply left out.
 
 Any category or group in `data/menu.json` can be held back the same way: give it a `"setting"`
-name, add that name under `"settings"`, and write its `"comingSoon"` words.
+name, add that name under `"settings"`, and write its `"comingSoon"` words. Without `"comingSoon"`
+words, a held back group is left out with no card.
+
+## Packages and signature services
+
+- Packages are shown as cards. Each package in `data/menu.json` can carry `duration`, `description`
+  and `tags`. A package without them shows its name and price only.
+- The filter buttons on the Packages page are made from the group titles.
+- The five "Our signature services" on the Massage page are under `"signature"` in the massage category.
 
 ## Swapping the logo
 
@@ -97,7 +105,7 @@ assets/js/main.js       The one small script
 
 All photographs were generated with SpyBox (Nano Banana 3) as atmosphere only.
 They do not show the salon, its work or its clients.
-The three home page portraits are listed under `"hero"` in `data/site.json`.
+The home page portrait is listed under `"hero"` in `data/site.json`. Add more entries there and they fade from one to the next.
 
 ## Go live list
 

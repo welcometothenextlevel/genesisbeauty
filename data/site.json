@@ -14,16 +14,10 @@
   },
   "hero": [
     {
-      "image": "assets/img/hero-portrait-1",
-      "alt": "Close portrait of a smiling woman with freckles, defined brows and copper hair"
-    },
-    {
-      "image": "assets/img/hero-portrait-2",
-      "alt": "Close portrait of a smiling woman with defined brows and short natural curls"
-    },
-    {
-      "image": "assets/img/hero-portrait-3",
-      "alt": "Close portrait of a woman with defined dark brows and a relaxed smile"
+      "image": "assets/img/hero-portrait",
+      "width": 1800,
+      "height": 1440,
+      "alt": "A young woman with dark hair tied back, a soft smile and one hand resting on her cheek"
     }
   ],
   "popup": {
@@ -37,7 +31,7 @@
     "button": "Keep me posted",
     "thanks": "Thank you. We will let you know as soon as we open.",
     "image": "assets/img/popup-portrait",
-    "imageAlt": "Close portrait of a woman with defined dark brows and a relaxed smile"
+    "imageAlt": "A young woman with dark hair tied back, a soft smile and one hand resting on her cheek"
   },
   "pages": {
     "home": {

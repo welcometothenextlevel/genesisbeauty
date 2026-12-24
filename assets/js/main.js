@@ -173,6 +173,27 @@
     }
   }
 
+  /* Package filters. The buttons only show and hide whole sections. Every package is in the
+     page, and without this script the buttons stay hidden and everything is shown. */
+  var filters = doc.querySelector('[data-filters]');
+  if (filters) {
+    var filterButtons = filters.querySelectorAll('button[data-filter]');
+    var filterGroups = doc.querySelectorAll('[data-group]');
+    filters.hidden = false;
+    filters.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-filter]');
+      if (!btn) return;
+      var want = btn.getAttribute('data-filter');
+      Array.prototype.forEach.call(filterButtons, function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(filterGroups, function (g) {
+        g.hidden = want !== 'all' && g.getAttribute('data-group') !== want;
+        g.classList.remove('wait');
+      });
+    });
+  }
+
   /* Booking request form (Formspree) */
   var forms = doc.querySelectorAll('form[data-request]');
   Array.prototype.forEach.call(forms, function (form) {

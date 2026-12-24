@@ -277,11 +277,21 @@
       "bookingName": "Massage",
       "h1": "Massage & Japanese Head Spa in Collingwood",
       "title": "Massage Collingwood | Genesis Beauty Lounge",
-      "description": "Massage and Japanese Head Spa prices in Collingwood: seated, back, leg and full body massage at Genesis Beauty Lounge, 292 Smith Street.",
-      "intro": "Massage for the neck, shoulders, back, legs or the whole body, and Japanese Head Spa sessions on their own or as a combo.",
-      "photo": "massage",
-      "photoPosition": "50% 32%",
-      "photoAlt": "A woman with her eyes closed while two hands massage her neck and shoulders",
+      "description": "Massage and Japanese Head Spa in Collingwood: head spa, deep tissue, hot stone and full body massage at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Indulge in tailored massage therapies and our signature Japanese head spa, designed to restore balance, soothe muscles, and refresh your mind.",
+      "layout": "wide",
+      "photo": "massage-head-spa",
+      "photoAlt": "A woman lying back with her eyes closed at a head spa basin while warm water falls through a gold arch over her hair",
+      "signature": {
+        "title": "Our signature services",
+        "items": [
+          { "icon": "water", "name": "Japanese Head Spa & Scalp Ritual", "description": "Deep scalp detox, cascading warm water halo, head, neck & shoulder massage.", "durations": "60 / 90 mins" },
+          { "icon": "strokes", "name": "Deep Tissue & Full Body Relaxation", "description": "Therapeutic deep pressure and long, soothing strokes to melt tension.", "durations": "60 / 90 mins" },
+          { "icon": "stones", "name": "Warm Hot Stone & Aromatherapy", "description": "Heated basalt stones with organic botanical essential oils for deep calm.", "durations": "60 / 75 mins" },
+          { "icon": "shoulders", "name": "Targeted Neck, Shoulder & Back Relief", "description": "Focused pressure to release stiffness from posture and stress.", "durations": "30 / 45 mins" },
+          { "icon": "leaf", "name": "Lymphatic & Detox Body Therapy", "description": "Gentle, restorative flow to boost circulation and revive wellness.", "durations": "60 / 90 mins" }
+        ]
+      },
       "tile": "tile-massage",
       "tileAlt": "A woman with her eyes closed while two hands massage her neck and shoulders",
       "groups": [
@@ -297,13 +307,6 @@
         {
           "title": "Japanese Head Spa & Ritual Combos",
           "setting": "showHeadSpaPrices",
-          "comingSoon": {
-            "title": "Japanese Head Spa",
-            "heading": "Coming soon",
-            "text": "Japanese Head Spa is on its way. Every session and price will be listed here when it starts.",
-            "description": "Massage prices in Collingwood: seated, back, leg and full body massage at Genesis Beauty Lounge, 292 Smith Street. Japanese Head Spa is coming soon.",
-            "intro": "Massage for the neck, shoulders, back, legs or the whole body, from 30 to 90 minutes. Japanese Head Spa is on its way."
-          },
           "items": [
             { "name": "Men's / Women's Scalp Detox & Head Spa", "duration": "60 mins", "price": 109 },
             { "name": "Head Spa Deluxe", "duration": "75 mins", "price": 139 },
@@ -440,25 +443,40 @@
       "description": "Genesis Packages in Collingwood: set prices for face, brows, lashes and The Works at Genesis Beauty Lounge, 292 Smith Street.",
       "intro": "Set packages for the face, brows and lashes, each at one price. Ask us what is included when you book.",
       "photo": "packages",
-      "photoAlt": "A woman with a soft smile resting her hand on her cheek",
+      "photoAlt": "A young woman with dark hair tied back, a soft smile and one hand resting on her cheek",
       "tile": "tile-packages",
       "tileAlt": "A woman with a soft smile resting her hand on her cheek",
+      "layout": "cards",
+      "filters": true,
       "groups": [
         {
           "title": "Face",
           "items": [
-            { "name": "Genesis Full Face", "price": 69 },
-            { "name": "Genesis Half Face", "price": 59 }
+            {
+              "name": "Genesis Full Face", "duration": "60 mins", "price": 69,
+              "description": "Deep cleanse, exfoliation, custom serum, hydration & facial massage.",
+              "tags": ["60 min", "Popular", "Signature"]
+            },
+            {
+              "name": "Genesis Half Face", "duration": "30 mins", "price": 59,
+              "description": "Express refresh, moisture boost & targeted skin therapy.",
+              "tags": ["30 min", "Express glow"]
+            }
           ]
         },
         {
-          "title": "Brows or Lashes",
+          "title": "Brows",
           "items": [
-            { "name": "Genesis Natural Lashes", "price": 105 },
-            { "name": "Genesis Long Lasting Natural Lashes", "price": 112 },
             { "name": "Genesis Brow Sculpt", "price": 115 },
             { "name": "Genesis Hybrid Brow Sculpt", "price": 132 },
             { "name": "Genesis Henna Brow Sculpt", "price": 148 }
+          ]
+        },
+        {
+          "title": "Lashes",
+          "items": [
+            { "name": "Genesis Natural Lashes", "price": 105 },
+            { "name": "Genesis Long Lasting Natural Lashes", "price": 112 }
           ]
         },
         {

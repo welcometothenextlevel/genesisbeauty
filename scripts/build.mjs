@@ -30,7 +30,7 @@ const isSoon = off;
 const info = (c) => {
   if (isSoon(c)) return { ...c, ...c.comingSoon };
   const words = {};
-  for (const g of c.groups.filter(off)) {
+  for (const g of c.groups.filter((x) => off(x) && x.comingSoon)) {
     if (g.comingSoon.description) words.description = g.comingSoon.description;
     if (g.comingSoon.intro) words.intro = g.comingSoon.intro;
   }
@@ -97,7 +97,7 @@ const heroMedia = () => {
   const [first, ...rest] = site.hero;
   const slides = rest.map((h) => ({ src: `${h.image}-1200.webp`, srcset: heroSet(h), sizes: heroSizes, alt: h.alt }));
   return `<div class="hero__media" data-slides="${esc(JSON.stringify(slides))}">
-  <img src="${first.image}-1200.webp" srcset="${heroSet(first)}" sizes="${heroSizes}" width="1800" height="1200" alt="${esc(first.alt)}" fetchpriority="high" decoding="async">
+  <img src="${first.image}-1200.webp" srcset="${heroSet(first)}" sizes="${heroSizes}" width="${first.width || 1800}" height="${first.height || 1200}" alt="${esc(first.alt)}" fetchpriority="high" decoding="async">
 </div>`;
 };
 
@@ -252,11 +252,47 @@ const soonCard = (c, tag) => `<div class="note-card">
   <p>${esc(c.comingSoon.text)}</p>
 </div>`;
 
-/* One group: its heading and price list, or its Coming soon card while its setting is off */
+/* Package cards: name and price, then the duration and description, then small tags */
+const card = (i) => {
+  const text = [i.duration ? `<span class="card__time">${esc(i.duration)}</span>` : '', i.description ? esc(i.description) : ''].filter(Boolean).join(' ');
+  return `<li class="card">
+    <div class="card__top"><h3 class="card__name">${esc(i.name)}</h3> <span class="card__price">${money(i.price)}</span></div>${text ? `\n    <p class="card__text">${text}</p>` : ''}${i.tags && i.tags.length ? `\n    <ul class="tags">${i.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+  </li>`;
+};
+const cards = (g) => `<ul class="cards">\n${g.items.map((i) => '  ' + card(i)).join('\n')}\n</ul>`;
+
+/* One group: its heading and price list, or its Coming soon card while its setting is off.
+   A group whose setting is off and that has no "comingSoon" words is left out altogether. */
+const visible = (g) => !off(g) || !!g.comingSoon;
 const groupTitle = (g) => (off(g) ? g.comingSoon.title : g.title);
-const groupBody = (g, tag) => (off(g)
+const groupBody = (g, tag, layout) => (off(g)
   ? `<div class="note-card note-card--small">\n  <${tag}>${esc(g.comingSoon.heading)}</${tag}>\n  <p>${esc(g.comingSoon.text)}</p>\n</div>`
-  : list(g));
+  : layout === 'cards' ? cards(g) : list(g));
+const key = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/* Thin line icons for the signature services, one consistent set */
+const icons = {
+  water: '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><path d="M8 16v2.5M12 15.5v4M16 16v2.5"/>',
+  strokes: '<path d="M3 8c3-2 6 2 9 0s6-2 9 0"/><path d="M3 12.5c3-2 6 2 9 0s6-2 9 0"/><path d="M3 17c3-2 6 2 9 0s6-2 9 0"/>',
+  stones: '<ellipse cx="12" cy="17.5" rx="7.5" ry="3"/><ellipse cx="12" cy="11.7" rx="5.2" ry="2.5"/><ellipse cx="12" cy="6.8" rx="3.2" ry="1.9"/>',
+  shoulders: '<circle cx="12" cy="6.5" r="3"/><path d="M4 20c0-4.8 3.4-7 8-7s8 2.2 8 7"/>',
+  leaf: '<path d="M12 21c-5.2-2.6-7.3-7.6-4.6-14 7.4.2 11.4 4.4 9.6 10-.8 2.2-2.6 3.4-5 4z"/><path d="M12 21c-.4-4 .4-7.4 2.4-10"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${icons[name] || icons.leaf}</svg>`;
+const signature = (c) => (c.signature ? `<section class="group group--menu" aria-labelledby="signature-title">
+<h2 id="signature-title">${esc(c.signature.title)}</h2>
+<ul class="signature">
+${c.signature.items.map((i) => `  <li>
+    <span class="signature__icon">${icon(i.icon)}</span>
+    <div>
+      <h3>${esc(i.name)}</h3>
+      <p>${esc(i.description)}</p>
+    </div>
+    <p class="signature__time">${esc(i.durations)}</p>
+  </li>`).join('\n')}
+</ul>
+</section>
+` : '');
 
 const extraGroups = (c) => {
   if (!c.alsoShow) return [];
@@ -277,7 +313,7 @@ const servicesMenu = () => categories.map((c) => {
   const body = isSoon(c)
     ? soonCard(c, 'h3')
     : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
-      c.groups.map((g) => `<section class="sub">\n<h3>${esc(groupTitle(g))}</h3>\n${groupBody(g, 'h4')}\n</section>`).join('\n') +
+      c.groups.filter(visible).map((g) => `<section class="sub">\n<h3>${esc(groupTitle(g))}</h3>\n${groupBody(g, 'h4')}\n</section>`).join('\n') +
       (other ? `\n<p class="group__note">${esc(c.alsoShow.servicesNote)} <a href="#${other.slug}">${esc(other.name)}</a>.</p>` : '');
   return `<section class="group" id="${c.slug}" aria-labelledby="g-${c.slug}">
 <div class="group__head">
@@ -316,7 +352,7 @@ const categoryPage = (raw) => {
   const path = c.slug + '/';
   const up = '../';
   const img = `${up}assets/img/${c.photo}`;
-  const groups = [...c.groups, ...extraGroups(c)];
+  const groups = [...c.groups.filter(visible), ...extraGroups(c)];
   /* The photo. "photoWide" is a landscape crop of the same photo for phones and tablets. */
   const portrait = `<img src="${img}-640.webp" srcset="${img}-400.webp 400w, ${img}-640.webp 640w, ${img}-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">`;
   const wide = `${up}assets/img/${c.photoWide}`;
@@ -326,7 +362,14 @@ const categoryPage = (raw) => {
   const menu = isSoon(raw)
     ? soonCard(raw, 'h2')
     : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
-      groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}">\n<h2 id="m-${n + 1}">${esc(groupTitle(g))}</h2>\n${groupBody(g, 'h3')}\n</section>`).join('\n');
+      signature(c) +
+      (c.filters ? `<div class="filters" data-filters hidden>\n  <button type="button" data-filter="all" aria-pressed="true">All</button>\n${groups.map((g) => `  <button type="button" data-filter="${key(g.title)}" aria-pressed="false">${esc(g.title)}</button>`).join('\n')}\n</div>\n` : '') +
+      groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}"${c.filters ? ` data-group="${key(g.title)}"` : ''}>\n<h2 id="m-${n + 1}">${esc(groupTitle(g))}</h2>\n${groupBody(g, 'h3', c.layout)}\n</section>`).join('\n');
+  /* "layout": "wide" puts one landscape photo under the heading in place of the portrait at the side */
+  const isWide = c.layout === 'wide';
+  const widePhoto = `<figure class="wide wide--page">
+        <img src="${img}-1200.webp" srcset="${img}-800.webp 800w, ${img}-1200.webp 1200w, ${img}-1800.webp 1800w" sizes="(min-width: 1296px) 1128px, 90vw" width="1800" height="1200" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">
+      </figure>`;
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <!-- Written by scripts/build.mjs from data/menu.json. Do not edit this file by hand. -->
@@ -341,16 +384,16 @@ ${head({ path, title: c.title, description: c.description }, up)}
 ${header(path, up)}
 
 <main id="main">
-  <section class="phero">
+  <section class="phero${isWide ? ' phero--plain phero--wide' : ''}">
     <div class="wrap phero__in">
       <div class="phero__text">
         <p class="label crumb"><a href="${up}services/">Services</a><span aria-hidden="true">/</span><span>${esc(c.name)}</span></p>
         <h1>${esc(c.h1)}</h1>
         <p class="lede">${esc(c.intro)}</p>
       </div>
-      <div class="phero__media"${c.photoPosition ? ` style="--photo-pos: ${esc(c.photoPosition)}"` : ''}>
+      ${isWide ? widePhoto : `<div class="phero__media"${c.photoPosition ? ` style="--photo-pos: ${esc(c.photoPosition)}"` : ''}>
         ${photo}
-      </div>
+      </div>`}
     </div>
   </section>
 
