@@ -1,6 +1,7 @@
 {
   "settings": {
-    "showNailPrices": false
+    "showNailPrices": false,
+    "showHeadSpaPrices": false
   },
   "categories": [
     {
@@ -54,6 +55,7 @@
     },
     {
       "slug": "nails",
+      "setting": "showNailPrices",
       "name": "Nail Bar",
       "shortName": "Nails",
       "h1": "Nail Bar in Collingwood",
@@ -236,14 +238,14 @@
           ]
         },
         {
-          "title": "Clinical & Advanced Skin Facials",
+          "title": "Advanced Skin Facials",
           "items": [
-            { "name": "Express Clinical Glow Facial", "duration": "30 mins", "price": 95 },
+            { "name": "Express Glow Facial", "duration": "30 mins", "price": 95 },
             { "name": "Customised Clinical Skin Management Facial", "duration": "60 mins", "price": 165 },
             { "name": "Dermaplaning / Microdermabrasion Facial", "price": 125 },
             { "name": "LED Light Therapy Facial", "price": 130 },
             { "name": "Advanced Corrective / Peel & Infusion Facial", "price": 220 },
-            { "name": "Bespoke Luxury Holistic Skin Ritual", "duration": "90 mins", "price": 275 }
+            { "name": "Bespoke Luxury Skin Ritual", "duration": "90 mins", "price": 275 }
           ]
         },
         {
@@ -262,8 +264,51 @@
             { "name": "Full Face & Neck", "price": 249 },
             { "name": "Full Face, Neck & Décolletage", "price": 299 },
             { "name": "Targeted Area (Scars / Spot Treatment)", "price": 165 },
-            { "name": "Skin Needling + LED Light Therapy Add-On", "price": 239 },
-            { "name": "Skin Needling + Hyaluronic / Exosome Booster Infusion", "price": 349 }
+            { "name": "Skin Needling + LED Light Therapy Add-On", "price": 229 },
+            { "name": "Skin Needling + Hyaluronic / Exosome Booster Infusion", "price": 329 }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "massage",
+      "name": "Massage & Japanese Head Spa",
+      "shortName": "Massage",
+      "h1": "Massage & Japanese Head Spa in Collingwood",
+      "title": "Massage Collingwood | Genesis Beauty Lounge",
+      "description": "Massage and Japanese Head Spa prices in Collingwood: seated, back, leg and full body massage at Genesis Beauty Lounge, 292 Smith Street.",
+      "intro": "Massage for the neck, shoulders, back, legs or the whole body, and Japanese Head Spa sessions on their own or as a combo.",
+      "photo": "massage",
+      "photoPosition": "50% 32%",
+      "photoAlt": "A woman with her eyes closed while two hands massage her neck and shoulders",
+      "tile": "tile-massage",
+      "tileAlt": "A woman with her eyes closed while two hands massage her neck and shoulders",
+      "groups": [
+        {
+          "title": "Massage Therapy",
+          "items": [
+            { "name": "Seated Neck, Shoulder & Scalp Massage", "duration": "30 mins", "price": 65 },
+            { "name": "Neck, Shoulders & Back or Leg Massage", "duration": "45 mins", "price": 80 },
+            { "name": "Full Body Relaxation / Remedial Massage", "duration": "60 mins", "price": 100 },
+            { "name": "90-Min Full Body Massage", "duration": "90 mins", "note": "gentle, medium or firm pressure", "price": 150 }
+          ]
+        },
+        {
+          "title": "Japanese Head Spa & Ritual Combos",
+          "setting": "showHeadSpaPrices",
+          "comingSoon": {
+            "title": "Japanese Head Spa",
+            "heading": "Coming soon",
+            "text": "Japanese Head Spa is on its way. Every session and price will be listed here when it starts.",
+            "description": "Massage prices in Collingwood: seated, back, leg and full body massage at Genesis Beauty Lounge, 292 Smith Street. Japanese Head Spa is coming soon.",
+            "intro": "Massage for the neck, shoulders, back, legs or the whole body, from 30 to 90 minutes. Japanese Head Spa is on its way."
+          },
+          "items": [
+            { "name": "Men's / Women's Scalp Detox & Head Spa", "duration": "60 mins", "price": 109 },
+            { "name": "Head Spa Deluxe", "duration": "75 mins", "price": 139 },
+            { "name": "Head Spa & Facial Glow Combo", "duration": "90 mins", "price": 159 },
+            { "name": "Head Spa & Full Body Massage Combo", "duration": "120 mins", "price": 215 },
+            { "name": "Signature Head Spa, Facial & Full Body Massage", "duration": "150 mins", "price": 245 }
           ]
         }
       ]
@@ -444,8 +489,9 @@
       "intro": "Cosmetic tattoo for brows, eye liner and lips, with touch ups and colour correction. The consultation fee is redeemable on booking.",
       "photo": "cosmetic-tattoo",
       "photoAlt": "Close view of a woman's face with natural brows and softly defined lips",
+      "photoWide": "cosmetic-tattoo-wide",
+      "photoPosition": "50% 35%",
       "tile": "tile-cosmetic-tattoo",
-      "tileWide": "tile-cosmetic-tattoo-wide",
       "tileAlt": "Close view of a woman's face with natural brows and softly defined lips",
       "groups": [
         {

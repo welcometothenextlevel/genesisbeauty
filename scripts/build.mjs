@@ -7,7 +7,7 @@
    It writes every price into the pages as plain HTML. Nothing is loaded in the browser.
    - Home, Services, About and Book: only the parts between <!-- build:... --> and
      <!-- /build:... --> are replaced. Everything else in those files is edited by hand.
-   - The nine category pages and sitemap.xml are written in full. Do not edit them by hand. */
+   - The category pages and sitemap.xml are written in full. Do not edit them by hand. */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -23,9 +23,19 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const hash = (p) => createHash('md5').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
 const money = (n) => '$' + n;
 
-/* The one switch: "showNailPrices" in data/menu.json */
-const isSoon = (c) => c.slug === 'nails' && !settings.showNailPrices;
-const info = (c) => (isSoon(c) ? { ...c, ...c.comingSoon } : c);
+/* The switches: "settings" in data/menu.json. A category or a group that names a setting
+   stays hidden, with a Coming soon card in its place, until that setting is true. */
+const off = (x) => !!x.setting && !settings[x.setting];
+const isSoon = off;
+const info = (c) => {
+  if (isSoon(c)) return { ...c, ...c.comingSoon };
+  const words = {};
+  for (const g of c.groups.filter(off)) {
+    if (g.comingSoon.description) words.description = g.comingSoon.description;
+    if (g.comingSoon.intro) words.intro = g.comingSoon.intro;
+  }
+  return { ...c, ...words };
+};
 const available = categories.filter((c) => !isSoon(c));
 const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
 
@@ -225,11 +235,14 @@ ${path === 'book/' ? '' : popup(up)}${path === 'book/' ? '' : `
 
 /* ---------- Price lists ---------- */
 const row = (i) => {
-  const small = i.duration || i.note;
+  const small = [
+    i.duration ? ` <small>${esc(i.duration)}</small>` : '',
+    i.note ? ` <small${i.duration ? ' class="price__note"' : ''}>${esc(i.note)}</small>` : '',
+  ].join('');
   const amount = i.prices
     ? `<span class="price__amount price__amount--two">${i.prices.map((p) => `<span class="price__opt"><span class="price__label">${esc(p.label)}</span> <span>${money(p.price)}</span></span>`).join(' ')}</span>`
     : `<span class="price__amount">${money(i.price)}</span>`;
-  return `<li class="price"><span class="price__name">${esc(i.name)}${small ? ` <small>${esc(small)}</small>` : ''}</span> ${amount}</li>`;
+  return `<li class="price"><span class="price__name">${esc(i.name)}${small}</span> ${amount}</li>`;
 };
 const list = (g) => `<ul class="prices">\n${g.items.map((i) => '  ' + row(i)).join('\n')}\n</ul>`;
 
@@ -238,6 +251,12 @@ const soonCard = (c, tag) => `<div class="note-card">
   <${tag}>${esc(c.comingSoon.heading)}</${tag}>
   <p>${esc(c.comingSoon.text)}</p>
 </div>`;
+
+/* One group: its heading and price list, or its Coming soon card while its setting is off */
+const groupTitle = (g) => (off(g) ? g.comingSoon.title : g.title);
+const groupBody = (g, tag) => (off(g)
+  ? `<div class="note-card note-card--small">\n  <${tag}>${esc(g.comingSoon.heading)}</${tag}>\n  <p>${esc(g.comingSoon.text)}</p>\n</div>`
+  : list(g));
 
 const extraGroups = (c) => {
   if (!c.alsoShow) return [];
@@ -258,7 +277,7 @@ const servicesMenu = () => categories.map((c) => {
   const body = isSoon(c)
     ? soonCard(c, 'h3')
     : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
-      c.groups.map((g) => `<section class="sub">\n<h3>${esc(g.title)}</h3>\n${list(g)}\n</section>`).join('\n') +
+      c.groups.map((g) => `<section class="sub">\n<h3>${esc(groupTitle(g))}</h3>\n${groupBody(g, 'h4')}\n</section>`).join('\n') +
       (other ? `\n<p class="group__note">${esc(c.alsoShow.servicesNote)} <a href="#${other.slug}">${esc(other.name)}</a>.</p>` : '');
   return `<section class="group" id="${c.slug}" aria-labelledby="g-${c.slug}">
 <div class="group__head">
@@ -273,15 +292,10 @@ ${body}
 
 /* Home page tiles */
 const tiles = () => `<div class="tiles">
-${categories.map((c, n) => {
-  const last = n === categories.length - 1 && categories.length % 2 === 1;
+${categories.map((c) => {
   const t = `assets/img/${c.tile}`;
-  const img = `<img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, 46vw" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">`;
-  const wide = last && c.tileWide
-    ? `<picture><source media="(max-width: 1023px)" srcset="assets/img/${c.tileWide}-640.webp 640w, assets/img/${c.tileWide}-1200.webp 1200w" sizes="92vw" width="1200" height="750">${img}</picture>`
-    : img;
-  return `  <a class="tile${last ? ' tile--last' : ''} reveal" href="${c.slug}/">
-    ${wide}
+  return `  <a class="tile reveal" href="${c.slug}/">
+    <img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="(min-width: 1280px) 210px, (min-width: 1024px) 18vw, 46vw" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
     <span class="tile__label">${esc(c.shortName)}${soonTag(c, 'tile__sub')}</span>
   </a>`;
 }).join('\n')}
@@ -303,10 +317,16 @@ const categoryPage = (raw) => {
   const up = '../';
   const img = `${up}assets/img/${c.photo}`;
   const groups = [...c.groups, ...extraGroups(c)];
+  /* The photo. "photoWide" is a landscape crop of the same photo for phones and tablets. */
+  const portrait = `<img src="${img}-640.webp" srcset="${img}-400.webp 400w, ${img}-640.webp 640w, ${img}-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">`;
+  const wide = `${up}assets/img/${c.photoWide}`;
+  const photo = c.photoWide
+    ? `<picture><source media="(max-width: 899px)" srcset="${wide}-640.webp 640w, ${wide}-1200.webp 1200w" sizes="100vw" width="1200" height="800">${portrait}</picture>`
+    : portrait;
   const menu = isSoon(raw)
     ? soonCard(raw, 'h2')
     : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
-      groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}">\n<h2 id="m-${n + 1}">${esc(g.title)}</h2>\n${list(g)}\n</section>`).join('\n');
+      groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}">\n<h2 id="m-${n + 1}">${esc(groupTitle(g))}</h2>\n${groupBody(g, 'h3')}\n</section>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <!-- Written by scripts/build.mjs from data/menu.json. Do not edit this file by hand. -->
@@ -328,8 +348,8 @@ ${header(path, up)}
         <h1>${esc(c.h1)}</h1>
         <p class="lede">${esc(c.intro)}</p>
       </div>
-      <div class="phero__media">
-        <img src="${img}-640.webp" srcset="${img}-400.webp 400w, ${img}-640.webp 640w, ${img}-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">
+      <div class="phero__media"${c.photoPosition ? ` style="--photo-pos: ${esc(c.photoPosition)}"` : ''}>
+        ${photo}
       </div>
     </div>
   </section>
@@ -402,12 +422,14 @@ ${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}
 `);
 
 /* ---------- Count ---------- */
-const count = (c) => c.groups.reduce((t, g) => t + g.items.reduce((s, i) => s + (i.prices ? i.prices.length : 1), 0), 0);
+const countGroup = (g) => g.items.reduce((s, i) => s + (i.prices ? i.prices.length : 1), 0);
+const count = (c) => c.groups.reduce((t, g) => t + countGroup(g), 0);
 let all = 0, shown = 0;
 for (const c of categories) {
+  const hidden = isSoon(c) ? count(c) : c.groups.filter(off).reduce((t, g) => t + countGroup(g), 0);
   all += count(c);
-  if (!isSoon(c)) shown += count(c);
-  console.log(`${String(count(c)).padStart(4)}  ${c.name}${isSoon(c) ? ' (hidden, coming soon)' : ''}`);
+  shown += count(c) - hidden;
+  console.log(`${String(count(c)).padStart(4)}  ${c.name}${hidden ? ` (${hidden} hidden, coming soon)` : ''}`);
 }
 console.log(`${String(all).padStart(4)}  prices in data/menu.json, ${shown} shown on the site`);
 console.log(written.length ? `Updated: ${written.join(', ')}` : 'Pages already up to date.');

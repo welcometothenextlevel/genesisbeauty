@@ -21,6 +21,15 @@ The Nail Bar page and the Services page then show the price list, every "Coming 
 (home tile, menus, footer) goes away, and Nail Bar joins the booking form and the structured data.
 No layout change is needed.
 
+## Turning the Japanese Head Spa prices on
+
+In `data/menu.json`, change `"showHeadSpaPrices": false` to `true` and run the command above.
+The Massage page and the Services page then show the five head spa prices in place of the
+"Coming soon" card.
+
+Any category or group in `data/menu.json` can be held back the same way: give it a `"setting"`
+name, add that name under `"settings"`, and write its `"comingSoon"` words.
+
 ## Swapping the logo
 
 Replace the files in `assets/brand/`, keeping the same names. Then run `node scripts/build.mjs`, which
@@ -63,13 +72,13 @@ index.html              Home
 services/index.html     Full price list
 about/index.html        About
 book/index.html         Booking request
-hair, nails, brows, lashes, facials, waxing, mens-edit, packages, cosmetic-tattoo
+hair, nails, brows, lashes, facials, massage, waxing, mens-edit, packages, cosmetic-tattoo
                         One page per category
 assets/css/style.css    The one shared stylesheet
 assets/js/main.js       The one small script
 ```
 
-- The nine category pages and `sitemap.xml` are written in full by the script. Do not edit them by hand.
+- The ten category pages and `sitemap.xml` are written in full by the script. Do not edit them by hand.
 - In Home, Services, About and Book, only the parts between `<!-- build:... -->` and `<!-- /build:... -->`
   are written by the script. Edit the rest by hand.
 - Run the script after changing `style.css` or `main.js` too: it updates the version number on their links.
@@ -93,7 +102,7 @@ The three home page portraits are listed under `"hero"` in `data/site.json`.
 ## Go live list
 
 - Final logo, phone number, email address, opening hours, opening date
-- Nail Bar opening
+- Nail Bar and Japanese Head Spa opening
 - Booking system link (`BOOKING_URL`) and Formspree form ID
 - Social media links
 - Domain name: change `baseUrl` in `data/site.json`, run the script, and add a `robots.txt` that points to `sitemap.xml`

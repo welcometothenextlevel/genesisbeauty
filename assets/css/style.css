@@ -303,7 +303,10 @@ html.nav-open { overflow: hidden; }
 .phero__text h1 { margin-top: 14px; max-width: 12em; }
 .phero__text .lede { margin-top: 20px; }
 .phero__media { aspect-ratio: 5 / 4; overflow: hidden; margin-inline: calc(var(--gutter) * -1); background: var(--oat); }
+.phero__media picture { display: block; width: 100%; height: 100%; }
 .phero__media img { width: 100%; height: 100%; object-fit: cover; }
+/* Phones and tablets: a page can set where its photo is anchored, so nothing important is cut */
+@media (max-width: 899px) { .phero__media img { object-position: var(--photo-pos, 50% 50%); } }
 .phero--plain .phero__in { padding-block: 52px 56px; }
 .crumb { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; }
@@ -353,18 +356,20 @@ html.nav-open { overflow: hidden; }
 .tile__sub { display: block; margin-top: 3px; font-size: 0.625rem; font-weight: 400; letter-spacing: 0.18em; opacity: 0.92; }
 .tile:focus-visible { outline: 3px solid var(--rose-deep); outline-offset: 3px; }
 
-/* Nine tiles in two columns would leave one alone, so the last runs full width */
-.tile--last { grid-column: 1 / -1; aspect-ratio: 8 / 5; }
 @media (min-width: 600px) {
   .tiles { gap: 16px; }
   .tile__label { font-size: 0.875rem; padding: 0 18px 24px; letter-spacing: 0.22em; }
   .tile__sub { font-size: 0.6875rem; margin-top: 4px; }
 }
+/* Ten tiles: two rows of five on desktop. The names are a little smaller here and may wrap. */
 @media (min-width: 1024px) {
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .tile__label { font-size: 0.9375rem; padding: 0 22px 30px; letter-spacing: 0.24em; }
-  .tile__sub { font-size: 0.75rem; margin-top: 6px; }
-  .tile--last { grid-column: auto; aspect-ratio: 4 / 5; }
+  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tile__label { font-size: 0.75rem; padding: 0 10px 20px; letter-spacing: 0.2em; }
+  .tile__sub { font-size: 0.625rem; margin-top: 4px; }
+}
+@media (min-width: 1280px) {
+  .tiles { gap: 20px; }
+  .tile__label { font-size: 0.8125rem; padding: 0 12px 24px; }
 }
 
 /* ---------- Why (dark) ---------- */
@@ -444,6 +449,7 @@ html.nav-open { overflow: hidden; }
 }
 .price__name { min-width: 0; overflow-wrap: break-word; }
 .price__name small { font-size: 0.875rem; color: var(--muted); white-space: nowrap; margin-left: 6px; }
+.price__name small.price__note { display: block; margin: 2px 0 0; white-space: normal; }
 .price__amount { flex: none; font-weight: 500; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Two prices on one row: a label and a figure each, figures in one column */
 .price__amount--two { display: grid; row-gap: 4px; }
@@ -456,10 +462,13 @@ html.nav-open { overflow: hidden; }
 @media (min-width: 900px) { .price { padding: 16px 0; } }
 
 .note-card { border: 1px solid var(--oat); padding: 32px 28px; background: var(--paper); }
-.note-card h2, .note-card h3 { font-size: 1.875rem; margin-top: 10px; }
+.note-card h2, .note-card h3, .note-card h4 { font-family: var(--serif); font-weight: 500; line-height: 1.2; font-size: 1.875rem; margin: 10px 0 0; }
+.note-card--small { padding: 24px 24px 26px; }
+.note-card--small h3, .note-card--small h4 { font-size: 1.5rem; margin-top: 0; }
+.note-card--small p:not(.label) { margin-top: 8px; }
 .note-card p:not(.label) { margin-top: 12px; color: var(--muted); max-width: 32em; }
 .pricelist > .note-card { margin-block: clamp(36px, 6vw, 72px); }
-@media (min-width: 900px) { .note-card { padding: 48px 48px 44px; } }
+@media (min-width: 900px) { .note-card { padding: 48px 48px 44px; } .note-card--small { padding: 28px 32px 30px; } }
 
 /* More services */
 .more { display: grid; gap: 18px; }
