@@ -488,8 +488,8 @@ html.nav-open { overflow: hidden; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-top: clamp(32px, 4.4vw, 56px); }
 .filters button {
   min-height: 44px; padding: 0 18px; cursor: pointer;
-  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
-  background: transparent; color: var(--rose-deep); border: 1px solid var(--rose); border-radius: 2px;
+  font-size: 0.9375rem; font-weight: 400; letter-spacing: 0.02em;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--oat); border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .filters button:hover { border-color: var(--rose-deep); }
@@ -641,7 +641,7 @@ html.popup-open { overflow: hidden; }
 .popup__in:focus { outline: none; }
 .popup__in { position: relative; display: grid; width: min(100%, 420px); background: var(--paper); }
 .popup__media { display: none; background: var(--oat); overflow: hidden; }
-.popup__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+.popup__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .popup__body { padding: 30px 22px 24px; }
 .popup__close {
   position: absolute; top: 4px; right: 4px; z-index: 1;

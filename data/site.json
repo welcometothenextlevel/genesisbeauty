@@ -14,9 +14,15 @@
   },
   "hero": [
     {
-      "image": "assets/img/hero-portrait",
-      "width": 1800,
-      "height": 1440,
+      "image": "assets/img/hero-portrait-1",
+      "alt": "Close portrait of a smiling woman with freckles, defined brows and copper hair"
+    },
+    {
+      "image": "assets/img/hero-portrait-2",
+      "alt": "Close portrait of a smiling woman with defined brows and short natural curls"
+    },
+    {
+      "image": "assets/img/hero-portrait-3",
       "alt": "A young woman with dark hair tied back, a soft smile and one hand resting on her cheek"
     }
   ],

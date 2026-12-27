@@ -113,7 +113,7 @@ assets/js/main.js       The one small script
 
 All photographs were generated with SpyBox (Nano Banana 3) as atmosphere only.
 They do not show the salon, its work or its clients.
-The home page portrait is listed under `"hero"` in `data/site.json`. Add more entries there and they fade from one to the next.
+The home page portraits are listed under `"hero"` in `data/site.json`. Add more entries there and they fade from one to the next.
 
 ## Go live list
 
