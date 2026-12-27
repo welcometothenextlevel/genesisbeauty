@@ -42,14 +42,20 @@ const cats = categories.filter((c) => !off(c) || !!c.comingSoon);
 const available = cats.filter((c) => !isSoon(c));
 const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
 
-/* Width and height of the logo, read from the file so a new logo is never stretched */
-const png = readFileSync(join(ROOT, brand.logoPng));
-const logoW = png.readUInt32BE(16);
-const logoH = png.readUInt32BE(20);
+/* Width and height of each logo file, read from the file so a new logo is never stretched */
+const size = (file) => { const png = readFileSync(join(ROOT, file)); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
 
 /* ---------- Shared parts ---------- */
-const logo = (up, attrs = '') =>
-  `<picture><source type="image/webp" srcset="${up}${brand.logoWebp1x} 1x, ${up}${brand.logoWebp2x} 2x"><img src="${up}${brand.logoPng}" width="${logoW}" height="${logoH}" alt="Genesis Beauty Lounge"${attrs}></picture>`;
+/* The header uses the wide logo (emblem beside the name). The footer uses the stacked logo
+   (emblem above the name) when data/site.json lists one, otherwise the wide logo again. */
+const picture = (up, webp1, webp2, png, attrs) => {
+  const [w, h] = size(png);
+  return `<picture><source type="image/webp" srcset="${up}${webp1} 1x, ${up}${webp2} 2x"><img src="${up}${png}" width="${w}" height="${h}" alt="Genesis Beauty Lounge"${attrs}></picture>`;
+};
+const logo = (up, attrs = '') => picture(up, brand.logoWebp1x, brand.logoWebp2x, brand.logoPng, attrs);
+const logoStacked = (up, attrs = '') => (brand.logoStackedPng
+  ? picture(up, brand.logoStackedWebp1x, brand.logoStackedWebp2x, brand.logoStackedPng, attrs)
+  : logo(up, attrs));
 
 const schema = () => JSON.stringify({
   '@context': 'https://schema.org',
@@ -198,7 +204,7 @@ const footer = (path, up) => {
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a href="${home}">${logo(up, ' loading="lazy" decoding="async"')}</a>
+        <a href="${home}">${logoStacked(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
         <address>292 Smith Street<br>Collingwood VIC 3066</address>
       </div>

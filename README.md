@@ -52,14 +52,17 @@ reads the new logo's proportions so it is never stretched. The paths are listed 
 
 | File | Size | Used for |
 | --- | --- | --- |
-| `logo.webp` | 380 x 107 | Header and footer, 1x (transparent) |
-| `logo-2x.webp` | 760 x 213 | Header and footer, 2x (transparent) |
-| `logo.png` | 760 x 213 | Fallback for old browsers (transparent) |
+| `logo.webp` | 218 x 68 | Header, 1x: emblem beside the name (transparent) |
+| `logo-2x.webp` | 435 x 136 | Header, 2x (transparent) |
+| `logo.png` | 435 x 136 | Header fallback for old browsers (transparent) |
+| `logo-stacked.webp` | 220 x 235 | Footer, 1x: emblem above the name (transparent) |
+| `logo-stacked-2x.webp` | 440 x 470 | Footer, 2x (transparent) |
+| `logo-stacked.png` | 440 x 470 | Footer fallback (transparent) |
 | `share.jpg` | 1200 x 630 | Social share image |
-| `favicon.ico` | 16, 32 and 48 | Browser tab |
+| `favicon.ico` | 16, 32 and 48 | Browser tab, the G from the logo |
 | `favicon-32.png` | 32 x 32 | Browser tab |
-| `favicon-192.png` | 192 x 192 | Android |
-| `apple-touch-icon.png` | 180 x 180 | iPhone home screen |
+| `favicon-192.png` | 192 x 192 | Android, the emblem |
+| `apple-touch-icon.png` | 180 x 180 | iPhone home screen, the emblem |
 
 The logo sits on black (`#0B0B0B`), so a new one must be light.
 Every brand colour is a variable at the top of `assets/css/style.css`.
