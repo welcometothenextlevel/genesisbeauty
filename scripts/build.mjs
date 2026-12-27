@@ -8,7 +8,7 @@
    - Home, Services, About and Book: only the parts between <!-- build:... --> and
      <!-- /build:... --> are replaced. Everything else in those files is edited by hand.
    - The category pages and sitemap.xml are written in full. Do not edit them by hand. */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +36,10 @@ const info = (c) => {
   }
   return { ...c, ...words };
 };
-const available = categories.filter((c) => !isSoon(c));
+/* A category whose setting is off and that has no "comingSoon" words is left off the site
+   altogether: no page, no tile, no menu line. Its prices stay in the data file. */
+const cats = categories.filter((c) => !off(c) || !!c.comingSoon);
+const available = cats.filter((c) => !isSoon(c));
 const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
 
 /* Width and height of the logo, read from the file so a new logo is never stretched */
@@ -143,9 +146,9 @@ const cur = (on) => (on ? ' aria-current="page"' : '');
 const chevron = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 
 const header = (path, up) => {
-  const inServices = path === 'services/' || categories.some((c) => path === c.slug + '/');
+  const inServices = path === 'services/' || cats.some((c) => path === c.slug + '/');
   const links = (pad) => [
-    ...categories.map((c) => `${pad}<li><a href="${up}${c.slug}/"${cur(path === c.slug + '/')}><span>${esc(c.name)}</span>${soonTag(c)}</a></li>`),
+    ...cats.map((c) => `${pad}<li><a href="${up}${c.slug}/"${cur(path === c.slug + '/')}><span>${esc(c.name)}</span>${soonTag(c)}</a></li>`),
     `${pad}<li><a href="${up}services/"${cur(path === 'services/')}><span>All services and prices</span></a></li>`,
   ].join('\n');
   return `<header class="header">
@@ -203,7 +206,7 @@ const footer = (path, up) => {
         <nav aria-label="Services">
           <h2>Services</h2>
           <ul>
-${categories.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a></li>`).join('\n')}
+${cats.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a></li>`).join('\n')}
           </ul>
         </nav>
         <nav aria-label="Pages">
@@ -285,7 +288,7 @@ const signature = (c) => (c.signature ? `<section class="group group--menu" aria
 ${c.signature.items.map((i) => `  <li>
     <span class="signature__icon">${icon(i.icon)}</span>
     <div>
-      <h3>${esc(i.name)}</h3>
+      <h3>${esc(i.name)}${i.soonWhile && !settings[i.soonWhile] ? ' <span class="soon">Coming soon</span>' : ''}</h3>
       <p>${esc(i.description)}</p>
     </div>
     <p class="signature__time">${esc(i.durations)}</p>
@@ -304,11 +307,11 @@ const extraGroups = (c) => {
 /* Services page: every category once, with its groups */
 const servicesIndex = () => `<nav class="index" aria-label="Service categories">
   <ul>
-${categories.map((c) => `    <li><a href="#${c.slug}">${esc(c.shortName)}</a></li>`).join('\n')}
+${cats.map((c) => `    <li><a href="#${c.slug}">${esc(c.shortName)}</a></li>`).join('\n')}
   </ul>
 </nav>`;
 
-const servicesMenu = () => categories.map((c) => {
+const servicesMenu = () => cats.map((c) => {
   const other = c.alsoShow && categories.find((x) => x.slug === c.alsoShow.category);
   const body = isSoon(c)
     ? soonCard(c, 'h3')
@@ -327,22 +330,31 @@ ${body}
 }).join('\n');
 
 /* Home page tiles */
-const tiles = () => `<div class="tiles">
-${categories.map((c) => {
+/* The grid picks its desktop columns from the number of tiles so no space is left empty:
+   five per row when the count divides by five, else three or four. On phones and tablets
+   it is two per row, and with an odd count the last tile runs the full width. */
+const tiles = () => {
+  const n = cats.length;
+  const cols = n % 5 === 0 ? 5 : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
+  return `<div class="tiles tiles--${cols}">
+${cats.map((c, k) => {
   const t = `assets/img/${c.tile}`;
-  return `  <a class="tile reveal" href="${c.slug}/">
-    <img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="(min-width: 1280px) 210px, (min-width: 1024px) 18vw, 46vw" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
+  const last = n % 2 === 1 && k === n - 1;
+  const sizes = cols === 5 ? '(min-width: 1280px) 210px, (min-width: 1024px) 18vw, 46vw' : `(min-width: 1280px) 390px, (min-width: 1024px) 31vw, ${last ? '92vw' : '46vw'}`;
+  return `  <a class="tile${last ? ' tile--last' : ''} reveal" href="${c.slug}/">
+    <img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="${sizes}" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
     <span class="tile__label">${esc(c.shortName)}${soonTag(c, 'tile__sub')}</span>
   </a>`;
 }).join('\n')}
 </div>`;
+};
 
 /* Booking form: only the categories that can be booked. "bookingName" replaces the name in the list. */
 const options = () => `<option value="" selected disabled>Choose a service</option>
 ${available.map((c) => `<option value="${esc(c.bookingName || c.name)}">${esc(c.bookingName || c.name)}</option>`).join('\n')}`;
 
 const names = () => {
-  const n = categories.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
+  const n = cats.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
   return `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
 };
 
@@ -415,7 +427,7 @@ ${menu}
     <div class="wrap more reveal">
       <p class="label">More services</p>
       <ul>
-${categories.filter((x) => x.slug !== c.slug).map((x) => `        <li><a href="${up}${x.slug}/">${esc(x.shortName)}${soonTag(x)}</a></li>`).join('\n')}
+${cats.filter((x) => x.slug !== c.slug).map((x) => `        <li><a href="${up}${x.slug}/">${esc(x.shortName)}${soonTag(x)}</a></li>`).join('\n')}
       </ul>
     </div>
   </section>
@@ -455,9 +467,12 @@ for (const page of Object.values(site.pages)) {
   /* The form address is kept in one place: "formEndpoint" in data/site.json */
   write(file, html.replace(/(<form\b[^>]*\baction=")[^"]*(")/g, (m, a, b) => a + esc(site.formEndpoint) + b));
 }
-for (const c of categories) write(`${c.slug}/index.html`, categoryPage(c));
+for (const c of cats) write(`${c.slug}/index.html`, categoryPage(c));
+for (const c of categories.filter((x) => !cats.includes(x))) {
+  if (existsSync(join(ROOT, c.slug, 'index.html'))) { rmSync(join(ROOT, c.slug), { recursive: true }); written.push(`${c.slug}/ (removed)`); }
+}
 
-const paths = [...Object.values(site.pages).map((p) => p.path), ...categories.map((c) => c.slug + '/')];
+const paths = [...Object.values(site.pages).map((p) => p.path), ...cats.map((c) => c.slug + '/')];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}
@@ -469,10 +484,10 @@ const countGroup = (g) => g.items.reduce((s, i) => s + (i.prices ? i.prices.leng
 const count = (c) => c.groups.reduce((t, g) => t + countGroup(g), 0);
 let all = 0, shown = 0;
 for (const c of categories) {
-  const hidden = isSoon(c) ? count(c) : c.groups.filter(off).reduce((t, g) => t + countGroup(g), 0);
+  const hidden = off(c) ? count(c) : c.groups.filter(off).reduce((t, g) => t + countGroup(g), 0);
   all += count(c);
   shown += count(c) - hidden;
-  console.log(`${String(count(c)).padStart(4)}  ${c.name}${hidden ? ` (${hidden} hidden, coming soon)` : ''}`);
+  console.log(`${String(count(c)).padStart(4)}  ${c.name}${hidden ? ` (${hidden} hidden${cats.includes(c) ? ', coming soon' : ', category not on the site'})` : ''}`);
 }
 console.log(`${String(all).padStart(4)}  prices in data/menu.json, ${shown} shown on the site`);
 console.log(written.length ? `Updated: ${written.join(', ')}` : 'Pages already up to date.');

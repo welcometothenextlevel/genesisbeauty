@@ -25,11 +25,18 @@ No layout change is needed.
 
 In `data/menu.json`, change `"showHeadSpaPrices": false` to `true` and run the command above.
 The Massage page and the Services page then show the five head spa prices under their own heading.
-Until then that group is simply left out.
+Until then a "Coming soon" card stands in their place.
 
 Any category or group in `data/menu.json` can be held back the same way: give it a `"setting"`
 name, add that name under `"settings"`, and write its `"comingSoon"` words. Without `"comingSoon"`
 words, a held back group is left out with no card.
+
+## Cosmetic Tattoo Bar
+
+The client's updated price list left this category out, so it is off the site. Its 20 prices are
+still in `data/menu.json`. To bring the page, tile and menu line back, change
+`"showCosmeticTattoo": false` to `true` and run the command above. The home page grid picks its
+own number of columns from the number of tiles.
 
 ## Packages and signature services
 

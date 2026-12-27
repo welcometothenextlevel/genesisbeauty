@@ -1,7 +1,8 @@
 {
   "settings": {
     "showNailPrices": false,
-    "showHeadSpaPrices": false
+    "showHeadSpaPrices": false,
+    "showCosmeticTattoo": false
   },
   "categories": [
     {
@@ -262,7 +263,6 @@
           "items": [
             { "name": "Full Face", "price": 199 },
             { "name": "Full Face & Neck", "price": 249 },
-            { "name": "Full Face, Neck & Décolletage", "price": 299 },
             { "name": "Targeted Area (Scars / Spot Treatment)", "price": 165 },
             { "name": "Skin Needling + LED Light Therapy Add-On", "price": 229 },
             { "name": "Skin Needling + Hyaluronic / Exosome Booster Infusion", "price": 329 }
@@ -285,7 +285,7 @@
       "signature": {
         "title": "Our signature services",
         "items": [
-          { "icon": "water", "name": "Japanese Head Spa & Scalp Ritual", "description": "Deep scalp detox, cascading warm water halo, head, neck & shoulder massage.", "durations": "60 / 90 mins" },
+          { "icon": "water", "name": "Japanese Head Spa & Scalp Ritual", "soonWhile": "showHeadSpaPrices", "description": "Deep scalp detox, cascading warm water halo, head, neck & shoulder massage.", "durations": "60 / 90 mins" },
           { "icon": "strokes", "name": "Deep Tissue & Full Body Relaxation", "description": "Therapeutic deep pressure and long, soothing strokes to melt tension.", "durations": "60 / 90 mins" },
           { "icon": "stones", "name": "Warm Hot Stone & Aromatherapy", "description": "Heated basalt stones with organic botanical essential oils for deep calm.", "durations": "60 / 75 mins" },
           { "icon": "shoulders", "name": "Targeted Neck, Shoulder & Back Relief", "description": "Focused pressure to release stiffness from posture and stress.", "durations": "30 / 45 mins" },
@@ -300,13 +300,18 @@
           "items": [
             { "name": "Seated Neck, Shoulder & Scalp Massage", "duration": "30 mins", "price": 65 },
             { "name": "Neck, Shoulders & Back or Leg Massage", "duration": "45 mins", "price": 80 },
-            { "name": "Full Body Relaxation / Remedial Massage", "duration": "60 mins", "price": 100 },
+            { "name": "Full Body Relaxation Massage", "duration": "60 mins", "price": 100 },
             { "name": "90-Min Full Body Massage", "duration": "90 mins", "note": "gentle, medium or firm pressure", "price": 150 }
           ]
         },
         {
           "title": "Japanese Head Spa & Ritual Combos",
           "setting": "showHeadSpaPrices",
+          "comingSoon": {
+            "title": "Japanese Head Spa",
+            "heading": "Coming soon",
+            "text": "Japanese Head Spa is coming soon. Every session and price will be listed here when it starts."
+          },
           "items": [
             { "name": "Men's / Women's Scalp Detox & Head Spa", "duration": "60 mins", "price": 109 },
             { "name": "Head Spa Deluxe", "duration": "75 mins", "price": 139 },
@@ -500,6 +505,7 @@
     },
     {
       "slug": "cosmetic-tattoo",
+      "setting": "showCosmeticTattoo",
       "name": "Cosmetic Tattoo Bar",
       "shortName": "Cosmetic Tattoo",
       "h1": "Cosmetic Tattoo Bar in Collingwood",

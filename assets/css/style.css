@@ -361,15 +361,25 @@ html.nav-open { overflow: hidden; }
   .tile__label { font-size: 0.875rem; padding: 0 18px 24px; letter-spacing: 0.22em; }
   .tile__sub { font-size: 0.6875rem; margin-top: 4px; }
 }
-/* Ten tiles: two rows of five on desktop. The names are a little smaller here and may wrap. */
+/* With an odd number of tiles the last one runs full width on phones and tablets */
+.tile--last { grid-column: 1 / -1; aspect-ratio: 5 / 4; }
+.tile--last img { object-position: 50% 30%; }
+@media (min-width: 600px) { .tile--last { aspect-ratio: 16 / 9; } }
+/* Desktop: the build picks three, four or five per row from the number of tiles */
 @media (min-width: 1024px) {
-  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .tile__label { font-size: 0.75rem; padding: 0 10px 20px; letter-spacing: 0.2em; }
-  .tile__sub { font-size: 0.625rem; margin-top: 4px; }
+  .tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tiles--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tile--last { grid-column: auto; aspect-ratio: 4 / 5; }
+  .tile--last img { object-position: 50% 50%; }
+  .tiles--3 .tile__label { font-size: 0.9375rem; padding: 0 22px 30px; letter-spacing: 0.24em; }
+  .tiles--3 .tile__sub { font-size: 0.75rem; margin-top: 6px; }
+  .tiles--4 .tile__label, .tiles--5 .tile__label { font-size: 0.75rem; padding: 0 10px 20px; letter-spacing: 0.2em; }
+  .tiles--4 .tile__sub, .tiles--5 .tile__sub { font-size: 0.625rem; margin-top: 4px; }
 }
 @media (min-width: 1280px) {
   .tiles { gap: 20px; }
-  .tile__label { font-size: 0.8125rem; padding: 0 12px 24px; }
+  .tiles--4 .tile__label, .tiles--5 .tile__label { font-size: 0.8125rem; padding: 0 12px 24px; }
 }
 
 /* ---------- Why (dark) ---------- */
@@ -512,6 +522,7 @@ html.nav-open { overflow: hidden; }
 .more ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .more a { display: inline-flex; align-items: center; min-height: 48px; min-width: 44px; font-family: var(--serif); font-size: 1.625rem; font-weight: 500; text-decoration: none; }
 .more .soon { margin-left: 10px; color: var(--rose-deep); }
+.signature .soon { margin-left: 10px; color: var(--rose-deep); vertical-align: 0.2em; }
 .more a:hover { color: var(--rose-deep); }
 @media (min-width: 900px) { .more { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); align-items: baseline; } .more a { font-size: 1.875rem; } }
 
