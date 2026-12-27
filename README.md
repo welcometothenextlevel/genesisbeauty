@@ -45,9 +45,9 @@ reads the new logo's proportions so it is never stretched. The paths are listed 
 
 | File | Size | Used for |
 | --- | --- | --- |
-| `logo.webp` | 320 x 138 | Header and footer, 1x (transparent) |
-| `logo-2x.webp` | 640 x 276 | Header and footer, 2x (transparent) |
-| `logo.png` | 640 x 276 | Fallback for old browsers (transparent) |
+| `logo.webp` | 380 x 107 | Header and footer, 1x (transparent) |
+| `logo-2x.webp` | 760 x 213 | Header and footer, 2x (transparent) |
+| `logo.png` | 760 x 213 | Fallback for old browsers (transparent) |
 | `share.jpg` | 1200 x 630 | Social share image |
 | `favicon.ico` | 16, 32 and 48 | Browser tab |
 | `favicon-32.png` | 32 x 32 | Browser tab |
@@ -58,6 +58,7 @@ The logo sits on black (`#0B0B0B`), so a new one must be light.
 Every brand colour is a variable at the top of `assets/css/style.css`.
 
 The folder `logo-options/` holds logo versions for the client to compare. It is not linked from any page.
+`genesis-bold-capitals-on-black.png` there is the logo now on the site, as a 2048 px square.
 
 ## Pop up
 

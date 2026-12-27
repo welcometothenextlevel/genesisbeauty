@@ -175,7 +175,7 @@ h3 { font-size: 1.5rem; line-height: 1.2; }
   min-height: var(--header);
 }
 .brand { display: inline-flex; align-items: center; min-height: 44px; flex: none; }
-.brand img { width: auto; height: 50px; }
+.brand img { width: auto; height: 44px; }
 .header__right { display: flex; align-items: center; gap: 8px; }
 
 /* "Coming soon" beside a service name in the menus and the footer */
@@ -232,7 +232,7 @@ html.nav-open { overflow: hidden; }
 
 @media (min-width: 1024px) {
   :root { --header: 92px; }
-  .brand img { height: 64px; }
+  .brand img { height: 56px; }
   .menu-btn, .panel { display: none; }
   .header__right { gap: 36px; }
   .nav { display: block; }
@@ -578,7 +578,7 @@ html.nav-open { overflow: hidden; }
 /* ---------- Footer ---------- */
 .footer { background: var(--black); color: var(--white); padding-block: 64px 36px; }
 .footer__top { display: grid; gap: 44px; }
-.footer__brand img { width: 200px; height: auto; margin-left: -4px; }
+.footer__brand img { width: 220px; height: auto; }
 .footer__brand .label { display: block; margin-top: 22px; color: var(--rose-gold); }
 .footer__brand address { margin-top: 8px; font-family: var(--serif); font-size: 1.375rem; line-height: 1.35; }
 .footer__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px 24px; }
@@ -597,7 +597,7 @@ html.nav-open { overflow: hidden; }
 @media (min-width: 900px) {
   .footer { padding-block: 96px 40px; }
   .footer__top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 96px; }
-  .footer__brand img { width: 240px; }
+  .footer__brand img { width: 264px; }
   .footer__base { margin-top: 72px; }
 }
 
