@@ -64,6 +64,7 @@ const schema = () => JSON.stringify({
   url: site.baseUrl,
   image: site.baseUrl + brand.shareImage,
   address: { '@type': 'PostalAddress', streetAddress: '292 Smith Street', addressLocality: 'Collingwood', addressRegion: 'VIC', postalCode: '3066', addressCountry: 'AU' },
+  ...(site.hours && site.hours.length ? { openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes })) } : {}),
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Services',
@@ -148,6 +149,13 @@ const popup = (up) => {
 `;
 };
 
+/* Opening hours, from "hours" in data/site.json. Leave the list empty and they are not shown. */
+const hasHours = () => !!(site.hours && site.hours.length);
+const hoursList = () => (hasHours() ? `<dl class="hours">
+${site.hours.map((h) => `  <div><dt>${esc(h.days)}</dt><dd>${esc(h.time)}</dd></div>`).join('\n')}
+</dl>` : '');
+const hoursBlock = () => (hasHours() ? `<div class="hours-block">\n<p class="label">Opening hours</p>\n${hoursList()}\n</div>` : '');
+
 const cur = (on) => (on ? ' aria-current="page"' : '');
 const chevron = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 
@@ -207,6 +215,7 @@ const footer = (path, up) => {
         <a href="${home}">${logoStacked(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
         <address>292 Smith Street<br>Collingwood VIC 3066</address>
+        ${hoursList()}
       </div>
       <div class="footer__cols">
         <nav aria-label="Services">
@@ -462,6 +471,8 @@ for (const page of Object.values(site.pages)) {
     header: () => header(page.path, up),
     footer: () => footer(page.path, up),
     tiles, options, names,
+    hours: hoursBlock,
+    'hours-list': hoursList,
     'hero-media': heroMedia,
     'services-index': servicesIndex,
     'services-menu': servicesMenu,

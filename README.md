@@ -103,6 +103,12 @@ assets/js/main.js       The one small script
 - Run the script after changing `style.css` or `main.js` too: it updates the version number on their links.
 - Every path is relative, so the site works in a subfolder (GitHub Pages) and on a custom domain.
 
+## Opening hours
+
+The hours are under `"hours"` in `data/site.json`. They show on the home page, the About and Book
+pages and in the footer, and they go into the structured data. Change them there and run
+`node scripts/build.mjs`.
+
 ## Booking
 
 - **Formspree.** The two booking forms and the pop up post to one address: `formEndpoint` in
@@ -120,7 +126,7 @@ The home page portraits are listed under `"hero"` in `data/site.json`. Add more 
 
 ## Go live list
 
-- Final logo, phone number, email address, opening hours, opening date
+- Final logo, phone number, email address, opening date
 - Nail Bar and Japanese Head Spa opening
 - Booking system link (`BOOKING_URL`) and Formspree form ID
 - Social media links

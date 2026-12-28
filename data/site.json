@@ -1,6 +1,39 @@
 {
   "baseUrl": "https://welcometothenextlevel.github.io/genesisbeauty/",
   "formEndpoint": "https://formspree.io/f/FORMSPREE_ID",
+  "hours": [
+    {
+      "days": "Monday to Friday",
+      "time": "10 am to 7 pm",
+      "schemaDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "19:00"
+    },
+    {
+      "days": "Saturday",
+      "time": "9 am to 6 pm",
+      "schemaDays": [
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "days": "Sunday",
+      "time": "9 am to 3 pm",
+      "schemaDays": [
+        "Sunday"
+      ],
+      "opens": "09:00",
+      "closes": "15:00"
+    }
+  ],
   "brand": {
     "logoWebp1x": "assets/brand/logo.webp",
     "logoWebp2x": "assets/brand/logo-2x.webp",

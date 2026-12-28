@@ -410,6 +410,21 @@ html.nav-open { overflow: hidden; }
   .map { aspect-ratio: 16 / 10; }
 }
 
+/* ---------- Opening hours ---------- */
+.hours { max-width: 300px; font-size: 0.9375rem; line-height: 1.5; }
+.hours > div { display: flex; justify-content: space-between; gap: 20px; padding: 3px 0; }
+.hours dt { color: var(--muted); }
+.hours dd { font-weight: 500; white-space: nowrap; }
+.hours-block { margin-top: 22px; }
+.hours-block .hours { margin-top: 6px; }
+.facts .hours > div { display: block; padding: 0 0 8px; }
+.facts .hours > div:last-child { padding-bottom: 0; }
+.facts .hours dt { padding-top: 0; font-size: inherit; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.facts .hours { font-size: inherit; }
+.footer__brand .hours { margin-top: 16px; }
+.footer .hours dt { color: var(--on-black-muted); }
+.footer .hours dd { font-weight: 400; }
+
 /* ---------- Booking request ---------- */
 .book { display: grid; gap: 40px; }
 .book__text h2, .book__text h1 { margin-top: 14px; }
