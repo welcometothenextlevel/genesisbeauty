@@ -76,23 +76,38 @@
   "pages": {
     "home": {
       "path": "",
-      "title": "Genesis Beauty Lounge Collingwood | Waxing, Hair and Beauty",
-      "description": "Genesis Beauty Lounge is opening soon at 292 Smith Street, Collingwood. Waxing, brows, lashes, hair and beauty. Send a request for your first visit."
+      "title": "Beauty Salon Collingwood | Genesis Beauty Lounge",
+      "description": "Genesis Beauty Lounge is a beauty salon opening soon at 292 Smith Street, Collingwood, Melbourne. Waxing, brows, lashes, facials, hair and massage.",
+      "h1": "Beauty salon in Collingwood",
+      "keyword": "beauty salon collingwood"
     },
     "services": {
       "path": "services/",
-      "title": "Services and Prices Collingwood | Genesis Beauty Lounge",
-      "description": "The full price list at Genesis Beauty Lounge, Collingwood: hair, brows, lashes, facials, massage, waxing, men's grooming and packages."
+      "title": "Beauty Salon Prices Collingwood | Genesis Beauty Lounge",
+      "description": "Beauty salon prices in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Hair, brows, lashes, facials, massage, waxing, men's grooming and packages.",
+      "h1": "Beauty salon prices in Collingwood",
+      "keyword": "beauty salon prices collingwood"
     },
     "about": {
       "path": "about/",
-      "title": "About Our New Salon | Genesis Beauty Lounge Collingwood",
-      "description": "Genesis Beauty Lounge is a new salon opening soon at 292 Smith Street, Collingwood, for waxing, hair and beauty. Read about the lounge."
+      "title": "Genesis Beauty Lounge Collingwood | About the Salon",
+      "description": "Genesis Beauty Lounge is a new salon opening soon at 292 Smith Street, Collingwood VIC 3066, Melbourne. Anam Wasim Pty. Ltd, ABN 33 704 651 767.",
+      "h1": "Genesis Beauty Lounge",
+      "keyword": "Genesis Beauty Lounge"
     },
     "book": {
       "path": "book/",
-      "title": "Book Your First Visit | Genesis Beauty Lounge Collingwood",
-      "description": "Send a booking request to Genesis Beauty Lounge, opening soon at 292 Smith Street, Collingwood. Choose a service and a day that suits you."
+      "title": "Book Beauty Appointment Collingwood | Genesis Beauty Lounge",
+      "description": "Book a beauty appointment in Collingwood at Genesis Beauty Lounge, opening soon at 292 Smith Street. Choose a service and a day that suits you.",
+      "h1": "Book a beauty appointment in Collingwood",
+      "keyword": "book beauty appointment collingwood"
     }
-  }
+  },
+  "legalName": "Anam Wasim Pty. Ltd",
+  "abn": "33 704 651 767",
+  "geo": {
+    "latitude": -37.800494,
+    "longitude": 144.984157
+  },
+  "priceRange": "$10-$350"
 }

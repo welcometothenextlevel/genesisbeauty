@@ -51,7 +51,8 @@
     each('script[type="application/ld+json"]', function (el) {
       try {
         var data = JSON.parse(el.textContent);
-        data.telephone = '+' + number;
+        var salon = data['@graph'] ? data['@graph'].filter(function (n) { return n['@type'] === 'BeautySalon'; })[0] : data;
+        if (salon) salon.telephone = '+' + number;
         el.textContent = JSON.stringify(data);
       } catch (e) { /* the built page already carries the number */ }
     });
@@ -226,6 +227,23 @@
       });
     });
   }
+
+  /* Prefill the booking service from ?service= on the Book page. */
+  (function prefillService() {
+    var want = '';
+    try { want = new URLSearchParams(window.location.search).get('service') || ''; } catch (e) { return; }
+    if (!want) return;
+    each('select[name="service"]', function (sel) {
+      var match = Array.prototype.find.call(sel.options, function (opt) { return opt.value === want; });
+      if (!match) {
+        match = doc.createElement('option');
+        match.value = want;
+        match.textContent = want;
+        sel.appendChild(match);
+      }
+      sel.value = want;
+    });
+  })();
 
   /* Booking form and pop up: WhatsApp opens with the message already written.
      Nothing is sent or stored anywhere else. */

@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /* Genesis Beauty Lounge: page generator. No packages to install.
-   Run it from anywhere after changing data/menu.json, data/site.json or the phone number
-   at the top of assets/js/main.js:
+   Run it from anywhere after changing data/menu.json, data/site.json, data/content.json
+   or the phone number at the top of assets/js/main.js:
 
      node scripts/build.mjs
 
    It writes every price into the pages as plain HTML. Nothing is loaded in the browser.
    - Home, Services, About and Book: only the parts between <!-- build:... --> and
      <!-- /build:... --> are replaced. Everything else in those files is edited by hand.
-   - The category pages, 404.html, sitemap.xml and robots.txt are written in full. Do not edit them by hand. */
+   - The category pages, service pages, 404.html, sitemap.xml, robots.txt and llms.txt
+     are written in full. Do not edit them by hand. */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -18,11 +19,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const { settings, categories } = JSON.parse(read('data/menu.json'));
 const site = JSON.parse(read('data/site.json'));
+const content = JSON.parse(read('data/content.json'));
 const brand = site.brand;
+const LASTMOD = '2026-12-31';
+const ADDRESS_LINES = '292 Smith Street<br>Collingwood VIC 3066<br>Australia';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hash = (p) => createHash('md5').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
 const money = (n) => '$' + n;
+const fileExists = (p) => existsSync(join(ROOT, p));
 
 /* The business mobile number. It is written once, at the top of assets/js/main.js. */
 const number = (read('assets/js/main.js').match(/var WHATSAPP_NUMBER = '([^']*)'/) || (() => { throw new Error('WHATSAPP_NUMBER not found in assets/js/main.js'); })())[1].replace(/\D/g, '');
@@ -56,13 +61,56 @@ const info = (c) => {
 const cats = categories.filter((c) => !off(c) || !!c.comingSoon);
 const available = cats.filter((c) => !isSoon(c));
 const soonTag = (c, cls = 'soon') => (isSoon(c) ? ` <span class="${cls}">Coming soon</span>` : '');
+const services = content.services || [];
+const catCopy = (slug) => content.categories[slug] || {};
+const childrenOf = (slug) => services.filter((s) => s.parent === slug);
+const findCat = (slug) => categories.find((c) => c.slug === slug);
+const findService = (slug) => services.find((s) => s.slug === slug);
+
+const findItem = (categorySlug, name) => {
+  const cat = findCat(categorySlug);
+  if (!cat) throw new Error(`Unknown category ${categorySlug}`);
+  for (const g of cat.groups) {
+    const item = g.items.find((i) => i.name === name);
+    if (item) return item;
+  }
+  throw new Error(`Price item not found: ${categorySlug} / ${name}`);
+};
+const groupItems = (categorySlug, title) => {
+  const cat = findCat(categorySlug);
+  const g = cat?.groups.find((x) => x.title === title);
+  if (!g) throw new Error(`Group not found: ${categorySlug} / ${title}`);
+  if (off(g) || off(cat)) return [];
+  return g.items;
+};
+const pricesFrom = (page) => {
+  const groups = [];
+  for (const spec of page.priceGroups || []) {
+    const items = spec.group ? groupItems(spec.category, spec.group) : spec.items.map((name) => findItem(spec.category, name));
+    if (items.length) groups.push({ title: spec.title, items });
+  }
+  return groups;
+};
+const allPricedItems = () => {
+  const items = [];
+  for (const c of available) {
+    for (const g of c.groups.filter((x) => !off(x))) items.push(...g.items);
+  }
+  return items;
+};
+const priceBounds = () => {
+  const nums = [];
+  for (const i of allPricedItems()) {
+    if (i.prices) nums.push(...i.prices.map((p) => p.price));
+    else if (typeof i.price === 'number') nums.push(i.price);
+  }
+  return { min: Math.min(...nums), max: Math.max(...nums) };
+};
 
 /* Width and height of each logo file, read from the file so a new logo is never stretched */
 const size = (file) => { const png = readFileSync(join(ROOT, file)); return [png.readUInt32BE(16), png.readUInt32BE(20)]; };
 
 /* ---------- Shared parts ---------- */
-/* The header uses the wide logo (emblem beside the name). The footer uses the stacked logo
-   (emblem above the name) when data/site.json lists one, otherwise the wide logo again. */
 const picture = (up, webp1, webp2, png, attrs) => {
   const [w, h] = size(png);
   return `<picture><source type="image/webp" srcset="${up}${webp1} 1x, ${up}${webp2} 2x"><img src="${up}${png}" width="${w}" height="${h}" alt="Genesis Beauty Lounge"${attrs}></picture>`;
@@ -72,24 +120,143 @@ const logoStacked = (up, attrs = '') => (brand.logoStackedPng
   ? picture(up, brand.logoStackedWebp1x, brand.logoStackedWebp2x, brand.logoStackedPng, attrs)
   : logo(up, attrs));
 
-const schema = () => JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'BeautySalon',
-  name: 'Genesis Beauty Lounge',
-  url: site.baseUrl,
-  image: site.baseUrl + brand.shareImage,
-  ...(number ? { telephone: '+' + number } : {}),
-  address: { '@type': 'PostalAddress', streetAddress: '292 Smith Street', addressLocality: 'Collingwood', addressRegion: 'VIC', postalCode: '3066', addressCountry: 'AU' },
-  ...(site.hours && site.hours.length ? { openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes })) } : {}),
-  hasOfferCatalog: {
+const salonId = site.baseUrl + '#salon';
+const salonNode = () => {
+  const bounds = priceBounds();
+  const node = {
+    '@type': 'BeautySalon',
+    '@id': salonId,
+    name: 'Genesis Beauty Lounge',
+    url: site.baseUrl,
+    image: site.baseUrl + brand.shareImage,
+    logo: site.baseUrl + brand.logoPng,
+    description: 'Genesis Beauty Lounge is a beauty salon opening soon at 292 Smith Street, Collingwood VIC 3066, Australia.',
+    address: { '@type': 'PostalAddress', streetAddress: '292 Smith Street', addressLocality: 'Collingwood', addressRegion: 'VIC', postalCode: '3066', addressCountry: 'AU' },
+    areaServed: ['Collingwood', 'Fitzroy', 'Abbotsford', 'Clifton Hill', 'Carlton', 'Richmond', 'Melbourne'].map((name) => ({ '@type': 'Place', name })),
+    priceRange: site.priceRange || `$${bounds.min}-$${bounds.max}`,
+    currenciesAccepted: 'AUD',
+  };
+  if (site.legalName) node.legalName = site.legalName;
+  if (site.geo) node.geo = { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude };
+  if (number) node.telephone = '+' + number;
+  if (site.hours && site.hours.length) {
+    node.openingHoursSpecification = site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes }));
+  }
+  node.hasOfferCatalog = {
     '@type': 'OfferCatalog',
     name: 'Services',
-    itemListElement: available.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${site.baseUrl}${c.slug}/` } })),
-  },
-}).replace(/</g, '\\u003c');
+    itemListElement: [
+      ...available.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.name, url: `${site.baseUrl}${c.slug}/` } })),
+      ...services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${site.baseUrl}${s.slug}/` } })),
+    ],
+  };
+  return node;
+};
+
+const crumbsFor = (page) => {
+  if (!page.path) return [];
+  const items = [{ name: 'Home', path: '' }];
+  if (page.kind === 'service') {
+    const parent = findCat(page.parent);
+    items.push({ name: 'Services', path: 'services/' });
+    if (parent) items.push({ name: parent.name, path: parent.slug + '/' });
+    items.push({ name: page.crumb || page.name, path: page.path });
+  } else if (page.kind === 'category') {
+    items.push({ name: 'Services', path: 'services/' });
+    items.push({ name: page.crumb || page.name, path: page.path });
+  } else {
+    items.push({ name: page.crumb || page.name, path: page.path });
+  }
+  return items;
+};
+
+const offerFromItem = (item, url) => {
+  if (item.prices) {
+    return item.prices.map((p) => ({
+      '@type': 'Offer',
+      name: `${item.name} (${p.label})`,
+      price: p.price,
+      priceCurrency: 'AUD',
+      url,
+      availability: 'https://schema.org/PreOrder',
+    }));
+  }
+  return [{
+    '@type': 'Offer',
+    name: item.name,
+    price: item.price,
+    priceCurrency: 'AUD',
+    url,
+    availability: 'https://schema.org/PreOrder',
+  }];
+};
+
+const schemaGraph = (page) => {
+  const graph = [salonNode()];
+  const crumbs = crumbsFor(page);
+  if (crumbs.length) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: site.baseUrl + c.path,
+      })),
+    });
+  }
+  if (page.serviceName) {
+    const url = site.baseUrl + page.path;
+    const offers = (page.offerItems || []).flatMap((item) => offerFromItem(item, url));
+    graph.push({
+      '@type': 'Service',
+      name: page.serviceName,
+      description: page.description,
+      url,
+      provider: { '@id': salonId },
+      areaServed: { '@type': 'Place', name: 'Collingwood, Melbourne' },
+      ...(offers.length ? { offers } : {}),
+    });
+  }
+  if (page.faqs && page.faqs.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: page.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+};
+
+const portraitSrcset = (up, photo) => {
+  const parts = [`${up}assets/img/${photo}-400.webp 400w`, `${up}assets/img/${photo}-640.webp 640w`];
+  if (fileExists(`assets/img/${photo}-800.webp`)) parts.push(`${up}assets/img/${photo}-800.webp 800w`);
+  parts.push(`${up}assets/img/${photo}-1000.webp 1000w`);
+  return parts.join(', ');
+};
+
+const lcpPreload = (page, up) => {
+  if (page.path === '') {
+    return `<link rel="preload" as="image" href="${site.hero[0].image}-800.webp" imagesrcset="${heroSet(site.hero[0])}" imagesizes="${heroSizes}">`;
+  }
+  if (page.lcp === 'about') {
+    return `<link rel="preload" as="image" href="${up}assets/img/about-treatment-room-640.webp" imagesrcset="${portraitSrcset(up, 'about-treatment-room')}" imagesizes="(min-width: 900px) 38vw, 100vw">`;
+  }
+  if (page.photo && page.layout === 'wide') {
+    return `<link rel="preload" as="image" href="${up}assets/img/${page.photo}-800.webp" imagesrcset="${up}assets/img/${page.photo}-800.webp 800w, ${up}assets/img/${page.photo}-1200.webp 1200w, ${up}assets/img/${page.photo}-1800.webp 1800w" imagesizes="(min-width: 1296px) 1128px, 90vw">`;
+  }
+  if (page.photo) {
+    return `<link rel="preload" as="image" href="${up}assets/img/${page.photo}-640.webp" imagesrcset="${portraitSrcset(up, page.photo)}" imagesizes="(min-width: 900px) 38vw, 100vw">`;
+  }
+  return '';
+};
 
 const head = (page, up) => {
   const url = site.baseUrl + page.path;
+  const preload = lcpPreload(page, up);
   return `<title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
@@ -109,26 +276,24 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonica
 <link rel="icon" type="image/png" sizes="32x32" href="${up}${brand.favicon32}">
 <link rel="icon" type="image/png" sizes="192x192" href="${up}${brand.favicon192}">
 <link rel="apple-touch-icon" href="${up}${brand.appleTouchIcon}">
-${page.path === '' ? heroPreload() + '\n' : ''}<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+${preload ? preload + '\n' : ''}<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/css/style.css?v=${hash('assets/css/style.css')}">
-<script type="application/ld+json">${schema()}</script>`;
+<script type="application/ld+json">${schemaGraph(page)}</script>`;
 };
 
 /* ---------- Home hero: three portraits, the first one in the HTML, the others added by the script ---------- */
 const heroSizes = '(min-width: 900px) 54vw, 100vw';
 const heroSet = (h) => [800, 1200, 1800].map((w) => `${h.image}-${w}.webp ${w}w`).join(', ');
-const heroPreload = () => `<link rel="preload" as="image" href="${site.hero[0].image}-1200.webp" imagesrcset="${heroSet(site.hero[0])}" imagesizes="${heroSizes}">`;
+const heroPreload = () => lcpPreload({ path: '' }, '');
 const heroMedia = () => {
   const [first, ...rest] = site.hero;
-  const slides = rest.map((h) => ({ src: `${h.image}-1200.webp`, srcset: heroSet(h), sizes: heroSizes, alt: h.alt }));
+  const slides = rest.map((h) => ({ src: `${h.image}-800.webp`, srcset: heroSet(h), sizes: heroSizes, alt: h.alt }));
   return `<div class="hero__media" data-slides="${esc(JSON.stringify(slides))}">
-  <img src="${first.image}-1200.webp" srcset="${heroSet(first)}" sizes="${heroSizes}" width="${first.width || 1800}" height="${first.height || 1200}" alt="${esc(first.alt)}" fetchpriority="high" decoding="async">
+  <img src="${first.image}-800.webp" srcset="${heroSet(first)}" sizes="${heroSizes}" width="800" height="533" alt="${esc(first.alt)}" fetchpriority="high" decoding="async">
 </div>`;
 };
 
-/* ---------- Pop up (every page except Book). Its words and timing are in data/site.json.
-   main.js opens it only when there is a phone number ---------- */
 const popup = (up) => {
   const p = site.popup;
   if (!p || !p.enabled) return '';
@@ -155,7 +320,6 @@ const popup = (up) => {
 `;
 };
 
-/* Opening hours, from "hours" in data/site.json. Leave the list empty and they are not shown. */
 const hasHours = () => !!(site.hours && site.hours.length);
 const hoursList = () => (hasHours() ? `<dl class="hours">
 ${site.hours.map((h) => `  <div><dt>${esc(h.days)}</dt><dd>${esc(h.time)}</dd></div>`).join('\n')}
@@ -164,13 +328,19 @@ const hoursBlock = () => (hasHours() ? `<div class="hours-block">\n<p class="lab
 
 const cur = (on) => (on ? ' aria-current="page"' : '');
 const chevron = '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
+const bookHref = (up, service) => `${up}book/${service ? `?service=${encodeURIComponent(service)}` : ''}`;
+
+const menuLinks = (path, up, pad) => cats.map((c) => {
+  const kids = childrenOf(c.slug);
+  const current = path === c.slug + '/' || kids.some((s) => path === s.slug + '/');
+  const childHtml = kids.length
+    ? `\n${pad}  <ul class="nav__kids">\n${kids.map((s) => `${pad}    <li><a href="${up}${s.slug}/"${cur(path === s.slug + '/')}><span>${esc(s.shortName)}</span></a></li>`).join('\n')}\n${pad}  </ul>`
+    : '';
+  return `${pad}<li><a href="${up}${c.slug}/"${cur(path === c.slug + '/')}><span>${esc(c.name)}</span>${soonTag(c)}</a>${childHtml}</li>`;
+}).concat([`${pad}<li><a href="${up}services/"${cur(path === 'services/')}><span>All services and prices</span></a></li>`]).join('\n');
 
 const header = (path, up) => {
-  const inServices = path === 'services/' || cats.some((c) => path === c.slug + '/');
-  const links = (pad) => [
-    ...cats.map((c) => `${pad}<li><a href="${up}${c.slug}/"${cur(path === c.slug + '/')}><span>${esc(c.name)}</span>${soonTag(c)}</a></li>`),
-    `${pad}<li><a href="${up}services/"${cur(path === 'services/')}><span>All services and prices</span></a></li>`,
-  ].join('\n');
+  const inServices = path === 'services/' || cats.some((c) => path === c.slug + '/') || services.some((s) => path === s.slug + '/');
   return `<header class="header">
   <div class="wrap header__in">
     <a class="brand" href="${up || './'}">${logo(up)}</a>
@@ -180,7 +350,7 @@ const header = (path, up) => {
           <li class="nav__item">
             <button class="nav__toggle${inServices ? ' is-current' : ''}" type="button" aria-expanded="false" aria-controls="nav-services">Services${chevron}</button>
             <ul class="nav__sub" id="nav-services">
-${links('              ')}
+${menuLinks(path, up, '              ')}
             </ul>
           </li>
           <li><a href="${up}about/"${cur(path === 'about/')}>About</a></li>
@@ -198,7 +368,7 @@ ${links('              ')}
       <details${inServices ? ' open' : ''}>
         <summary${inServices ? ' class="is-current"' : ''}>Services${chevron}</summary>
         <ul class="panel__sub">
-${links('          ')}
+${menuLinks(path, up, '          ')}
         </ul>
       </details>
     </li>
@@ -207,12 +377,11 @@ ${links('          ')}
   </ul>
   <div class="panel__foot">
     <span class="label">Opening soon</span>
-    <address>292 Smith Street<br>Collingwood VIC 3066</address>
+    <address>${ADDRESS_LINES}</address>
   </div>
 </nav>`;
 };
 
-/* Pages with no pop up and no booking bar */
 const bare = (path) => path === 'book/' || path === '404';
 
 const footer = (path, up) => {
@@ -223,7 +392,7 @@ const footer = (path, up) => {
       <div class="footer__brand">
         <a href="${home}">${logoStacked(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
-        <address>292 Smith Street<br>Collingwood VIC 3066</address>
+        <address>${ADDRESS_LINES}</address>
         ${phone()}
         ${hoursList()}
       </div>
@@ -231,7 +400,11 @@ const footer = (path, up) => {
         <nav aria-label="Services">
           <h2>Services</h2>
           <ul>
-${cats.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a></li>`).join('\n')}
+${cats.map((c) => {
+    const kids = childrenOf(c.slug);
+    const childHtml = kids.length ? `\n              <ul class="footer__kids">\n${kids.map((s) => `                <li><a href="${up}${s.slug}/">${esc(s.shortName)}</a></li>`).join('\n')}\n              </ul>` : '';
+    return `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a>${childHtml}</li>`;
+  }).join('\n')}
           </ul>
         </nav>
         <nav aria-label="Pages">
@@ -261,7 +434,6 @@ ${bare(path) ? '' : popup(up)}${bare(path) ? '' : `
 <script src="${up}assets/js/main.js?v=${hash('assets/js/main.js')}" defer></script>`;
 };
 
-/* ---------- Price lists ---------- */
 const row = (i) => {
   const small = [
     i.duration ? ` <small>${esc(i.duration)}</small>` : '',
@@ -280,7 +452,6 @@ const soonCard = (c, tag) => `<div class="note-card">
   <p>${esc(c.comingSoon.text)}</p>
 </div>`;
 
-/* Package cards: name and price, then the duration and description, then small tags */
 const card = (i) => {
   const text = [i.duration ? `<span class="card__time">${esc(i.duration)}</span>` : '', i.description ? esc(i.description) : ''].filter(Boolean).join(' ');
   return `<li class="card">
@@ -289,8 +460,6 @@ const card = (i) => {
 };
 const cards = (g) => `<ul class="cards">\n${g.items.map((i) => '  ' + card(i)).join('\n')}\n</ul>`;
 
-/* One group: its heading and price list, or its Coming soon card while its setting is off.
-   A group whose setting is off and that has no "comingSoon" words is left out altogether. */
 const visible = (g) => !off(g) || !!g.comingSoon;
 const groupTitle = (g) => (off(g) ? g.comingSoon.title : g.title);
 const groupBody = (g, tag, layout) => (off(g)
@@ -298,7 +467,6 @@ const groupBody = (g, tag, layout) => (off(g)
   : layout === 'cards' ? cards(g) : list(g));
 const key = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/* Thin line icons for the signature services, one consistent set */
 const icons = {
   water: '<path d="M4.5 13a7.5 7.5 0 0 1 15 0"/><path d="M8 16v2.5M12 15.5v4M16 16v2.5"/>',
   strokes: '<path d="M3 8c3-2 6 2 9 0s6-2 9 0"/><path d="M3 12.5c3-2 6 2 9 0s6-2 9 0"/><path d="M3 17c3-2 6 2 9 0s6-2 9 0"/>',
@@ -329,7 +497,37 @@ const extraGroups = (c) => {
   return [g];
 };
 
-/* Services page: every category once, with its groups */
+const guideHtml = (copy, up, bookingName) => {
+  if (!copy) return '';
+  const sections = (copy.sections || []).map((s) => `<section class="guide__block">
+  <h2>${esc(s.heading)}</h2>
+  ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n  ')}
+</section>`).join('\n');
+  const faqs = (copy.faqs || []).length ? `<section class="guide__block" id="faq">
+  <h2>Questions people ask</h2>
+  <dl class="faq">
+${copy.faqs.map((f) => `    <div>
+      <dt>${esc(f.q)}</dt>
+      <dd>${esc(f.a)}</dd>
+    </div>`).join('\n')}
+  </dl>
+</section>` : '';
+  const related = (copy.related || []).length ? `<section class="guide__block">
+  <h2>Related services</h2>
+  <ul class="related">
+${copy.related.map((r) => `    <li><a href="${up}${r.href}">${esc(r.label)}</a></li>`).join('\n')}
+  </ul>
+</section>` : '';
+  const book = bookingName ? `<p class="guide__book"><a class="btn" href="${bookHref(up, bookingName)}" data-book>Book this service</a></p>` : '';
+  if (!sections && !faqs && !related && !book) return '';
+  return `<div class="wrap guide">
+${sections}
+${faqs}
+${related}
+${book}
+</div>`;
+};
+
 const servicesIndex = () => `<nav class="index" aria-label="Service categories">
   <ul>
 ${cats.map((c) => `    <li><a href="#${c.slug}">${esc(c.shortName)}</a></li>`).join('\n')}
@@ -338,11 +536,16 @@ ${cats.map((c) => `    <li><a href="#${c.slug}">${esc(c.shortName)}</a></li>`).j
 
 const servicesMenu = () => cats.map((c) => {
   const other = c.alsoShow && categories.find((x) => x.slug === c.alsoShow.category);
+  const kids = childrenOf(c.slug);
+  const extraLinks = kids.length
+    ? `\n<p class="group__note">More on ${kids.map((s) => `<a href="../${s.slug}/">${esc(s.shortName)}</a>`).join(', ')}.</p>`
+    : '';
   const body = isSoon(c)
     ? soonCard(c, 'h3')
     : (c.priceLabel ? `<p class="label prices-label">${esc(c.priceLabel)}</p>\n` : '') +
       c.groups.filter(visible).map((g) => `<section class="sub">\n<h3>${esc(groupTitle(g))}</h3>\n${groupBody(g, 'h4')}\n</section>`).join('\n') +
-      (other ? `\n<p class="group__note">${esc(c.alsoShow.servicesNote)} <a href="#${other.slug}">${esc(other.name)}</a>.</p>` : '');
+      (other ? `\n<p class="group__note">${esc(c.alsoShow.servicesNote)} <a href="#${other.slug}">${esc(other.name)}</a>.</p>` : '') +
+      extraLinks;
   return `<section class="group" id="${c.slug}" aria-labelledby="g-${c.slug}">
 <div class="group__head">
 <h2 id="g-${c.slug}">${esc(c.name)}</h2>
@@ -354,10 +557,6 @@ ${body}
 </section>`;
 }).join('\n');
 
-/* Home page tiles */
-/* The grid picks its desktop columns from the number of tiles so no space is left empty:
-   five per row when the count divides by five, else three or four. On phones and tablets
-   it is two per row, and with an odd count the last tile runs the full width. */
 const tiles = () => {
   const n = cats.length;
   const cols = n % 5 === 0 ? 5 : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
@@ -366,22 +565,32 @@ ${cats.map((c, k) => {
   const t = `assets/img/${c.tile}`;
   const last = n % 2 === 1 && k === n - 1;
   const sizes = cols === 5 ? '(min-width: 1280px) 210px, (min-width: 1024px) 18vw, 46vw' : `(min-width: 1280px) 390px, (min-width: 1024px) 31vw, ${last ? '92vw' : '46vw'}`;
+  const srcset = fileExists(`${t}-360.webp`)
+    ? `${t}-360.webp 360w, ${t}-480.webp 480w, ${t}-800.webp 800w`
+    : `${t}-480.webp 480w, ${t}-800.webp 800w`;
+  const src = fileExists(`${t}-360.webp`) ? `${t}-360.webp` : `${t}-480.webp`;
   return `  <a class="tile${last ? ' tile--last' : ''} reveal" href="${c.slug}/">
-    <img src="${t}-480.webp" srcset="${t}-480.webp 480w, ${t}-800.webp 800w" sizes="${sizes}" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
+    <img src="${src}" srcset="${srcset}" sizes="${sizes}" width="800" height="1000" alt="${esc(c.tileAlt)}" loading="lazy" decoding="async">
     <span class="tile__label">${esc(c.shortName)}${soonTag(c, 'tile__sub')}</span>
   </a>`;
 }).join('\n')}
 </div>`;
 };
 
-/* Booking form: only the categories that can be booked. "bookingName" replaces the name in the list. */
+const bookingChoices = () => {
+  const rows = [];
+  for (const c of available) {
+    rows.push({ value: c.bookingName || c.name, label: c.bookingName || c.name });
+    for (const s of childrenOf(c.slug)) rows.push({ value: s.bookingName, label: s.bookingName });
+  }
+  return rows;
+};
 const options = () => `<option value="" selected disabled>Choose a service</option>
-${available.map((c) => `<option value="${esc(c.bookingName || c.name)}">${esc(c.bookingName || c.name)}</option>`).join('\n')}`;
+${bookingChoices().map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('\n')}`;
 
-/* Booking: the form, which opens WhatsApp, or a short notice while there is no number */
 const booking = (id) => () => `<div class="soon-card" ${withoutNumber}>
   <p class="soon-card__title">Bookings open soon.</p>
-  <p>Visit us at 292 Smith Street, Collingwood VIC 3066.</p>
+  <p>Visit us at 292 Smith Street, Collingwood VIC 3066, Australia.</p>
 </div>
 <form class="form" method="dialog" data-whatsapp="booking" ${withNumber}>
   <div class="field">
@@ -416,15 +625,19 @@ const names = () => {
   return `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
 };
 
-/* ---------- Category pages ---------- */
+const categoryOfferItems = (raw) => {
+  if (isSoon(raw)) return [];
+  return [...raw.groups.filter((g) => !off(g)), ...extraGroups(raw)].flatMap((g) => g.items);
+};
+
 const categoryPage = (raw) => {
   const c = info(raw);
+  const copy = catCopy(c.slug);
   const path = c.slug + '/';
   const up = '../';
   const img = `${up}assets/img/${c.photo}`;
   const groups = [...c.groups.filter(visible), ...extraGroups(c)];
-  /* The photo. "photoWide" is a landscape crop of the same photo for phones and tablets. */
-  const portrait = `<img src="${img}-640.webp" srcset="${img}-400.webp 400w, ${img}-640.webp 640w, ${img}-1000.webp 1000w" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">`;
+  const portrait = `<img src="${img}-640.webp" srcset="${portraitSrcset(up, c.photo)}" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">`;
   const wide = `${up}assets/img/${c.photoWide}`;
   const photo = c.photoWide
     ? `<picture><source media="(max-width: 899px)" srcset="${wide}-640.webp 640w, ${wide}-1200.webp 1200w" sizes="100vw" width="1200" height="800">${portrait}</picture>`
@@ -435,18 +648,31 @@ const categoryPage = (raw) => {
       signature(c) +
       (c.filters ? `<div class="filters" data-filters hidden>\n  <button type="button" data-filter="all" aria-pressed="true">All</button>\n${groups.map((g) => `  <button type="button" data-filter="${key(g.title)}" aria-pressed="false">${esc(g.title)}</button>`).join('\n')}\n</div>\n` : '') +
       groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}"${c.filters ? ` data-group="${key(g.title)}"` : ''}>\n<h2 id="m-${n + 1}">${esc(groupTitle(g))}</h2>\n${groupBody(g, 'h3', c.layout)}\n</section>`).join('\n');
-  /* "layout": "wide" puts one landscape photo under the heading in place of the portrait at the side */
   const isWide = c.layout === 'wide';
   const widePhoto = `<figure class="wide wide--page">
-        <img src="${img}-1200.webp" srcset="${img}-800.webp 800w, ${img}-1200.webp 1200w, ${img}-1800.webp 1800w" sizes="(min-width: 1296px) 1128px, 90vw" width="1800" height="1200" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">
+        <img src="${img}-800.webp" srcset="${img}-800.webp 800w, ${img}-1200.webp 1200w, ${img}-1800.webp 1800w" sizes="(min-width: 1296px) 1128px, 90vw" width="1800" height="1200" alt="${esc(c.photoAlt)}" fetchpriority="high" decoding="async">
       </figure>`;
+  const bookingName = isSoon(raw) ? '' : (c.bookingName || c.name);
+  const page = {
+    path,
+    title: c.title,
+    description: c.description,
+    kind: 'category',
+    name: c.name,
+    crumb: c.name,
+    photo: c.photo,
+    layout: c.layout,
+    serviceName: isSoon(raw) ? '' : c.name,
+    offerItems: categoryOfferItems(raw),
+    faqs: copy.faqs || [],
+  };
   return `<!DOCTYPE html>
 <html lang="en-AU">
-<!-- Written by scripts/build.mjs from data/menu.json. Do not edit this file by hand. -->
+<!-- Written by scripts/build.mjs from data/menu.json and data/content.json. Do not edit this file by hand. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${head({ path, title: c.title, description: c.description }, up)}
+${head(page, up)}
 </head>
 <body class="has-bookbar">
 <a class="skip" href="#main">Skip to content</a>
@@ -459,7 +685,7 @@ ${header(path, up)}
       <div class="phero__text">
         <p class="label crumb"><a href="${up}services/">Services</a><span aria-hidden="true">/</span><span>${esc(c.name)}</span></p>
         <h1>${esc(c.h1)}</h1>
-        <p class="lede">${esc(c.intro)}</p>
+        <p class="lede">${esc(copy.answer || c.intro)}</p>
       </div>
       ${isWide ? widePhoto : `<div class="phero__media"${c.photoPosition ? ` style="--photo-pos: ${esc(c.photoPosition)}"` : ''}>
         ${photo}
@@ -471,13 +697,15 @@ ${header(path, up)}
 ${menu}
   </div>
 
+${guideHtml(copy, up, bookingName)}
+
   <section class="band section--tight">
     <div class="wrap cta reveal">
       <div>
         <p class="label">Opening soon</p>
         <h2>292 Smith Street, Collingwood</h2>
       </div>
-      <a class="btn" href="${up}book/" data-book>Book your first visit</a>
+      <a class="btn" href="${bookHref(up, bookingName)}" data-book>Book your first visit</a>
     </div>
   </section>
 
@@ -497,6 +725,104 @@ ${footer(path, up)}
 `;
 };
 
+const servicePage = (s) => {
+  const parent = findCat(s.parent);
+  if (!parent) throw new Error(`Service ${s.slug} has unknown parent ${s.parent}`);
+  const photoCat = findCat(s.photoFrom) || parent;
+  const path = s.slug + '/';
+  const up = '../';
+  const groups = pricesFrom(s);
+  const offerItems = groups.flatMap((g) => g.items);
+  const img = `${up}assets/img/${photoCat.photo}`;
+  const isWide = photoCat.layout === 'wide';
+  const portrait = `<img src="${img}-640.webp" srcset="${portraitSrcset(up, photoCat.photo)}" sizes="(min-width: 900px) 38vw, 100vw" width="1000" height="1250" alt="${esc(photoCat.photoAlt)}" fetchpriority="high" decoding="async">`;
+  const widePhoto = `<figure class="wide wide--page">
+        <img src="${img}-800.webp" srcset="${img}-800.webp 800w, ${img}-1200.webp 1200w, ${img}-1800.webp 1800w" sizes="(min-width: 1296px) 1128px, 90vw" width="1800" height="1200" alt="${esc(photoCat.photoAlt)}" fetchpriority="high" decoding="async">
+      </figure>`;
+  const priceHtml = groups.map((g, n) => `<section class="group group--menu" aria-labelledby="m-${n + 1}">
+<h2 id="m-${n + 1}">${esc(g.title)}</h2>
+${list(g)}
+</section>`).join('\n');
+  const page = {
+    path,
+    title: s.title,
+    description: s.description,
+    kind: 'service',
+    name: s.name,
+    crumb: s.name,
+    parent: s.parent,
+    photo: photoCat.photo,
+    layout: photoCat.layout,
+    serviceName: s.name,
+    offerItems,
+    faqs: s.faqs || [],
+  };
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<!-- Written by scripts/build.mjs from data/content.json and data/menu.json. Do not edit this file by hand. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${head(page, up)}
+</head>
+<body class="has-bookbar">
+<a class="skip" href="#main">Skip to content</a>
+
+${header(path, up)}
+
+<main id="main">
+  <section class="phero${isWide ? ' phero--plain phero--wide' : ''}">
+    <div class="wrap phero__in">
+      <div class="phero__text">
+        <p class="label crumb"><a href="${up}services/">Services</a><span aria-hidden="true">/</span><a href="${up}${parent.slug}/">${esc(parent.name)}</a><span aria-hidden="true">/</span><span>${esc(s.name)}</span></p>
+        <h1>${esc(s.h1)}</h1>
+        <p class="lede">${esc(s.answer)}</p>
+      </div>
+      ${isWide ? widePhoto : `<div class="phero__media">
+        ${portrait}
+      </div>`}
+    </div>
+  </section>
+
+  <div class="wrap pricelist">
+${priceHtml}
+  </div>
+
+${guideHtml(s, up, s.bookingName)}
+
+  <section class="band section--tight">
+    <div class="wrap cta reveal">
+      <div>
+        <p class="label">Opening soon</p>
+        <h2>292 Smith Street, Collingwood</h2>
+      </div>
+      <a class="btn" href="${bookHref(up, s.bookingName)}" data-book>Book this service</a>
+    </div>
+  </section>
+</main>
+
+${footer(path, up)}
+</body>
+</html>
+`;
+};
+
+const pageMeta = (page) => {
+  const faqs = page.path === '' || page.path === 'about/' || page.path === 'book/' || page.path === 'services/'
+    ? []
+    : [];
+  const kind = page.path === '' ? 'home' : page.path === 'services/' ? 'page' : 'page';
+  const namesMap = { 'services/': 'Services', 'about/': 'About', 'book/': 'Book' };
+  return {
+    ...page,
+    kind,
+    name: namesMap[page.path] || 'Genesis Beauty Lounge',
+    crumb: namesMap[page.path],
+    lcp: page.path === 'about/' ? 'about' : '',
+    faqs,
+  };
+};
+
 /* ---------- Write ---------- */
 const written = [];
 const write = (p, text) => {
@@ -509,8 +835,9 @@ const write = (p, text) => {
 for (const page of Object.values(site.pages)) {
   const file = page.path + 'index.html';
   const up = page.path ? '../' : '';
+  const meta = pageMeta(page);
   const parts = {
-    head: () => head(page, up),
+    head: () => head(meta, up),
     header: () => header(page.path, up),
     footer: () => footer(page.path, up),
     tiles, names, phone,
@@ -526,23 +853,22 @@ for (const page of Object.values(site.pages)) {
     if (!parts[name]) throw new Error(`${file}: unknown part "${name}"`);
     return `<!-- build:${name} -->\n${parts[name]()}\n<!-- /build:${name} -->`;
   });
-  /* Hand written lines that depend on the number: keep their hidden attribute right */
   html = html.replace(/ data-when="(number|no-number)"(?: hidden)?/g, (m, w) => ' ' + (w === 'number' ? withNumber : withoutNumber));
   write(file, html);
 }
 for (const c of cats) write(`${c.slug}/index.html`, categoryPage(c));
+for (const s of services) write(`${s.slug}/index.html`, servicePage(s));
 for (const c of categories.filter((x) => !cats.includes(x))) {
   if (existsSync(join(ROOT, c.slug, 'index.html'))) { rmSync(join(ROOT, c.slug), { recursive: true }); written.push(`${c.slug}/ (removed)`); }
 }
 
-/* 404 page. GitHub Pages serves it at any address, so its links and files use the full domain. */
 write('404.html', `<!DOCTYPE html>
 <html lang="en-AU">
 <!-- Written by scripts/build.mjs. Do not edit this file by hand. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${head({ path: '404.html', title: 'Page Not Found | Genesis Beauty Lounge', description: 'This page could not be found. Visit the Genesis Beauty Lounge home page.', noindex: true }, site.baseUrl)}
+${head({ path: '404.html', title: 'Page Not Found | Genesis Beauty Lounge', description: 'This page could not be found. Visit the Genesis Beauty Lounge home page.', noindex: true, kind: 'page', name: 'Page not found', crumb: 'Page not found' }, site.baseUrl)}
 </head>
 <body class="no-bookbar">
 <a class="skip" href="#main">Skip to content</a>
@@ -570,16 +896,91 @@ ${footer('404', site.baseUrl)}
 </html>
 `);
 
-const paths = [...Object.values(site.pages).map((p) => p.path), ...cats.map((c) => c.slug + '/')];
+const paths = [...Object.values(site.pages).map((p) => p.path), ...cats.map((c) => c.slug + '/'), ...services.map((s) => s.slug + '/')];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}
+${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}sitemap.xml\n`);
+write('robots.txt', `User-agent: *
+Allow: /
 
-/* ---------- Count ---------- */
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${site.baseUrl}sitemap.xml
+`);
+
+const llmsPrices = () => {
+  const lines = [];
+  for (const c of cats) {
+    lines.push(`## ${c.name}${isSoon(c) ? ' (coming soon)' : ''}`);
+    if (isSoon(c)) {
+      lines.push(c.comingSoon.text);
+      lines.push('');
+      continue;
+    }
+    for (const g of c.groups.filter(visible)) {
+      if (off(g)) {
+        lines.push(`### ${g.comingSoon.title || g.title}`);
+        lines.push(g.comingSoon.text);
+        continue;
+      }
+      lines.push(`### ${g.title}`);
+      for (const i of g.items) {
+        const extra = [i.duration, i.note].filter(Boolean).join(', ');
+        lines.push(`- ${i.name}${extra ? ` (${extra})` : ''}: ${money(i.price)}`);
+      }
+    }
+    lines.push(`Page: ${site.baseUrl}${c.slug}/`);
+    lines.push('');
+  }
+  for (const s of services) {
+    lines.push(`## ${s.name}`);
+    lines.push(s.answer);
+    lines.push(`Page: ${site.baseUrl}${s.slug}/`);
+    lines.push('');
+  }
+  return lines.join('\n');
+};
+
+write('llms.txt', `# Genesis Beauty Lounge
+
+Genesis Beauty Lounge is a beauty salon opening soon at 292 Smith Street, Collingwood VIC 3066, Australia.
+
+- Name: Genesis Beauty Lounge
+- Address: 292 Smith Street, Collingwood VIC 3066, Australia
+- Hours: Monday to Friday 10 am to 7 pm, Saturday 9 am to 6 pm, Sunday 9 am to 3 pm
+- Company: Anam Wasim Pty. Ltd, ABN 33 704 651 767
+- Status: opening soon. No phone number or opening date is published yet.
+- Website: ${site.baseUrl}
+- Book: ${site.baseUrl}book/
+- Coming soon, not bookable: Nail Bar and Japanese Head Spa.
+
+Nearby suburbs often mentioned: Fitzroy, Abbotsford, Clifton Hill, Carlton and Richmond. Tram route 86 runs along Smith Street. Stop 19 Johnston Street and Smith Street is a short walk from 292 Smith Street.
+
+${llmsPrices()}
+`);
+
 const countGroup = (g) => g.items.reduce((s, i) => s + (i.prices ? i.prices.length : 1), 0);
 const count = (c) => c.groups.reduce((t, g) => t + countGroup(g), 0);
 let all = 0, shown = 0;

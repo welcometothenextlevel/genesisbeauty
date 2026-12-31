@@ -225,6 +225,9 @@ html.nav-open { overflow: hidden; }
 .panel__sub { padding: 0 0 14px; }
 .panel__sub a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 1.0625rem; text-decoration: none; }
 .panel__sub li + li { border-top: 1px solid rgba(var(--white-rgb), 0.09); }
+.panel__sub .nav__kids { padding: 0 0 8px 14px; }
+.panel__sub .nav__kids a { min-height: 42px; font-size: 0.975rem; color: var(--oat); }
+.panel__sub .nav__kids li + li { border-top: 0; }
 .panel a:hover, .panel summary:hover, .panel a[aria-current="page"], .panel summary.is-current { color: var(--rose-gold); }
 .panel__foot { margin-top: 28px; color: var(--oat); font-size: 0.9375rem; }
 .panel__foot .label { display: block; margin-bottom: 6px; color: var(--rose-gold); }
@@ -247,7 +250,7 @@ html.nav-open { overflow: hidden; }
   .nav__toggle svg { width: 10px; height: 6px; transition: transform 0.2s ease; }
   .nav__item.is-open .nav__toggle svg { transform: rotate(180deg); }
   .nav__sub {
-    position: absolute; top: 100%; left: -28px; width: 312px;
+    position: absolute; top: 100%; left: -28px; width: 340px;
     max-height: calc(100vh - var(--header) - 16px); overflow-y: auto;
     background: var(--black); border-top: 1px solid var(--line-dark);
     padding: 10px 28px 18px;
@@ -257,6 +260,9 @@ html.nav-open { overflow: hidden; }
   .nav__item.is-open .nav__sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .nav__sub a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: 1rem; text-decoration: none; transition: color 0.2s ease; }
   .nav__sub li + li { border-top: 1px solid rgba(var(--white-rgb), 0.09); }
+  .nav__sub .nav__kids { padding: 0 0 8px 12px; }
+  .nav__sub .nav__kids a { min-height: 36px; font-size: 0.9rem; color: var(--oat); }
+  .nav__sub .nav__kids li + li { border-top: 0; }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .nav__item:hover .nav__sub { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -622,6 +628,8 @@ html.nav-open { overflow: hidden; }
 .footer__cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px 24px; }
 .footer h2 { font-family: var(--sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 8px; }
 .footer__cols a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; line-height: 1.35; text-decoration: none; }
+.footer__kids { padding: 0 0 6px 12px; }
+.footer__kids a { min-height: 36px; font-size: 0.9rem; color: var(--oat); }
 .footer__cols .soon { display: block; }
 .footer a { transition: color 0.2s ease; }
 .footer a:hover { color: var(--rose-gold); }
@@ -699,6 +707,20 @@ html.popup-open { overflow: hidden; }
   .popup__form { margin-top: 24px; gap: 18px; }
   .popup__small { margin-top: 16px; }
 }
+
+/* ---------- Service guide, FAQ and related links ---------- */
+.guide { padding-block: clamp(28px, 5vw, 64px) clamp(12px, 3vw, 28px); }
+.guide__block { padding-block: 8px 28px; max-width: 42em; }
+.guide__block h2 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); margin-bottom: 14px; }
+.guide__block p + p { margin-top: 1em; }
+.guide__block p { color: var(--ink); }
+.faq { border-top: 1px solid var(--ink); }
+.faq > div { padding: 16px 0; border-bottom: 1px solid var(--oat); }
+.faq dt { font-weight: 500; }
+.faq dd { margin: 8px 0 0; color: var(--muted); }
+.related { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.related a { display: inline-flex; align-items: center; min-height: 44px; color: var(--rose-deep); text-underline-offset: 5px; }
+.guide__book { margin-top: 8px; }
 
 /* ---------- Motion ---------- */
 /* The script hides only what is below the first screen, then lets it rise in. */
