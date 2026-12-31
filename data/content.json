@@ -1,0 +1,860 @@
+{
+  "categories": {
+    "hair": {
+      "answer": "Genesis Beauty Lounge is a hair salon opening soon at 292 Smith Street, Collingwood, Melbourne. Opening prices start at $15 for a fringe trim, with cuts and blow dries at $49 and balayage at $149. See the full hair menu below, then send a booking request.",
+      "sections": [
+        {
+          "heading": "What we offer",
+          "paragraphs": [
+            "The hair menu covers cuts, blow dries, colour, foils, balayage and conditioning treatments. Every opening price is listed on this page so you can see the cost before you book.",
+            "If you want a softer, hand-painted lightening look, read the balayage page. Foils and toner are listed here with the rest of the colour menu."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Tell us what you would like when you book: a trim, a restyle, colour or a treatment. We will confirm a time once bookings are open.",
+            "Come with clean or dry hair as you usually wear it, and bring a photo if you have a cut or colour in mind. We will talk through the look before we start."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Where is the hair salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne. The salon is opening soon." },
+        { "q": "How much is a haircut?", "a": "A Style Cut / Restyle, Men's Style Cut, Children's Haircut and Blow Dry / Styling are each $49 on the opening price list. A fringe trim or minor add-on is $15." },
+        { "q": "Do you do balayage?", "a": "Yes. Balayage is listed at $149. There is a separate balayage page with more detail, and foils are listed on this hair menu." },
+        { "q": "Are these the final prices?", "a": "The hair menu is marked as opening prices. Please check this page when you book, in case a price has been updated." },
+        { "q": "How do I book a hair appointment?", "a": "Use the Book page and choose Hair Salon. Genesis Beauty Lounge is opening soon, and bookings will be confirmed once the salon is taking appointments." }
+      ],
+      "related": [
+        { "href": "balayage/", "label": "Balayage" },
+        { "href": "packages/", "label": "Beauty packages" }
+      ]
+    },
+    "nails": {
+      "answer": "The Nail Bar at Genesis Beauty Lounge is coming soon at 292 Smith Street, Collingwood, Melbourne. Nail services are not bookable yet. The nail menu and prices will be listed here when the Nail Bar is ready.",
+      "sections": [
+        {
+          "heading": "Coming soon",
+          "paragraphs": [
+            "Manicures, pedicures and nail extensions are planned for the lounge. Until the Nail Bar opens, please choose another service from the menu."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "Can I book a manicure now?", "a": "No. The Nail Bar is coming soon and is not bookable yet." },
+        { "q": "Where will the Nail Bar be?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne." },
+        { "q": "When will nail prices be listed?", "a": "The nail menu will be published on this page when the Nail Bar is ready. No opening date has been announced." }
+      ],
+      "related": [
+        { "href": "services/", "label": "All services and prices" }
+      ]
+    },
+    "brows": {
+      "answer": "Genesis Beauty Lounge offers eyebrow shaping in Collingwood, Melbourne, opening soon at 292 Smith Street. A Brow Shape is $32 and Professional Brow Mapping & Shape is $65. Brow tint, lighting and keratin lamination are listed below.",
+      "sections": [
+        {
+          "heading": "Shaping, tint and lamination",
+          "paragraphs": [
+            "The Brow Bar covers shaping, mapping, trims, tints and keratin brow lamination. Smaller areas such as lip, chin, sides, forehead, neck and nostrils are listed with their own prices.",
+            "The menu group is called Threading & Waxing. Individual items are named by the area, such as Brow Shape or Lip or Chin, and each has its own price."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Come with clean brows and no heavy makeup if you can. Tell us if you use retinol, acids or other strong skin products around the brow area, as these can make skin more sensitive.",
+            "If you have a brow shape you like, bring a photo. For lamination, see the brow lamination page for preparation and aftercare."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is eyebrow shaping?", "a": "Brow Shape is $32. Professional Brow Mapping & Shape is $65. A Brow Trim is $12." },
+        { "q": "Do you offer brow lamination?", "a": "Yes. Keratin Brow Lamination is $85. There is a separate brow lamination page with preparation and aftercare." },
+        { "q": "Can I book a brow tint on its own?", "a": "Yes. Brow Tint is $22. Hybrid Tint and Stain Tint are $39, and Henna Tint is $56." },
+        { "q": "Where is the Brow Bar?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book brows?", "a": "Use the Book page and choose Brow Bar. You can also book brow lamination from that service page." }
+      ],
+      "related": [
+        { "href": "brow-lamination/", "label": "Brow lamination" },
+        { "href": "lashes/", "label": "Lashes" },
+        { "href": "packages/", "label": "Brow packages" }
+      ]
+    },
+    "lashes": {
+      "answer": "Genesis Beauty Lounge is a lash salon opening soon at 292 Smith Street, Collingwood, Melbourne. A lash tint is $32, Lash Lift + Keratin Treatment is $95, and lash extension sets start at $115. Refills and removal are listed below.",
+      "sections": [
+        {
+          "heading": "Lift, tint or extensions",
+          "paragraphs": [
+            "You can lift and tint your own lashes, or choose classic, hybrid or volume extensions. Light, medium and full sets are listed separately, with refill times from 30 to 60 minutes.",
+            "If you already have extensions from another salon, removal of other salon lash work is $55. Removal of our salon lash work is $35."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Arrive with clean lashes and no mascara if you can. Tell us about any eye sensitivity, recent eye treatment, or if you wear contact lenses.",
+            "For more detail on sets and fills, see the lash extensions page. For a lift on your natural lashes, see the lash lift page."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much are lash extensions?", "a": "Classic sets start at $115, hybrid sets at $145 and volume sets at $155. Full sets go up to $200. Refills start at $60." },
+        { "q": "How much is a lash lift?", "a": "Lash Lift + Keratin Treatment is $95. A Lash Tint on its own is $32." },
+        { "q": "Where is the lash salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "Do you remove lash extensions?", "a": "Yes. Removal of our salon lash work is $35. Removal of another salon lash work is $55." },
+        { "q": "How do I book lashes?", "a": "Use the Book page and choose Lash Bar, or book from the lash extensions or lash lift page." }
+      ],
+      "related": [
+        { "href": "lash-extensions/", "label": "Lash extensions" },
+        { "href": "lash-lift/", "label": "Lash lift" },
+        { "href": "brows/", "label": "Brows" }
+      ]
+    },
+    "facials": {
+      "answer": "Genesis Beauty Lounge offers facials in Collingwood, Melbourne, opening soon at 292 Smith Street. Signature facials start at $65, with HydraFacial from $130 and skin needling from $165. Every facial and skin price is listed below.",
+      "sections": [
+        {
+          "heading": "Choosing a facial",
+          "paragraphs": [
+            "The menu includes botanical facials, advanced skin facials, HydraFacial and skin needling. If you are not sure which treatment to choose, say so when you book and we can talk it through.",
+            "Results vary from person to person. A facial is a salon treatment, not a medical procedure. If you are pregnant, or you have a skin condition, check with your doctor before you book."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Come with a clean face if you can, and tell us about allergies, retinoids, recent peels or other skin treatments. We may suggest a patch test or a short consultation for stronger treatments.",
+            "HydraFacial and skin needling each have their own page, with preparation and aftercare."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is a facial in Collingwood?", "a": "A Deluxe Facial is $65 and a Deep Cleansing Facial is $75. Other facials on the menu range up to $275 for the Bespoke Luxury Skin Ritual." },
+        { "q": "Do you offer HydraFacial?", "a": "Yes. Hydra Plus Facial is $130 and Signature HydraFacial is $225. Deluxe and Platinum options are listed on the HydraFacial page." },
+        { "q": "Do you offer skin needling?", "a": "Yes. Skin needling starts at $165 for a targeted area and $199 for the full face. See the skin needling page for the full list." },
+        { "q": "Should I check with a doctor first?", "a": "If you are pregnant, breastfeeding, or you have a skin condition, check with your doctor before a facial, peel, HydraFacial or skin needling appointment." },
+        { "q": "Where are the facials done?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." }
+      ],
+      "related": [
+        { "href": "hydrafacial/", "label": "HydraFacial" },
+        { "href": "skin-needling/", "label": "Skin needling" },
+        { "href": "packages/", "label": "Face packages" }
+      ]
+    },
+    "massage": {
+      "answer": "Genesis Beauty Lounge offers massage in Collingwood, Melbourne, opening soon at 292 Smith Street. Massage starts at $65 for a 30 minute seated neck, shoulder and scalp massage. A 60 minute full body relaxation massage is $100, and a 90 minute full body massage is $150. Japanese Head Spa is coming soon and is not bookable yet.",
+      "sections": [
+        {
+          "heading": "Massage menu",
+          "paragraphs": [
+            "The priced massage menu is seated neck, shoulder and scalp massage, a 45 minute neck, shoulders and back or leg massage, and full body massage for 60 or 90 minutes. The 90 minute massage can be gentle, medium or firm pressure.",
+            "Japanese Head Spa is coming soon. It is not part of the current massage booking list. Prices for head spa will be added when that service starts."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Tell us the areas you would like worked on and whether you prefer lighter or firmer pressure. Massage here is for relaxation. It is not a medical treatment.",
+            "If you are pregnant, injured, or you have a health condition, check with your doctor before you book. Many clients find a quiet hour helps them unwind, but experiences differ."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is a massage?", "a": "Seated Neck, Shoulder & Scalp Massage (30 mins) is $65. Neck, Shoulders & Back or Leg Massage (45 mins) is $80. Full Body Relaxation Massage (60 mins) is $100. The 90 minute full body massage is $150." },
+        { "q": "Is Japanese Head Spa available?", "a": "No. Japanese Head Spa is coming soon and is not bookable yet. Massage is the service you can request now." },
+        { "q": "Do you offer full body massage?", "a": "Yes. See the full body massage page for the 60 and 90 minute options." },
+        { "q": "Where is the massage room?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book a massage?", "a": "Use the Book page and choose Massage. Please mention the length of massage you would like." }
+      ],
+      "related": [
+        { "href": "full-body-massage/", "label": "Full body massage" },
+        { "href": "facials/", "label": "Facials" }
+      ]
+    },
+    "waxing": {
+      "answer": "Genesis Beauty Lounge offers waxing in Collingwood, Melbourne, opening soon at 292 Smith Street. Women's underarm waxing is $20, a Brazilian (XXX) is $60, and men's waxing has its own price list. Intimate aftercare, including a V-Facial, is listed below.",
+      "sections": [
+        {
+          "heading": "Waxing for women and men",
+          "paragraphs": [
+            "The waxing menu covers face and body areas, bikini and Brazilian options, and full body appointments. Men's body and intimate waxing is listed separately, including a Manzilian.",
+            "If you want a Brazilian, there is a dedicated page with preparation and aftercare. Men's waxing also has its own page."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Hair grows better for waxing when it is a little longer than a few days of growth. Avoid retinoids and strong exfoliants on the area for a few days before, if you can.",
+            "Tell us if you have sensitive skin, a recent tan, or if you are using skin medication. We can talk through aftercare, including the post-wax add-ons on this menu."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is waxing?", "a": "Women's underarms are $20 and a Brazilian (XXX, inner and bottom included) is $60. Men's underarms are $25. The full list is on this page." },
+        { "q": "Do you offer Brazilian waxing?", "a": "Yes. XXX (Brazilian, Inner & Bottom Included) is $60. XXXX (Completely Bare) is $65. There is also a Brazilian Wax + V-Facial Combo for $120." },
+        { "q": "Do you offer men's waxing?", "a": "Yes. Men's waxing prices are on this page and on the men's waxing page. A Manzilian / XXX is $80." },
+        { "q": "Where is the waxing salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book waxing?", "a": "Use the Book page and choose Waxing & Intimate Care, or book from the Brazilian waxing or men's waxing page." }
+      ],
+      "related": [
+        { "href": "brazilian-waxing/", "label": "Brazilian waxing" },
+        { "href": "mens-waxing/", "label": "Men's waxing" },
+        { "href": "mens-edit/", "label": "Men's grooming" }
+      ]
+    },
+    "mens-edit": {
+      "answer": "Genesis Beauty Lounge offers men's grooming in Collingwood, Melbourne, opening soon at 292 Smith Street. A brow groom is $32, a men's express facial is $85, and men's body waxing is listed with the waxing menu. Beard definition, ear and nostril waxing, and natural lash options are on this page.",
+      "sections": [
+        {
+          "heading": "Grooming on the men's menu",
+          "paragraphs": [
+            "The Men's Edit covers brows, beard and stubble definition, ear and nostril waxing, men's facials, and natural lash tint, lift or extensions. Men's body waxing prices sit with the waxing menu and on the men's waxing page.",
+            "If you mainly want waxing, start with the men's waxing page. If you want brows, a facial or lashes, the prices are here."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Tell us what you would like tidied: brows, beard line, ears, a facial or waxing. Come with a clean face if you are booking a facial or brow service.",
+            "For facials, tell us about sensitive skin or products you use. If you have a skin condition, check with your doctor before a facial."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "What men's grooming do you offer?", "a": "Brows, beard and stubble definition, ear and nostril waxing, men's facials, natural lash services, and men's body waxing." },
+        { "q": "How much is a men's facial?", "a": "Men's Express Facial (30 mins) is $85. Men's Deep Cleansing Facial (60 mins) is $140." },
+        { "q": "Where are men's waxing prices?", "a": "Men's body waxing is listed on the waxing page and on the men's waxing page. Underarms are $25 and a Manzilian / XXX is $80." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book men's grooming?", "a": "Use the Book page and choose Men's Edit, or choose Men's waxing if that is the main service." }
+      ],
+      "related": [
+        { "href": "mens-waxing/", "label": "Men's waxing" },
+        { "href": "waxing/", "label": "Waxing" },
+        { "href": "hair/", "label": "Hair salon" }
+      ]
+    },
+    "packages": {
+      "answer": "Genesis Beauty Lounge offers beauty packages in Collingwood, Melbourne, opening soon at 292 Smith Street. Face packages start at $59 for Genesis Half Face and $69 for Genesis Full Face. Brow, lash and The Works packages are listed below with one set price each.",
+      "sections": [
+        {
+          "heading": "What the packages cover",
+          "paragraphs": [
+            "Genesis Full Face is 60 minutes and includes a deep cleanse, exfoliation, custom serum, hydration and facial massage. Genesis Half Face is 30 minutes and includes an express refresh, moisture boost and targeted skin therapy.",
+            "Other packages are listed by name and price. Ask what is included when you book, because only the two face packages show the full inclusion list on this page."
+          ]
+        },
+        {
+          "heading": "How a visit works",
+          "paragraphs": [
+            "Choose a package, or ask us to help you pick one. If you already know you want brows, lashes or a facial on their own, those menus may suit you better.",
+            "Package visits follow the same care as the individual services. Tell us about sensitive skin, and check with your doctor first if you are pregnant or have a skin condition."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much are the beauty packages?", "a": "Genesis Half Face is $59 and Genesis Full Face is $69. Brow, lash and The Works packages are listed on this page, from $75 for The Works Essentials up to $265 for The Works Signature: Lash Extensions." },
+        { "q": "What is included in Genesis Full Face?", "a": "Genesis Full Face is 60 minutes: deep cleanse, exfoliation, custom serum, hydration and facial massage." },
+        { "q": "Can I book a package now?", "a": "Genesis Beauty Lounge is opening soon. You can send a booking request and choose Genesis Packages." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne." },
+        { "q": "Do packages replace the full menu?", "a": "No. Packages sit beside the full hair, brow, lash, facial, massage and waxing menus. See the services page for every price." }
+      ],
+      "related": [
+        { "href": "brows/", "label": "Brows" },
+        { "href": "lashes/", "label": "Lashes" },
+        { "href": "facials/", "label": "Facials" }
+      ]
+    }
+  },
+  "services": [
+    {
+      "slug": "brazilian-waxing",
+      "parent": "waxing",
+      "name": "Brazilian waxing",
+      "shortName": "Brazilian wax",
+      "bookingName": "Brazilian waxing",
+      "title": "Brazilian Wax Collingwood | Genesis Beauty Lounge",
+      "description": "Brazilian wax in Collingwood at Genesis Beauty Lounge, 292 Smith Street. XXX Brazilian $60, XXXX $65, and Brazilian Wax + V-Facial Combo $120. Opening soon.",
+      "h1": "Brazilian wax in Collingwood",
+      "keyword": "brazilian wax collingwood",
+      "answer": "Genesis Beauty Lounge offers Brazilian waxing in Collingwood, Melbourne, opening soon at 292 Smith Street. XXX (Brazilian, Inner & Bottom Included) is $60 and XXXX (Completely Bare, Inner & Bottom Included) is $65. A Brazilian Wax + V-Facial Combo is $120.",
+      "photoFrom": "waxing",
+      "priceGroups": [
+        {
+          "title": "Brazilian and bikini waxing",
+          "category": "waxing",
+          "items": [
+            "Standard Bikini Line",
+            "X (High Bikini / Clip)",
+            "XX (Extended Bikini / G-String)",
+            "XXX (Brazilian, Inner & Bottom Included)",
+            "XXXX (Completely Bare, Inner & Bottom Included)",
+            "Full Body (Including XXX / Brazilian, Inner & Bottom Included)"
+          ]
+        },
+        {
+          "title": "Intimate aftercare",
+          "category": "waxing",
+          "items": [
+            "Post-Wax High Frequency Add-On",
+            "Ingrown High Frequency Treatment",
+            "V-Facial / Vajacial",
+            "Brazilian Wax + V-Facial Combo"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What a Brazilian includes",
+          "paragraphs": [
+            "On our menu, XXX is the Brazilian, with inner and bottom included, at $60. XXXX is completely bare, also with inner and bottom included, at $65. If you only want the bikini line tidied, those prices are listed above as well.",
+            "A V-Facial, also listed as a Vajacial, is $75 on its own. The Brazilian Wax + V-Facial Combo is $120."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "We will check what you want removed and talk through the appointment before we start. The room is private. You can ask us to pause at any time.",
+            "Hair is easier to wax when it has grown out for a couple of weeks. If you have just shaved, it may be better to wait."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Avoid retinoids, strong exfoliants and fake tan on the area for a few days before, if you can. Wear loose clothing on the day.",
+            "Tell us if you have sensitive skin, a recent wax burn, or if you use prescription skin products. If you are pregnant, check with your doctor before a Brazilian wax."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Skin can look pink for a short time. Many clients find loose clothing and avoiding heat, pools and heavy exercise for the rest of the day more comfortable.",
+            "Skip harsh scrubs on the area for a day or two. If bumps or ingrown hairs bother you later, the aftercare treatments on this page may be an option to ask about."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is a Brazilian wax in Collingwood?", "a": "At Genesis Beauty Lounge, XXX (Brazilian, Inner & Bottom Included) is $60. XXXX (Completely Bare, Inner & Bottom Included) is $65." },
+        { "q": "What is the difference between XXX and XXXX?", "a": "XXX is the Brazilian, with inner and bottom included. XXXX is completely bare, also with inner and bottom included." },
+        { "q": "Can I add a V-Facial?", "a": "Yes. V-Facial / Vajacial is $75. The Brazilian Wax + V-Facial Combo is $120." },
+        { "q": "How should I prepare?", "a": "Let the hair grow out, skip strong exfoliants for a few days if you can, and wear loose clothing. Tell us about sensitive skin or medication." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon. Tram route 86 runs along Smith Street." },
+        { "q": "How do I book a Brazilian wax?", "a": "Use the Book button on this page. The booking form can be filled with Brazilian waxing when bookings are open." }
+      ],
+      "related": [
+        { "href": "waxing/", "label": "All waxing" },
+        { "href": "mens-waxing/", "label": "Men's waxing" },
+        { "href": "services/", "label": "All prices" }
+      ]
+    },
+    {
+      "slug": "mens-waxing",
+      "parent": "waxing",
+      "name": "Men's waxing",
+      "shortName": "Men's waxing",
+      "bookingName": "Men's waxing",
+      "title": "Men's Waxing Collingwood | Genesis Beauty Lounge",
+      "description": "Men's waxing in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Underarms $25, back waxing from $45, Manzilian $80. Opening soon in Melbourne.",
+      "h1": "Men's waxing in Collingwood",
+      "keyword": "men's waxing collingwood",
+      "answer": "Genesis Beauty Lounge offers men's waxing in Collingwood, Melbourne, opening soon at 292 Smith Street. Men's underarms are $25, back or shoulders $45, and a Manzilian / XXX (All Off) is $80. The full men's waxing list is below.",
+      "photoFrom": "mens-edit",
+      "priceGroups": [
+        {
+          "title": "Men's body and intimate waxing",
+          "category": "waxing",
+          "group": "Men's Body & Intimate Waxing"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you can book",
+          "paragraphs": [
+            "Men's waxing covers neck, underarms, arms, chest, stomach, back, shoulders, legs, buttocks, Speedo line and Manzilian. Full body options are listed with and without intimate waxing.",
+            "Face details such as ear and nostril waxing, brows and beard definition sit on the Men's Edit page, not on this waxing list."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "Tell us which areas you want waxed. We will confirm the price from the men's list before we start. The appointment is private, and you can stop at any time.",
+            "Back and shoulder waxing is a common request. Hair needs enough length for the wax to grip, so a fresh shave can make the appointment harder."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Leave the hair to grow for a couple of weeks if you can. Avoid heavy gym sessions right before a large wax, and skip strong exfoliants on the area for a few days.",
+            "Tell us about sensitive skin, sunburn or skin medication. If you have a skin condition, check with your doctor before intimate waxing."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "The skin may feel warm afterwards. Many clients wait until the next day before a hard workout, sauna or swim.",
+            "Keep the area clean and avoid tight clothing if the skin feels tender. Ask us if you want aftercare advice for a larger wax."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is men's waxing?", "a": "Men's underarms are $25, back or shoulders $45, back and shoulders $60, and a Manzilian / XXX (All Off) is $80. Full body prices are on this page." },
+        { "q": "Do you offer a Manzilian?", "a": "Yes. Manzilian / XXX (All Off) is $80 on the men's waxing list." },
+        { "q": "Is men's waxing the same as the Men's Edit?", "a": "Men's waxing is the body waxing list. The Men's Edit covers brows, beard lines, facials and lashes. You can book either, or both." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book men's waxing?", "a": "Use the Book button on this page and choose Men's waxing." }
+      ],
+      "related": [
+        { "href": "waxing/", "label": "All waxing" },
+        { "href": "brazilian-waxing/", "label": "Brazilian waxing" },
+        { "href": "mens-edit/", "label": "Men's grooming" }
+      ]
+    },
+    {
+      "slug": "brow-lamination",
+      "parent": "brows",
+      "name": "Brow lamination",
+      "shortName": "Brow lamination",
+      "bookingName": "Brow lamination",
+      "title": "Brow Lamination Collingwood | Genesis Beauty Lounge",
+      "description": "Brow lamination in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Keratin Brow Lamination $85. Opening soon in Melbourne, near Fitzroy.",
+      "h1": "Brow lamination in Collingwood",
+      "keyword": "brow lamination collingwood",
+      "answer": "Genesis Beauty Lounge offers brow lamination in Collingwood, Melbourne, opening soon at 292 Smith Street. Keratin Brow Lamination is $85. Brow shaping and tints are listed on the Brow Bar page if you want those as well.",
+      "photoFrom": "brows",
+      "priceGroups": [
+        {
+          "title": "Lamination and related brow prices",
+          "category": "brows",
+          "items": [
+            "Keratin Brow Lamination",
+            "Brow Shape",
+            "Brow Tint",
+            "Hybrid Tint",
+            "Henna Tint"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What brow lamination is",
+          "paragraphs": [
+            "Keratin brow lamination is a salon treatment that sets the brow hairs in a brushed-up or smoother shape. On our menu it is listed at $85.",
+            "Many clients find the brows look fuller while the shape holds. How long it lasts varies with hair type and aftercare. It is not a permanent change."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "We look at your brows, talk through the shape you want, and check that the skin around the brows is calm. If the skin is irritated, we may suggest waiting.",
+            "A patch test or consultation can be useful if you have sensitive skin or you have not had lamination before. Ask when you book."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Come with clean brows and no heavy makeup. Avoid retinoids, peels and strong acids around the brow area for a few days beforehand if you can.",
+            "Tell us if you have had a recent brow tattoo, lamination elsewhere, or a skin reaction. If you are pregnant, check with your doctor first."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Keep the brows dry for the rest of the day if we advise that after your appointment. Avoid steam, heavy sweating and rubbing the brows.",
+            "Brush them into place gently. If the skin feels itchy or looks very red, stop using products on the area and seek advice."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is brow lamination?", "a": "Keratin Brow Lamination is $85 at Genesis Beauty Lounge." },
+        { "q": "Can I add a tint or shape?", "a": "Brow Shape is $32 and Brow Tint is $22. Ask when you book if you want more than lamination." },
+        { "q": "How long does brow lamination last?", "a": "It varies. Many clients find the shape holds for a few weeks, depending on hair growth and aftercare. It is not permanent." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon, on the Collingwood and Fitzroy side of Smith Street." },
+        { "q": "How do I book brow lamination?", "a": "Use the Book button on this page and choose Brow lamination." }
+      ],
+      "related": [
+        { "href": "brows/", "label": "Eyebrow shaping" },
+        { "href": "lash-lift/", "label": "Lash lift" },
+        { "href": "packages/", "label": "Brow packages" }
+      ]
+    },
+    {
+      "slug": "lash-extensions",
+      "parent": "lashes",
+      "name": "Lash extensions",
+      "shortName": "Lash extensions",
+      "bookingName": "Lash extensions",
+      "title": "Lash Extensions Collingwood | Genesis Beauty Lounge",
+      "description": "Lash extensions in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Classic from $115, hybrid from $145, volume from $155. Refills from $60.",
+      "h1": "Lash extensions in Collingwood",
+      "keyword": "lash extensions collingwood",
+      "answer": "Genesis Beauty Lounge offers lash extensions in Collingwood, Melbourne, opening soon at 292 Smith Street. Classic sets start at $115, hybrid sets at $145 and volume sets at $155. Refills start at $60, and removal is listed below.",
+      "photoFrom": "lashes",
+      "priceGroups": [
+        { "title": "Lash extension sets", "category": "lashes", "group": "Lash Extension Sets" },
+        { "title": "Refills", "category": "lashes", "group": "Refills" },
+        { "title": "Removal", "category": "lashes", "group": "Removal" }
+      ],
+      "sections": [
+        {
+          "heading": "Classic, hybrid and volume",
+          "paragraphs": [
+            "Classic sets use a lighter look, hybrid mixes classic and volume, and volume is the fullest option on the menu. Each style has light, medium and full prices.",
+            "Men's natural lash extensions are listed separately on the Men's Edit at $65. This page is for the Lash Bar extension sets."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "You lie down with your eyes closed while the extensions are applied to your natural lashes. A full set takes longer than a refill. We will confirm the set you want before we start.",
+            "If you have extensions from another salon, tell us. Removal of other salon lash work is $55 if you need a fresh start."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Arrive with clean lashes and no mascara, eyeliner or oil-based makeup. Leave contact lenses out if you can, or bring a case.",
+            "Tell us about eye infections, recent eye surgery, allergies or very sensitive eyes. If you are unsure, check with your doctor or optometrist first."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Keep the lashes dry for the rest of the day if we advise that after your set. Avoid oil-based makeup remover, and brush the lashes gently.",
+            "Book a refill when the set starts to thin. Do not pull extensions off. Removal is available if you want the lashes taken off properly."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much are lash extensions?", "a": "Light Classic is $115, Medium Classic $135 and Full Classic $165. Hybrid sets are $145 to $190. Volume sets are $155 to $200." },
+        { "q": "How much is a refill?", "a": "Refills are $60 for 30 minutes, $80 for 40 minutes, $100 for 50 minutes and $120 for 60 minutes." },
+        { "q": "Do you remove lash extensions?", "a": "Yes. Our salon lash work is $35 to remove. Another salon lash work is $55." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book lash extensions?", "a": "Use the Book button on this page and choose Lash extensions. Mention the set you want if you already know." }
+      ],
+      "related": [
+        { "href": "lashes/", "label": "Lash salon" },
+        { "href": "lash-lift/", "label": "Lash lift" },
+        { "href": "brows/", "label": "Brows" }
+      ]
+    },
+    {
+      "slug": "lash-lift",
+      "parent": "lashes",
+      "name": "Lash lift",
+      "shortName": "Lash lift",
+      "bookingName": "Lash lift",
+      "title": "Lash Lift Collingwood | Genesis Beauty Lounge",
+      "description": "Lash lift in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Lash Lift + Keratin Treatment $95. Opening soon in Melbourne.",
+      "h1": "Lash lift in Collingwood",
+      "keyword": "lash lift collingwood",
+      "answer": "Genesis Beauty Lounge offers a lash lift in Collingwood, Melbourne, opening soon at 292 Smith Street. Lash Lift + Keratin Treatment is $95. A lash tint on its own is $32 if you only want colour.",
+      "photoFrom": "lashes",
+      "priceGroups": [
+        { "title": "Lash lift and tint", "category": "lashes", "group": "Lash Lift & Tint" },
+        {
+          "title": "Men's natural lash lift",
+          "category": "mens-edit",
+          "items": ["Natural Lash Lift", "Natural Lash Tint"]
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What a lash lift does",
+          "paragraphs": [
+            "A lash lift curls your own lashes. Our menu lists Lash Lift + Keratin Treatment at $95. It is a different service from lash extensions, which add extra lashes.",
+            "Men's Natural Lash Lift is also $95 on the Men's Edit. Many clients find a lift useful if they want a more open look without daily curling."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "You lie down with your eyes closed. The lashes are set on a shield, treated, and finished with keratin as listed on the menu. We check that your eyes feel comfortable throughout.",
+            "If you want colour as well, ask about a tint. Lash Tint is $32 and Hybrid Lash Tint is $39."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Come with clean lashes and no mascara. Tell us if you have had a lash lift recently, or if you wear extensions.",
+            "Mention eye sensitivity, infections or recent eye treatment. A patch test or consultation can be arranged if you are unsure. If you are pregnant, check with your doctor first."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Keep the lashes dry for the rest of the day if we advise that after your lift. Avoid steam, swimming and rubbing your eyes.",
+            "Skip waterproof mascara until the lashes have settled. How long the curl lasts varies with your natural lash growth."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is a lash lift?", "a": "Lash Lift + Keratin Treatment is $95. Men's Natural Lash Lift is also $95." },
+        { "q": "Is a lash lift the same as extensions?", "a": "No. A lift curls your natural lashes. Extensions add extra lashes and start at $115 for a light classic set." },
+        { "q": "Can I add a tint?", "a": "Yes. Lash Tint is $32 and Hybrid Lash Tint is $39." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book a lash lift?", "a": "Use the Book button on this page and choose Lash lift." }
+      ],
+      "related": [
+        { "href": "lashes/", "label": "Lash salon" },
+        { "href": "lash-extensions/", "label": "Lash extensions" },
+        { "href": "brow-lamination/", "label": "Brow lamination" }
+      ]
+    },
+    {
+      "slug": "hydrafacial",
+      "parent": "facials",
+      "name": "HydraFacial",
+      "shortName": "HydraFacial",
+      "bookingName": "HydraFacial",
+      "title": "HydraFacial Collingwood | Genesis Beauty Lounge",
+      "description": "HydraFacial in Collingwood, Melbourne, at Genesis Beauty Lounge, 292 Smith Street. Hydra Plus Facial $130, Signature HydraFacial $225. Opening soon.",
+      "h1": "HydraFacial in Collingwood",
+      "keyword": "hydrafacial collingwood",
+      "answer": "Genesis Beauty Lounge offers HydraFacial in Collingwood, Melbourne, opening soon at 292 Smith Street. Hydra Plus Facial (1 hour) is $130 and Signature HydraFacial is $225. Deluxe HydraFacial is $295 and Platinum HydraFacial is $345.",
+      "photoFrom": "facials",
+      "priceGroups": [
+        { "title": "HydraFacial prices", "category": "facials", "group": "HydraFacial" }
+      ],
+      "sections": [
+        {
+          "heading": "The HydraFacial menu",
+          "paragraphs": [
+            "Hydra Plus Facial is the one hour option at $130. Signature HydraFacial is $225. Deluxe adds a booster and LED at $295. Platinum adds lymphatic drainage, a booster and LED at $345.",
+            "These are salon facial prices, not medical fees. Many clients book a HydraFacial when they want a deeper cleanse and hydration than a shorter facial. Results vary."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "We talk through your skin and the option you booked, then cleanse and treat the skin. Tell us if anything feels uncomfortable.",
+            "If you are not sure which HydraFacial to choose, say so when you book. We can explain the differences between Hydra Plus, Signature, Deluxe and Platinum."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Come with a clean face if you can. Avoid retinoids, peels and strong exfoliants for a few days beforehand if your skin allows.",
+            "Tell us about allergies, active breakouts, cold sores or recent skin treatments. If you are pregnant or you have a skin condition, check with your doctor before a HydraFacial. A patch test or consultation may be suggested."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Skin can feel fresh or a little pink. Use a gentle moisturiser and sunscreen, and skip strong actives for a day or two unless we advise otherwise.",
+            "Avoid very hot showers, saunas and heavy sweating for the rest of the day if your skin feels sensitive."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is HydraFacial in Collingwood?", "a": "Hydra Plus Facial (1 hour) is $130. Signature HydraFacial is $225. Deluxe HydraFacial is $295. Platinum HydraFacial is $345." },
+        { "q": "What is the difference between the HydraFacial options?", "a": "Hydra Plus is the one hour facial. Signature is the next option. Deluxe includes a booster and LED. Platinum includes lymphatic drainage, a booster and LED." },
+        { "q": "Is HydraFacial a medical treatment?", "a": "No. It is a salon facial. If you have a skin condition, check with your doctor before you book." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book a HydraFacial?", "a": "Use the Book button on this page and choose HydraFacial." }
+      ],
+      "related": [
+        { "href": "facials/", "label": "All facials" },
+        { "href": "skin-needling/", "label": "Skin needling" },
+        { "href": "packages/", "label": "Face packages" }
+      ]
+    },
+    {
+      "slug": "skin-needling",
+      "parent": "facials",
+      "name": "Skin needling",
+      "shortName": "Skin needling",
+      "bookingName": "Skin needling",
+      "title": "Skin Needling Collingwood | Genesis Beauty Lounge",
+      "description": "Skin needling in Collingwood, Melbourne, at Genesis Beauty Lounge, 292 Smith Street. Full face $199, targeted area $165. Opening soon. Consultation advised.",
+      "h1": "Skin needling in Collingwood",
+      "keyword": "skin needling collingwood",
+      "answer": "Genesis Beauty Lounge offers skin needling, also called microneedling, in Collingwood, Melbourne, opening soon at 292 Smith Street. Full Face is $199, Full Face & Neck is $249, and a Targeted Area is $165. This is a salon treatment. It is not a medical procedure, and results are not guaranteed.",
+      "photoFrom": "facials",
+      "priceGroups": [
+        { "title": "Skin needling prices", "category": "facials", "group": "Skin Needling (Microneedling)" }
+      ],
+      "sections": [
+        {
+          "heading": "What we offer",
+          "paragraphs": [
+            "Skin needling on our menu covers Full Face, Full Face & Neck, and a Targeted Area listed for scars or spot treatment. Add-ons are LED light therapy, and a hyaluronic or exosome booster infusion.",
+            "People book skin needling for different reasons. Skin can look and feel different afterwards, but we do not promise a clinical result. A consultation helps us decide if the treatment is suitable."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "We talk through your skin, the area you want treated, and any add-on. If the skin is irritated, sunburnt or not ready, we may suggest waiting.",
+            "Please ask about a patch test or consultation before your first skin needling appointment, especially if your skin is sensitive."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Avoid retinoids, peels, waxing on the face and strong exfoliants for several days beforehand if you can. Come with clean skin and no makeup.",
+            "If you are pregnant or breastfeeding, or you have a skin condition, infection, cold sores or take skin medication, check with your doctor before skin needling. Tell us about allergies and recent treatments."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Skin may look red or feel tight for a short time. Use a gentle moisturiser and sunscreen. Avoid makeup, swimming, saunas and heavy sweating until the skin has settled, as advised on the day.",
+            "Do not pick or scrub the skin. If you notice unusual swelling, pain or signs of infection, seek medical advice."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is skin needling?", "a": "Full Face is $199. Full Face & Neck is $249. Targeted Area is $165. Skin Needling + LED Light Therapy Add-On is $229. Skin Needling + Hyaluronic / Exosome Booster Infusion is $329." },
+        { "q": "Is skin needling the same as microneedling?", "a": "Yes. Our menu lists the service as Skin Needling (Microneedling)." },
+        { "q": "Will skin needling clear scars or spots?", "a": "We cannot promise a result. Skin needling is a salon treatment, and outcomes vary. A consultation is the right place to talk about what you hope for." },
+        { "q": "Who should check with a doctor first?", "a": "Anyone who is pregnant or breastfeeding, or who has a skin condition, infection or takes skin medication, should check with a doctor before booking." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book skin needling?", "a": "Use the Book button on this page and choose Skin needling. Ask for a consultation if it is your first visit." }
+      ],
+      "related": [
+        { "href": "facials/", "label": "All facials" },
+        { "href": "hydrafacial/", "label": "HydraFacial" }
+      ]
+    },
+    {
+      "slug": "balayage",
+      "parent": "hair",
+      "name": "Balayage",
+      "shortName": "Balayage",
+      "bookingName": "Balayage",
+      "title": "Balayage Collingwood | Genesis Beauty Lounge",
+      "description": "Balayage in Collingwood at Genesis Beauty Lounge, 292 Smith Street. Opening price $149. Foils and toner are listed on the hair salon menu. Opening soon.",
+      "h1": "Balayage in Collingwood",
+      "keyword": "balayage collingwood",
+      "answer": "Genesis Beauty Lounge offers balayage in Collingwood, Melbourne, opening soon at 292 Smith Street. The opening price for Balayage is $149. Foils, toner and other colour services are listed on the hair salon page.",
+      "photoFrom": "hair",
+      "priceGroups": [
+        {
+          "title": "Balayage and related colour prices",
+          "category": "hair",
+          "items": [
+            "Balayage",
+            "Partial / Face-Framing Foils",
+            "Half Head Foils",
+            "Full Head Foils",
+            "Toner / Gloss",
+            "Regrowth / All-Over Colour"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Balayage on the hair menu",
+          "paragraphs": [
+            "Balayage is a hand-painted lightening service. On our opening price list it is $149. If you want foils instead, partial, half head and full head foils are listed separately.",
+            "Hair prices are marked as opening prices. Please check the hair page when you book."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "Bring a photo if you have a colour in mind, and tell us about previous colour, bleach or box dye. We will talk through the look before we start.",
+            "A toner or gloss may be suggested after lightening. Toner / Gloss is $49 on the opening price list. Ask whether that is included or extra when you book."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Come with hair that is not coated in heavy oil or dry shampoo if you can. Tell us if your scalp is irritated.",
+            "If you have coloured your hair at home recently, say so. Previous colour can change how a balayage appointment is planned."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Use a gentle shampoo and conditioner, and protect lightened hair from too much heat where you can. A toner can help keep the tone closer to the colour you chose.",
+            "If the scalp feels sore after lightening, avoid harsh products and ask us for advice."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is balayage?", "a": "Balayage is $149 on the opening price list at Genesis Beauty Lounge." },
+        { "q": "Is balayage the same as foils?", "a": "No. Balayage is listed separately from Partial / Face-Framing Foils ($49), Half Head Foils ($129) and Full Head Foils ($179)." },
+        { "q": "Do I need a toner?", "a": "Toner / Gloss is listed at $49. Ask when you book whether a toner is recommended with your balayage." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book balayage?", "a": "Use the Book button on this page and choose Balayage." }
+      ],
+      "related": [
+        { "href": "hair/", "label": "Hair salon" },
+        { "href": "services/", "label": "All prices" }
+      ]
+    },
+    {
+      "slug": "full-body-massage",
+      "parent": "massage",
+      "name": "Full body massage",
+      "shortName": "Full body massage",
+      "bookingName": "Full body massage",
+      "title": "Full Body Massage Collingwood | Genesis Beauty Lounge",
+      "description": "Full body massage in Collingwood at Genesis Beauty Lounge, 292 Smith Street. 60 minutes $100, 90 minutes $150. Opening soon in Melbourne.",
+      "h1": "Full body massage in Collingwood",
+      "keyword": "full body massage collingwood",
+      "answer": "Genesis Beauty Lounge offers full body massage in Collingwood, Melbourne, opening soon at 292 Smith Street. Full Body Relaxation Massage (60 mins) is $100. The 90 minute full body massage is $150, with gentle, medium or firm pressure. Japanese Head Spa is coming soon and is not part of this booking.",
+      "photoFrom": "massage",
+      "priceGroups": [
+        {
+          "title": "Full body massage prices",
+          "category": "massage",
+          "items": [
+            "Full Body Relaxation Massage",
+            "90-Min Full Body Massage"
+          ]
+        },
+        {
+          "title": "Shorter massage options",
+          "category": "massage",
+          "items": [
+            "Seated Neck, Shoulder & Scalp Massage",
+            "Neck, Shoulders & Back or Leg Massage"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "heading": "60 or 90 minutes",
+          "paragraphs": [
+            "The 60 minute massage is listed as Full Body Relaxation Massage. The 90 minute massage gives more time and can be gentle, medium or firm pressure.",
+            "If you only want neck and shoulders, the shorter massage options are listed above and on the massage page."
+          ]
+        },
+        {
+          "heading": "How the visit works",
+          "paragraphs": [
+            "Tell us the pressure you prefer and any areas you want more or less time on. You can speak up during the massage if something does not feel right.",
+            "This is a relaxation massage. It is not remedial treatment and we do not claim medical results. Many clients find the hour helps them rest. Experiences differ."
+          ]
+        },
+        {
+          "heading": "How to prepare",
+          "paragraphs": [
+            "Arrive with enough time to settle. Tell us about injuries, pregnancy, high blood pressure or other health concerns.",
+            "If you are pregnant, or you have a medical condition, check with your doctor before a full body massage."
+          ]
+        },
+        {
+          "heading": "Aftercare",
+          "paragraphs": [
+            "Drink water and take the rest of the day gently if you feel sleepy afterwards. Some people feel tender if they chose firmer pressure.",
+            "If pain feels unusual or sharp, stop and seek medical advice. Massage should not be used in place of care from a doctor."
+          ]
+        }
+      ],
+      "faqs": [
+        { "q": "How much is a full body massage?", "a": "Full Body Relaxation Massage (60 mins) is $100. The 90 minute full body massage is $150." },
+        { "q": "Can I choose the pressure?", "a": "The 90 minute full body massage is listed with gentle, medium or firm pressure. Tell us what you prefer when you book." },
+        { "q": "Is Japanese Head Spa included?", "a": "No. Japanese Head Spa is coming soon and is not bookable yet." },
+        { "q": "Where is the salon?", "a": "Genesis Beauty Lounge is at 292 Smith Street, Collingwood VIC 3066, Melbourne, opening soon." },
+        { "q": "How do I book a full body massage?", "a": "Use the Book button on this page and choose Full body massage. Mention 60 or 90 minutes if you already know." }
+      ],
+      "related": [
+        { "href": "massage/", "label": "All massage" },
+        { "href": "facials/", "label": "Facials" }
+      ]
+    }
+  ]
+}

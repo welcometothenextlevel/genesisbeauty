@@ -86,7 +86,8 @@ Run `node scripts/build.mjs` after any change.
 ```
 data/menu.json          Categories, services, prices, page titles and intros
 data/site.json          Site address, logo files, titles of the other pages
-scripts/build.mjs       Writes the pages from the two files above
+data/content.json       Extra page copy, FAQs and the individual service pages
+scripts/build.mjs       Writes the pages from the files above
 index.html              Home
 services/index.html     Full price list
 about/index.html        About
@@ -97,7 +98,7 @@ assets/css/style.css    The one shared stylesheet
 assets/js/main.js       The one small script
 ```
 
-- The category pages, `404.html`, `sitemap.xml` and `robots.txt` are written in full by the script. Do not edit them by hand.
+- The category pages, individual service pages, `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt` are written in full by the script. Do not edit them by hand.
 - In Home, Services, About and Book, only the parts between `<!-- build:... -->` and `<!-- /build:... -->`
   are written by the script. Edit the rest by hand.
 - Run the script after changing `style.css` or `main.js` too: it updates the version number on their links.
