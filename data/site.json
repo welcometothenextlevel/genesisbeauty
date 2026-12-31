@@ -1,6 +1,5 @@
 {
-  "baseUrl": "https://welcometothenextlevel.github.io/genesisbeauty/",
-  "formEndpoint": "https://formspree.io/f/FORMSPREE_ID",
+  "baseUrl": "https://genesisbeautylounge.com.au/",
   "hours": [
     {
       "days": "Monday to Friday",
@@ -69,9 +68,8 @@
     "headline": "Opening soon on Smith Street",
     "text": "Leave your details and be the first to know when Genesis Beauty Lounge opens.",
     "offer": "",
-    "smallPrint": "We will only use your details to tell you about the opening.",
+    "smallPrint": "WhatsApp opens with your message ready to send. We will only use your details to tell you about the opening.",
     "button": "Keep me posted",
-    "thanks": "Thank you. We will let you know as soon as we open.",
     "image": "assets/img/popup-portrait",
     "imageAlt": "A young woman with dark hair tied back, a soft smile and one hand resting on her cheek"
   },

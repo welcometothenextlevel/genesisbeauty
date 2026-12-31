@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /* Genesis Beauty Lounge: page generator. No packages to install.
-   Run it from anywhere after changing data/menu.json or data/site.json:
+   Run it from anywhere after changing data/menu.json, data/site.json or the phone number
+   at the top of assets/js/main.js:
 
      node scripts/build.mjs
 
    It writes every price into the pages as plain HTML. Nothing is loaded in the browser.
    - Home, Services, About and Book: only the parts between <!-- build:... --> and
      <!-- /build:... --> are replaced. Everything else in those files is edited by hand.
-   - The category pages and sitemap.xml are written in full. Do not edit them by hand. */
+   - The category pages, 404.html, sitemap.xml and robots.txt are written in full. Do not edit them by hand. */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -22,6 +23,20 @@ const brand = site.brand;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hash = (p) => createHash('md5').update(readFileSync(join(ROOT, p))).digest('hex').slice(0, 8);
 const money = (n) => '$' + n;
+
+/* The business mobile number. It is written once, at the top of assets/js/main.js. */
+const number = (read('assets/js/main.js').match(/var WHATSAPP_NUMBER = '([^']*)'/) || (() => { throw new Error('WHATSAPP_NUMBER not found in assets/js/main.js'); })())[1].replace(/\D/g, '');
+if (number && !/^[1-9]\d{9,14}$/.test(number)) throw new Error(`WHATSAPP_NUMBER "${number}" is not in international format, for example 61400000000`);
+const localNumber = (n) => {
+  if (!n.startsWith('61')) return '+' + n;
+  const l = '0' + n.slice(2);
+  return l[1] === '4' ? l.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3') : l.replace(/^(\d{2})(\d{4})(\d+)$/, '$1 $2 $3');
+};
+/* Parts that show only with a number, or only without one. main.js applies the same rule. */
+const withNumber = `data-when="number"${number ? '' : ' hidden'}`;
+const withoutNumber = `data-when="no-number"${number ? ' hidden' : ''}`;
+const telHref = number ? ` href="tel:+${number}"` : '';
+const phone = () => `<p class="phone" ${withNumber}><a${telHref} data-tel data-tel-text>${number ? localNumber(number) : ''}</a></p>`;
 
 /* The switches: "settings" in data/menu.json. A category or a group that names a setting
    stays hidden, with a Coming soon card in its place, until that setting is true. */
@@ -63,6 +78,7 @@ const schema = () => JSON.stringify({
   name: 'Genesis Beauty Lounge',
   url: site.baseUrl,
   image: site.baseUrl + brand.shareImage,
+  ...(number ? { telephone: '+' + number } : {}),
   address: { '@type': 'PostalAddress', streetAddress: '292 Smith Street', addressLocality: 'Collingwood', addressRegion: 'VIC', postalCode: '3066', addressCountry: 'AU' },
   ...(site.hours && site.hours.length ? { openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes })) } : {}),
   hasOfferCatalog: {
@@ -76,7 +92,7 @@ const head = (page, up) => {
   const url = site.baseUrl + page.path;
   return `<title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${url}">
+${page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta name="theme-color" content="#0B0B0B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Genesis Beauty Lounge">
@@ -111,7 +127,8 @@ const heroMedia = () => {
 </div>`;
 };
 
-/* ---------- Pop up (every page except Book). Its words and timing are in data/site.json ---------- */
+/* ---------- Pop up (every page except Book). Its words and timing are in data/site.json.
+   main.js opens it only when there is a phone number ---------- */
 const popup = (up) => {
   const p = site.popup;
   if (!p || !p.enabled) return '';
@@ -125,23 +142,12 @@ const popup = (up) => {
       <button class="popup__close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <h2 id="popup-title">${esc(p.headline)}</h2>${p.offer ? `\n      <p class="popup__offer">${esc(p.offer)}</p>` : ''}
       <p class="popup__text">${esc(p.text)}</p>
-      <form class="form popup__form" action="${esc(site.formEndpoint)}" method="POST" data-request data-thanks="${esc(p.thanks)}">
-        <input type="hidden" name="_subject" value="Opening news request, Genesis Beauty Lounge">
-        <input type="hidden" name="source" value="Pop up">
-        <div class="form__trap" aria-hidden="true">
-          <label for="popup-gotcha">Leave this field empty</label>
-          <input type="text" id="popup-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
-        </div>
+      <form class="form popup__form" method="dialog" data-whatsapp="popup">
         <div class="field">
           <label for="popup-name">Name</label>
           <input type="text" id="popup-name" name="name" autocomplete="name" required>
         </div>
-        <div class="field">
-          <label for="popup-contact">Email or mobile</label>
-          <input type="text" id="popup-contact" name="contact" required>
-        </div>
         <button class="btn" type="submit">${esc(p.button)}</button>
-        <p class="form__status" role="status" aria-live="polite"></p>
       </form>${p.smallPrint ? `\n      <p class="popup__small">${esc(p.smallPrint)}</p>` : ''}
     </div>
   </div>
@@ -206,6 +212,9 @@ ${links('          ')}
 </nav>`;
 };
 
+/* Pages with no pop up and no booking bar */
+const bare = (path) => path === 'book/' || path === '404';
+
 const footer = (path, up) => {
   const home = up || './';
   return `<footer class="footer">
@@ -215,6 +224,7 @@ const footer = (path, up) => {
         <a href="${home}">${logoStacked(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
         <address>292 Smith Street<br>Collingwood VIC 3066</address>
+        ${phone()}
         ${hoursList()}
       </div>
       <div class="footer__cols">
@@ -242,7 +252,7 @@ ${cats.map((c) => `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)
     </div>
   </div>
 </footer>
-${path === 'book/' ? '' : popup(up)}${path === 'book/' ? '' : `
+${bare(path) ? '' : popup(up)}${bare(path) ? '' : `
 <div class="bookbar">
   <p>Opening soon on Smith Street</p>
   <a class="btn" href="${up}book/" data-book>Book now</a>
@@ -368,6 +378,39 @@ ${cats.map((c, k) => {
 const options = () => `<option value="" selected disabled>Choose a service</option>
 ${available.map((c) => `<option value="${esc(c.bookingName || c.name)}">${esc(c.bookingName || c.name)}</option>`).join('\n')}`;
 
+/* Booking: the form, which opens WhatsApp, or a short notice while there is no number */
+const booking = (id) => () => `<div class="soon-card" ${withoutNumber}>
+  <p class="soon-card__title">Bookings open soon.</p>
+  <p>Visit us at 292 Smith Street, Collingwood VIC 3066.</p>
+</div>
+<form class="form" method="dialog" data-whatsapp="booking" ${withNumber}>
+  <div class="field">
+    <label for="${id}-name">Name</label>
+    <input type="text" id="${id}-name" name="name" autocomplete="name" required>
+  </div>
+  <div class="form__row">
+    <div class="field">
+      <label for="${id}-service">Service</label>
+      <select id="${id}-service" name="service" required>
+${options()}
+      </select>
+    </div>
+    <div class="field">
+      <label for="${id}-day">Preferred day</label>
+      <input type="text" id="${id}-day" name="preferred_day" placeholder="A day or date that suits you" autocomplete="off">
+    </div>
+  </div>
+  <div class="field">
+    <label for="${id}-message">Message</label>
+    <textarea id="${id}-message" name="message" rows="4"></textarea>
+  </div>
+  <div class="form__foot">
+    <button class="btn" type="submit">Send on WhatsApp</button>
+    <a class="btn btn--line"${telHref} data-tel>Call us</a>
+    <p>WhatsApp opens with your request ready to send. We reply to confirm a time.</p>
+  </div>
+</form>`;
+
 const names = () => {
   const n = cats.map((c) => esc(c.name) + (isSoon(c) ? ' (coming soon)' : ''));
   return `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
@@ -470,24 +513,62 @@ for (const page of Object.values(site.pages)) {
     head: () => head(page, up),
     header: () => header(page.path, up),
     footer: () => footer(page.path, up),
-    tiles, options, names,
+    tiles, names, phone,
+    'booking-home': booking('home'),
+    'booking-book': booking('book'),
     hours: hoursBlock,
     'hours-list': hoursList,
     'hero-media': heroMedia,
     'services-index': servicesIndex,
     'services-menu': servicesMenu,
   };
-  const html = read(file).replace(/<!-- build:([\w-]+) -->[\s\S]*?<!-- \/build:\1 -->/g, (m, name) => {
+  let html = read(file).replace(/<!-- build:([\w-]+) -->[\s\S]*?<!-- \/build:\1 -->/g, (m, name) => {
     if (!parts[name]) throw new Error(`${file}: unknown part "${name}"`);
     return `<!-- build:${name} -->\n${parts[name]()}\n<!-- /build:${name} -->`;
   });
-  /* The form address is kept in one place: "formEndpoint" in data/site.json */
-  write(file, html.replace(/(<form\b[^>]*\baction=")[^"]*(")/g, (m, a, b) => a + esc(site.formEndpoint) + b));
+  /* Hand written lines that depend on the number: keep their hidden attribute right */
+  html = html.replace(/ data-when="(number|no-number)"(?: hidden)?/g, (m, w) => ' ' + (w === 'number' ? withNumber : withoutNumber));
+  write(file, html);
 }
 for (const c of cats) write(`${c.slug}/index.html`, categoryPage(c));
 for (const c of categories.filter((x) => !cats.includes(x))) {
   if (existsSync(join(ROOT, c.slug, 'index.html'))) { rmSync(join(ROOT, c.slug), { recursive: true }); written.push(`${c.slug}/ (removed)`); }
 }
+
+/* 404 page. GitHub Pages serves it at any address, so its links and files use the full domain. */
+write('404.html', `<!DOCTYPE html>
+<html lang="en-AU">
+<!-- Written by scripts/build.mjs. Do not edit this file by hand. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${head({ path: '404.html', title: 'Page Not Found | Genesis Beauty Lounge', description: 'This page could not be found. Visit the Genesis Beauty Lounge home page.', noindex: true }, site.baseUrl)}
+</head>
+<body class="no-bookbar">
+<a class="skip" href="#main">Skip to content</a>
+
+${header('404', site.baseUrl)}
+
+<main id="main">
+  <section class="phero phero--plain">
+    <div class="wrap phero__in">
+      <div class="phero__text">
+        <p class="label">Page not found</p>
+        <h1>We could not find that page</h1>
+        <p class="lede">The address may have changed or been typed differently.</p>
+        <div class="actions">
+          <a class="btn" href="${site.baseUrl}">Go to the home page</a>
+          <a class="link" href="${site.baseUrl}services/">See the services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+${footer('404', site.baseUrl)}
+</body>
+</html>
+`);
 
 const paths = [...Object.values(site.pages).map((p) => p.path), ...cats.map((c) => c.slug + '/')];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -495,6 +576,8 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${paths.map((p) => `  <url><loc>${site.baseUrl}${p}</loc></url>`).join('\n')}
 </urlset>
 `);
+
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}sitemap.xml\n`);
 
 /* ---------- Count ---------- */
 const countGroup = (g) => g.items.reduce((s, i) => s + (i.prices ? i.prices.length : 1), 0);
@@ -507,4 +590,5 @@ for (const c of categories) {
   console.log(`${String(count(c)).padStart(4)}  ${c.name}${hidden ? ` (${hidden} hidden${cats.includes(c) ? ', coming soon' : ', category not on the site'})` : ''}`);
 }
 console.log(`${String(all).padStart(4)}  prices in data/menu.json, ${shown} shown on the site`);
+console.log(number ? `Phone number: ${localNumber(number)}` : 'Phone number: none yet, the site shows "Bookings open soon"');
 console.log(written.length ? `Updated: ${written.join(', ')}` : 'Pages already up to date.');

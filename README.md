@@ -72,7 +72,7 @@ The folder `logo-options/` holds logo versions for the client to compare. It is 
 
 ## Pop up
 
-The pop up shows once per visitor, on every page except Book. Its words, timing and photo are under
+The pop up shows once per visitor, on every page except Book, and only when there is a phone number. Its words, timing and photo are under
 `"popup"` in `data/site.json`:
 
 - `offer` is empty. Type a line there and it shows under the headline.
@@ -97,11 +97,11 @@ assets/css/style.css    The one shared stylesheet
 assets/js/main.js       The one small script
 ```
 
-- The ten category pages and `sitemap.xml` are written in full by the script. Do not edit them by hand.
+- The category pages, `404.html`, `sitemap.xml` and `robots.txt` are written in full by the script. Do not edit them by hand.
 - In Home, Services, About and Book, only the parts between `<!-- build:... -->` and `<!-- /build:... -->`
   are written by the script. Edit the rest by hand.
 - Run the script after changing `style.css` or `main.js` too: it updates the version number on their links.
-- Every path is relative, so the site works in a subfolder (GitHub Pages) and on a custom domain.
+- Every path is relative (except in `404.html`, which uses the full domain), so the site works in a subfolder (GitHub Pages) and on a custom domain.
 
 ## Opening hours
 
@@ -111,10 +111,12 @@ pages and in the footer, and they go into the structured data. Change them there
 
 ## Booking
 
-- **Formspree.** The two booking forms and the pop up post to one address: `formEndpoint` in
-  `data/site.json`, currently the placeholder `https://formspree.io/f/FORMSPREE_ID`. Replace
-  `FORMSPREE_ID` there and run `node scripts/build.mjs`. Until then the forms show a
-  "preview, not connected" message and send nothing. Pop up messages carry the field `source: Pop up`.
+- **WhatsApp.** The business mobile number is written once: `WHATSAPP_NUMBER` at the top of
+  `assets/js/main.js`, in international format, digits only (`61400000000` for 0400 000 000).
+  After changing it, run `node scripts/build.mjs`, which also puts it in the structured data.
+  - With a number: the booking forms and the pop up open WhatsApp with the message written, and the
+    phone number and "Call us" buttons show. Nothing is sent or stored anywhere else.
+  - Without a number: the forms, call buttons and pop up stay hidden and "Bookings open soon" shows.
 - **Online booking system.** Open `assets/js/main.js` and paste the booking address into
   `BOOKING_URL` at the top. Every "Book" button on the site then opens that address.
 
@@ -128,6 +130,7 @@ The home page portraits are listed under `"hero"` in `data/site.json`. Add more 
 
 - Final logo, phone number, email address, opening date
 - Nail Bar and Japanese Head Spa opening
-- Booking system link (`BOOKING_URL`) and Formspree form ID
+- Business mobile number (`WHATSAPP_NUMBER`), or a booking system link (`BOOKING_URL`)
 - Social media links
-- Domain name: change `baseUrl` in `data/site.json`, run the script, and add a `robots.txt` that points to `sitemap.xml`
+- Domain: the pages already name `https://genesisbeautylounge.com.au/` (`baseUrl` in `data/site.json`).
+  Add the `CNAME` file when the DNS is ready

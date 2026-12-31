@@ -3,6 +3,15 @@
   'use strict';
 
   /* ------------------------------------------------------------------
+     BUSINESS MOBILE NUMBER. Change it here, in this one place.
+     International format, digits only, no + and no spaces.
+     For example, 0400 000 000 is written '61400000000'.
+     While it is empty the site shows "Bookings open soon" in place of
+     the form. After changing it, run:  node scripts/build.mjs
+     ------------------------------------------------------------------ */
+  var WHATSAPP_NUMBER = '';
+
+  /* ------------------------------------------------------------------
      BOOKING LINK. Change it here, in this one place.
      Leave it empty and every "Book" button opens the Book page.
      Paste the address of an online booking system between the quotes
@@ -22,6 +31,30 @@
       bookLinks[i].setAttribute('target', '_blank');
       bookLinks[i].setAttribute('rel', 'noopener');
     }
+  }
+
+  /* Phone number: 61400000000 is shown as 0400 000 000 */
+  var number = WHATSAPP_NUMBER.replace(/\D/g, '');
+  function localNumber(n) {
+    if (n.indexOf('61') !== 0) return '+' + n;
+    var l = '0' + n.slice(2);
+    return l.charAt(1) === '4'
+      ? l.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3')
+      : l.replace(/^(\d{2})(\d{4})(\d+)$/, '$1 $2 $3');
+  }
+  function each(selector, fn) { Array.prototype.forEach.call(doc.querySelectorAll(selector), fn); }
+  each('[data-when="number"]', function (el) { el.hidden = !number; });
+  each('[data-when="no-number"]', function (el) { el.hidden = !!number; });
+  if (number) {
+    each('a[data-tel]', function (el) { el.href = 'tel:+' + number; });
+    each('[data-tel-text]', function (el) { el.textContent = localNumber(number); });
+    each('script[type="application/ld+json"]', function (el) {
+      try {
+        var data = JSON.parse(el.textContent);
+        data.telephone = '+' + number;
+        el.textContent = JSON.stringify(data);
+      } catch (e) { /* the built page already carries the number */ }
+    });
   }
 
   /* Phone and tablet menu */
@@ -98,7 +131,7 @@
      for the number of days set in data/site.json. If the browser will not let us remember,
      it is not shown at all, so it can never come back on every page. */
   var pop = doc.getElementById('popup');
-  if (pop && typeof pop.showModal === 'function') {
+  if (pop && number && typeof pop.showModal === 'function') {
     var POP_KEY = 'gbl-opening-popup';
     var popDays = parseFloat(pop.getAttribute('data-days')) || 7;
     var popDelay = (parseFloat(pop.getAttribute('data-delay')) || 4) * 1000;
@@ -194,35 +227,39 @@
     });
   }
 
-  /* Booking request form (Formspree) */
-  var forms = doc.querySelectorAll('form[data-request]');
-  Array.prototype.forEach.call(forms, function (form) {
-    var status = form.querySelector('.form__status');
-    var button = form.querySelector('button[type="submit"]');
-    function say(text, isError) {
-      status.textContent = text;
-      status.classList.toggle('is-error', !!isError);
+  /* Booking form and pop up: WhatsApp opens with the message already written.
+     Nothing is sent or stored anywhere else. */
+  function openWhatsApp(text) {
+    var url = 'https://wa.me/' + number + '?text=' + encodeURIComponent(text);
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    else window.location.href = url;
+  }
+  each('form[data-whatsapp]', function (form) {
+    function value(name) {
+      var field = form.elements[name];
+      return field ? field.value.trim() : '';
     }
+    var name = form.elements.name;
+    name.addEventListener('input', function () { name.setCustomValidity(''); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var action = form.getAttribute('action') || '';
-      if (action.indexOf('FORMSPREE_ID') !== -1) {
-        say('This is a preview. The form is not connected yet, so nothing was sent.', true);
+      if (!number) return;
+      if (!value('name')) {
+        name.setCustomValidity('Please enter your name.');
+        name.reportValidity();
         return;
       }
-      button.disabled = true;
-      say('Sending your request.');
-      fetch(action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (res) {
-          if (!res.ok) throw new Error('Request failed');
-          form.reset();
-          if (form.hasAttribute('data-thanks')) form.classList.add('is-sent');
-          say(form.getAttribute('data-thanks') || 'Thank you. Your request has been sent. We will be in touch to confirm a time.');
-        })
-        .catch(function () {
-          say('Sorry, your request could not be sent. Please try again in a moment.', true);
-        })
-        .then(function () { button.disabled = false; });
+      if (form.getAttribute('data-whatsapp') === 'popup') {
+        openWhatsApp('Hi Genesis Beauty Lounge, please let me know when you open. My name is ' + value('name') + '.');
+        if (pop && pop.open) pop.close();
+        return;
+      }
+      var lines = ['Hi Genesis Beauty Lounge, I would like to book.'];
+      [['Name', 'name'], ['Service', 'service'], ['Preferred day', 'preferred_day'], ['Message', 'message']].forEach(function (f) {
+        if (value(f[1])) lines.push(f[0] + ': ' + value(f[1]));
+      });
+      openWhatsApp(lines.join('\n'));
     });
   });
 })();
