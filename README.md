@@ -118,6 +118,7 @@ pages and in the footer, and they go into the structured data. Change them there
   - With a number: the booking forms and the pop up open WhatsApp with the message written, and the
     phone number and "Call us" buttons show. Nothing is sent or stored anywhere else.
   - Without a number: the forms, call buttons and pop up stay hidden and "Bookings open soon" shows.
+- **Email.** `"email"` in `data/site.json`. It shows under the phone number and goes into the structured data.
 - **Online booking system.** Open `assets/js/main.js` and paste the booking address into
   `BOOKING_URL` at the top. Every "Book" button on the site then opens that address.
 
@@ -129,9 +130,9 @@ The home page portraits are listed under `"hero"` in `data/site.json`. Add more 
 
 ## Go live list
 
-- Final logo, phone number, email address, opening date
+- Final logo, opening date
 - Nail Bar and Japanese Head Spa opening
-- Business mobile number (`WHATSAPP_NUMBER`), or a booking system link (`BOOKING_URL`)
+- Booking system link (`BOOKING_URL`), if they want one
 - Social media links
 - Domain: the pages already name `https://genesisbeautylounge.com.au/` (`baseUrl` in `data/site.json`).
   Add the `CNAME` file when the DNS is ready

@@ -9,7 +9,7 @@
      While it is empty the site shows "Bookings open soon" in place of
      the form. After changing it, run:  node scripts/build.mjs
      ------------------------------------------------------------------ */
-  var WHATSAPP_NUMBER = '';
+  var WHATSAPP_NUMBER = '61478887162';
 
   /* ------------------------------------------------------------------
      BOOKING LINK. Change it here, in this one place.

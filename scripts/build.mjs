@@ -42,6 +42,10 @@ const withNumber = `data-when="number"${number ? '' : ' hidden'}`;
 const withoutNumber = `data-when="no-number"${number ? ' hidden' : ''}`;
 const telHref = number ? ` href="tel:+${number}"` : '';
 const phone = () => `<p class="phone" ${withNumber}><a${telHref} data-tel data-tel-text>${number ? localNumber(number) : ''}</a></p>`;
+/* Email, from "email" in data/site.json. The <wbr> lets it break after the @ in a narrow column. */
+const email = () => (site.email ? `<p class="phone phone--email"><a href="mailto:${esc(site.email)}">${esc(site.email).replace('@', '@<wbr>')}</a></p>` : '');
+/* Phone and email together: Find us, Book and the footer */
+const contact = () => `<div class="contact">\n${[phone(), email()].filter(Boolean).join('\n')}\n</div>`;
 
 /* The switches: "settings" in data/menu.json. A category or a group that names a setting
    stays hidden, with a Coming soon card in its place, until that setting is true. */
@@ -136,6 +140,7 @@ const salonNode = () => {
   if (site.legalName) node.legalName = site.legalName;
   if (site.geo) node.geo = { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude };
   if (number) node.telephone = '+' + number;
+  if (site.email) node.email = site.email;
   if (site.hours && site.hours.length) {
     node.openingHoursSpecification = site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes }));
   }
@@ -394,6 +399,7 @@ const footer = (path, up) => {
         <a class="footer__logo" href="${home}">${logo(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
         <address>${ADDRESS_LINES}</address>
+        ${contact()}
         ${hoursList()}
       </div>
       <nav class="footer__col" aria-label="Services">
@@ -844,7 +850,7 @@ for (const page of Object.values(site.pages)) {
     head: () => head(meta, up),
     header: () => header(page.path, up),
     footer: () => footer(page.path, up),
-    tiles, names, phone,
+    tiles, names, contact,
     'booking-home': booking('home'),
     'booking-book': booking('book'),
     hours: hoursBlock,
@@ -975,7 +981,7 @@ Genesis Beauty Lounge is a beauty salon opening soon at 292 Smith Street, Collin
 - Address: 292 Smith Street, Collingwood VIC 3066, Australia
 - Hours: Monday to Friday 10 am to 7 pm, Saturday 9 am to 6 pm, Sunday 9 am to 3 pm
 - Company: Anam Wasim Pty. Ltd, ABN 33 704 651 767
-- Status: opening soon. No phone number or opening date is published yet.
+- Status: opening soon. No opening date is published yet.${number ? `\n- Phone and WhatsApp: ${localNumber(number)} (+${number})` : ''}${site.email ? `\n- Email: ${site.email}` : ''}
 - Website: ${site.baseUrl}
 - Book: ${site.baseUrl}book/
 - Coming soon, not bookable: Nail Bar and Japanese Head Spa.
