@@ -116,9 +116,6 @@ const picture = (up, webp1, webp2, png, attrs) => {
   return `<picture><source type="image/webp" srcset="${up}${webp1} 1x, ${up}${webp2} 2x"><img src="${up}${png}" width="${w}" height="${h}" alt="Genesis Beauty Lounge"${attrs}></picture>`;
 };
 const logo = (up, attrs = '') => picture(up, brand.logoWebp1x, brand.logoWebp2x, brand.logoPng, attrs);
-const logoStacked = (up, attrs = '') => (brand.logoStackedPng
-  ? picture(up, brand.logoStackedWebp1x, brand.logoStackedWebp2x, brand.logoStackedPng, attrs)
-  : logo(up, attrs));
 
 const salonId = site.baseUrl + '#salon';
 const salonNode = () => {
@@ -384,44 +381,51 @@ ${menuLinks(path, up, '          ')}
 
 const bare = (path) => path === 'book/' || path === '404';
 
+const footerServiceOrder = ['hair', 'brows', 'lashes', 'facials', 'massage', 'waxing', 'mens-edit', 'packages', 'nails'];
+const footerServiceLabel = (c) => (c.slug === 'nails' ? 'Nail Bar' : c.shortName);
+const footerServices = () => footerServiceOrder.map((slug) => cats.find((c) => c.slug === slug)).filter(Boolean);
+
 const footer = (path, up) => {
   const home = up || './';
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer__top">
-      <div class="footer__brand">
-        <a href="${home}">${logoStacked(up, ' loading="lazy" decoding="async"')}</a>
+      <div class="footer__visit">
+        <a class="footer__logo" href="${home}">${logo(up, ' loading="lazy" decoding="async"')}</a>
         <span class="label">Opening soon</span>
         <address>${ADDRESS_LINES}</address>
-        ${phone()}
         ${hoursList()}
       </div>
-      <div class="footer__cols">
-        <nav aria-label="Services">
-          <h2>Services</h2>
-          <ul>
-${cats.map((c) => {
-    const kids = childrenOf(c.slug);
-    const childHtml = kids.length ? `\n              <ul class="footer__kids">\n${kids.map((s) => `                <li><a href="${up}${s.slug}/">${esc(s.shortName)}</a></li>`).join('\n')}\n              </ul>` : '';
-    return `            <li><a href="${up}${c.slug}/"><span>${esc(c.name)}${soonTag(c)}</span></a>${childHtml}</li>`;
-  }).join('\n')}
-          </ul>
-        </nav>
-        <nav aria-label="Pages">
-          <h2>Lounge</h2>
-          <ul>
-            <li><a href="${home}">Home</a></li>
-            <li><a href="${up}services/">All services</a></li>
-            <li><a href="${up}about/">About</a></li>
-            <li><a href="${home}#find-us">Find us</a></li>
-            <li><a href="${up}book/" data-book>Book</a></li>
-          </ul>
-        </nav>
-      </div>
+      <nav class="footer__col" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+${footerServices().map((c) => `          <li><a href="${up}${c.slug}/"><span>${esc(footerServiceLabel(c))}</span>${soonTag(c)}</a></li>`).join('\n')}
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Popular treatments">
+        <h2>Popular treatments</h2>
+        <ul>
+${services.map((s) => `          <li><a href="${up}${s.slug}/">${esc(s.shortName)}</a></li>`).join('\n')}
+        </ul>
+      </nav>
+      <nav class="footer__col footer__col--lounge" aria-label="Lounge">
+        <h2>Lounge</h2>
+        <ul>
+          <li><a href="${home}">Home</a></li>
+          <li><a href="${up}services/">All services</a></li>
+          <li><a href="${up}about/">About</a></li>
+          <li><a href="${home}#find-us">Find us</a></li>
+          <li><a href="${up}book/" data-book>Book</a></li>
+        </ul>
+        <a class="btn btn--small" href="${up}book/" data-book>Book</a>
+      </nav>
     </div>
     <div class="footer__base">
-      <p>&copy; Genesis Beauty Lounge. Images are for atmosphere only.</p>
-      <p>Website by <a href="https://nextdigitalevel.com">Next Digital Level</a></p>
+      <p>&copy; 2027 Genesis Beauty Lounge · Anam Wasim Pty. Ltd · ABN 33 704 651 767</p>
+      <p class="footer__base-links">
+        <a href="${up}services/">Services</a>
+        <a href="${up}book/" data-book>Book</a>
+      </p>
     </div>
   </div>
 </footer>
