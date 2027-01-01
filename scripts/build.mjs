@@ -428,10 +428,7 @@ ${services.map((s) => `          <li><a href="${up}${s.slug}/">${esc(s.shortName
     </div>
     <div class="footer__base">
       <p>&copy; 2027 Genesis Beauty Lounge · Anam Wasim Pty. Ltd · ABN 33 704 651 767</p>
-      <p class="footer__base-links">
-        <a href="${up}services/">Services</a>
-        <a href="${up}book/" data-book>Book</a>
-      </p>
+      <p>Website by <a href="https://nextdigitalevel.com">Next Digital Level</a></p>
     </div>
   </div>
 </footer>
